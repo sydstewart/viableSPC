@@ -8,7 +8,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Interpreting Your StepChange Chart — StepChangeAnalysis.com</title>
-<meta content="Read the observations, stage averages, CUSUM line and Stage Summary; understand what detected and undetected changes can—and cannot—tell you." name="description"/>
+<meta content="Read the run chart, CUSUM and Stage Summary; what a detected or undetected change can and cannot tell you; and what to check when a change is found." name="description"/>
 <link href="https://stepchangeanalysis.com/interpret-results.html" rel="canonical"/>
 
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-NZLMMS3ZGG"></script>
@@ -32,13 +32,14 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 .improvement-page .conditions-body{padding:0 16px 8px}.improvement-page summary:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
 .improvement-page .summary p{margin:0}.improvement-page a:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
 @media(max-width:600px){main.improvement-page{padding:28px 20px 40px;font-size:16px}.improvement-page h2{font-size:23px}}
+.improvement-page table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 16px}.improvement-page th,.improvement-page td{border:1px solid #cbd5df;padding:8px 10px;text-align:left;vertical-align:top}.improvement-page th{background:#eef4fa;color:#002d5b}
 </style></head>
 <body>
 <div id="site-header"></div>
 <main class="improvement-page" id="main-content"><h1>Interpreting your StepChange chart</h1>
 <p><strong>What might have changed—and what should we check next?</strong></p>
 <p>The analyser looks for possible changes in the average level of a measure. It does not tell us what caused them, whether an intervention worked or whether the new level will last. It is not a substitute for professional judgement or specialist analysis when important decisions depend on the result.</p><p>Need a definition or help with another chart or setting?<br/>
-<a href="interpreting-stepchange-analyzer-output.html">
+<a href="interpret-results.html#reference">
     Analyser reference: terms, charts and settings →
   </a>
 </p>
@@ -112,7 +113,7 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 <section><h2>Use the optional checks</h2><p>If you need more confidence in a result, try the repeatability check and the check for related observations. Differences between runs or possible dependence are reasons to investigate, not automatic proof that the whole result is wrong.</p><p><a href="checking-your-stepchange-results.html">Understand the checks and decide what to do →</a></p></section>
 <section id="next-steps"><h2>Choose the next step</h2>
 <ul>
-<li><strong>Possible change:</strong> check its size, direction, timing and practical importance. Investigate competing explanations and whether the result continues; do not attribute it to the intervention from timing alone.</li>
+<li><strong>Possible change:</strong> see <a href="#change-detected">when a change is detected</a>. check its size, direction, timing and practical importance. Investigate competing explanations and whether the result continues; do not attribute it to the intervention from timing alone.</li>
 <li id="no-change"><strong>No split detected:</strong> check data quality, the measure, implementation, expected delay and whether the method could detect the effect you expected. An unacceptable result still needs attention; consider whether the explanation or intervention needs revision.</li>
 <li id="data-problem"><strong>Data or method problem:</strong> correct errors or choose an appropriate analysis before drawing conclusions.</li>
 </ul>
@@ -121,11 +122,75 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 <p>Record what you expect, what you will monitor, the review date and what would trigger earlier action. Choose the interval to fit the expected effect and risk—not a universal number of months. Continue checking implementation, workload and possible harm.</p>
 </div></details>
 <p>For the variation principles, see <a href="variation-and-spc.html">Understanding variation</a>. To reconsider the explanation or intervention, return to <a href="why-improvements-fail.html">Right problem? Right intervention? Right measures?</a></p>
-</section><section><h2>What’s your next useful question?</h2>
+</section>
+<section id="change-detected"><h2>When a change is detected</h2>
+<p>A detected change tells you the data shifted, and roughly when: not why. Before celebrating or reacting, work through three checks.</p>
+<ol>
+<li><strong>Direction.</strong> Is it an improvement or a deterioration? A fall is good news for waiting times and bad news for throughput. Label it correctly before anything else.</li>
+<li><strong>Date.</strong> What changed in the system at or shortly before the change date, allowing for the delay you would expect before an intervention shows up? Use the likely date range, not just the single date. If nothing plausible matches, look for a false signal.</li>
+<li><strong>Does it last?</strong> A change found soon after it happened is provisional. Keep monitoring until it has held through a hard period comparable to those before it, such as the next winter or year-end.</li>
+</ol>
+<details class="conditions" id="investigation-checklist"><summary>Investigation checklist: real change or false signal?</summary><div class="conditions-body">
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Check</th><th>What to look for</th><th>If you find it</th></tr></thead>
+<tbody>
+<tr><td>What changed?</td><td>Interventions, policies, staffing, systems or leadership changes in the months before the change date</td><td>A matching change makes a real shift plausible, but does not prove the cause</td></tr>
+<tr><td>Definition or coding change?</td><td>A new code, a revised threshold, a redefined field, a new IT system, or a change in who submits the data</td><td>The step may be a measurement artefact. Analyse again from when the new definition settled</td></tr>
+<tr><td>Denominator shift?</td><td>For a rate, a change in the number it is divided by</td><td>Chart the numerator and denominator separately, and see whether the numerator changed too</td></tr>
+<tr><td>Case-mix change?</td><td>A different mix of patients, customers or work coming in</td><td>Split the data by group and analyse again. A step that disappears was case mix</td></tr>
+<tr><td>Seasonal or one-off event?</td><td>A predictable seasonal turn, a holiday, a severe winter, a one-off incident</td><td>Compare with the same period in earlier years before drawing conclusions</td></tr>
+</tbody></table></div>
+</div></details>
+<h3>If it is an improvement</h3>
+<p>First ask whether it is a one-off (a temporary extra resource, a single event) or a real change in how the system works. Remove a one-off cause and the measure drifts back; a system change should hold once the new way of working is standardised. Then standardise what produced the change, resist adding further changes while the new level is confirmed (Deming called that tampering), and check your <a href="types-of-measures.html">balancing measures</a>: an improvement achieved by worsening something else is not improvement.</p>
+<h3>If it is a deterioration</h3>
+<p>Stabilise first, then find the cause. A quick fix may be needed to stop things getting worse, but it is not a solution. Use <a href="joiner-levels-of-fix.html">Joiner&rsquo;s levels of fix</a> to decide whether the cause can be fixed within the process or needs a change to the system itself, and <a href="finding-the-real-constraint.html">find the real constraint</a> before intervening.</p>
+<h3>By what method?</h3>
+<p>Before saying an intervention caused the change, answer Deming&rsquo;s question: by what method? Describe how it produced the effect, and why at that time and of that size. If you cannot, the link is a hypothesis to test, not a conclusion.</p>
+<p>To test whether the result is dependable, use <a href="checking-your-stepchange-results.html">Check your results</a>: repeatability, related observations, and whether a change is gradual or a step.</p>
+</section>
+<section id="reference"><h2>Reference: terms, charts and settings</h2>
+<p>What does this number, line or setting mean? Open the section you need.</p>
+<details class="conditions" id="terms"><summary>1. Statistical terms in plain English</summary><div class="conditions-body">
+<ul>
+<li><strong>Observation / N:</strong> an observation is one recorded value. N is the number analysed after cleaning and date filtering. Check unexpected differences from your source records.</li>
+<li><strong>Mean:</strong> add the values and divide by how many there are. This is the average. Extreme values can pull it up or down.</li>
+<li><strong>Median:</strong> the middle value when values are sorted; with an even number, the average of the middle two. It is less affected by extremes than the mean.</li>
+<li><strong>Standard deviation (SD):</strong> a measure of spread around the mean, in the same units as the observations. A small SD does not, by itself, prove stability or predictability. Summary-bar SD covers the selected series; Stage Summary SD covers that stage.</li>
+<li><strong>Stage / change point:</strong> a stage is a period assigned its own average by the analysis. A change point separates stages. These are estimates from the available observations—not proof of permanent system change. “Baseline” labels the first stage; it does not certify stability.</li>
+<li><strong>Change %:</strong> the relative difference between a stage average and the previous one. For a percentage measure, this is not the same as a percentage-point difference. It is undefined when the previous average is zero.</li>
+<li><strong>Confidence score / Conf %:</strong> the method compares a segment’s cumulative pattern with randomly shuffled versions of its values. Higher scores indicate stronger evidence against that shuffled-order comparison. They are not probabilities that a change is real or an intervention worked. Repeated testing can produce false alarms.</li>
+<li><strong>Common-cause and special-cause variation:</strong> routine variation within a stable process, versus signals suggesting something outside that routine pattern. One detected stage does not establish that all variation is common-cause.</li>
+</ul>
+</div></details>
+<details class="conditions" id="charts"><summary>2. What each chart displays</summary><div class="conditions-body">
+<p><strong>Step Change Analysis:</strong> red points show observations; the blue line shows stage averages, both on the left-hand scale. The green CUSUM uses the right-hand scale. Stage Summary lists dates, Mean, SD and Change %. Individual final-stage confidence scores are not shown.</p>
+<p><strong>CUSUM:</strong> a cumulative sum—a running total of each observation’s difference from the whole-series mean. It rises for values above that mean and falls for values below it. Steeper movement means a larger difference per observation, not statistical significance. The separate CUSUM tab shows this line alone. A bend is not automatically a detected change, and “rising” does not necessarily mean “improving”.</p>
+<p><strong>Run Chart:</strong> observations in time order with a median line. This tool marks runs of six or more observations on the same side of the median, ignoring values exactly on it. It does not apply every published run-chart rule. Marked runs prompt investigation; they do not identify causes.</p>
+<p><strong>X-mR:</strong> the upper chart shows individual observations (X). The lower shows moving ranges (mR): absolute differences between successive values. There is no moving range for the first observation.</p>
+<ul>
+<li><strong>UNPL / LNPL:</strong> upper and lower natural process limits for individual values. Here they are the whole-series mean plus or minus 2.66 times the average moving range.</li>
+<li><strong>URL:</strong> upper range limit for mR, calculated as 3.267 times the average moving range.</li>
+</ul>
+<p>A point beyond a limit prompts investigation—not automatic blame or adjustment. These limits use the entire selected series, not separate stages. Shifts, seasonality and links between successive values can affect them. Limits are not targets, acceptable-performance standards or guaranteed 99.7% coverage.</p>
+</div></details>
+<details class="conditions" id="settings"><summary>3. Settings and practical cautions</summary><div class="conditions-body">
+<ul>
+<li><strong>Turn Length:</strong> controls when the algorithm stops testing short segments for further splits. It does not guarantee a minimum number of observations in every returned stage.</li>
+<li><strong>Loops:</strong> the number of random shuffles for each comparison. More loops reduce simulation variability but take longer. Small differences on rerunning can occur, especially near a threshold; extra loops do not fix unsuitable data.</li>
+<li><strong>Conf %:</strong> the minimum comparison score required for a split. Higher thresholds generally report fewer splits. The headline chart label shows this selected threshold. Individual final-stage scores are not shown because a score from an earlier split is not a separate test of the final stage. The setting is not a guarantee about cause or permanence.</li>
+<li><strong>Show 3SD Limits:</strong> adds each stage mean plus or minus three stage SDs. These bands describe spread—not confidence intervals for the mean, targets or the moving-range-based X-mR limits.</li>
+<li><strong>Start / End Date:</strong> limits the observations analysed. Changing the period changes the reference statistics and may change the result.</li>
+</ul>
+<p>Record your settings and period. Do not keep adjusting them to obtain a preferred answer. Too little data, missing records, seasonal patterns, gradual trends or related successive observations may require a different approach.</p>
+</div></details>
+<p><strong>No chart alone establishes a cause, proves an intervention worked or replaces action on an urgent safety concern.</strong></p>
+</section>
+<section><h2>What’s your next useful question?</h2>
 <p><strong>What explanation could account for this result—and what evidence would help us check it?</strong></p>
 <a class="more" href="./">Return to the analyser →</a><br/>
 <a class="more" href="types-of-measures.html">Check your choice of measures →</a><br/>
-<a class="more" href="data-check.html">Check your CSV with the Data Validator →</a><br/>
+<a class="more" href="data-check.html">How your data is checked →</a><br/>
 <a class="more" href="analyser-validation.html">How the analyser has been tested →</a>
 </section></main>
 <div id="site-footer"></div>

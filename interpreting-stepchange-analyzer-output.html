@@ -1,81 +1,13 @@
 <!doctype html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Analyser Reference: Terms, Charts and Settings — StepChangeAnalysis.com</title>
-<meta content="Plain-English reference for statistical terms, StepChange, CUSUM, Run Chart, X-mR and analyser settings. Open only the explanation you need." name="description"/>
-<link href="https://stepchangeanalysis.com/interpreting-stepchange-analyzer-output.html" rel="canonical"/>
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-NZLMMS3ZGG"></script>
-<script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag("js", new Date());
-        gtag("config", "G-NZLMMS3ZGG");
-    </script>
-<link href="assets/styles.css" rel="stylesheet"/>
-<style>
-main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c2c2b}
-.improvement-page h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 20px;color:#002d5b}
-.improvement-page h2{font:700 25px/1.3 system-ui,sans-serif;color:#002d5b;margin:0 0 16px}
-.improvement-page p{margin:0 0 16px}.improvement-page section{margin-top:36px;padding-top:28px;border-top:1px solid #dededc}
-.improvement-page ul{padding-left:24px;margin:12px 0 16px}.improvement-page li{margin-bottom:8px}
-.improvement-page a{color:#185fa5;text-underline-offset:3px;overflow-wrap:anywhere}.improvement-page .more{display:inline-block;padding:10px 0;min-height:44px;box-sizing:border-box}
-.improvement-page .summary{padding:20px 24px;background:#eef4fa;border-left:4px solid #185fa5;margin:32px 0 0}
-.improvement-page .conditions{margin:24px 0 12px;border:1px solid #cbd5df;border-radius:8px;background:#f1f5f9}
-.improvement-page .conditions summary{padding:14px 16px;min-height:48px;box-sizing:border-box;cursor:pointer;font-weight:650;color:#002d5b}
-.improvement-page .conditions-body{padding:0 16px 8px}.improvement-page summary:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
-.improvement-page .summary p{margin:0}.improvement-page a:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
-@media(max-width:600px){main.improvement-page{padding:28px 20px 40px;font-size:16px}.improvement-page h2{font-size:23px}}
-</style><style>.improvement-page .conditions{margin:20px 0}.improvement-page .conditions-body{padding-top:4px}.improvement-page .conditions-body ul{margin-top:8px}.improvement-page .reference-end{margin-top:28px}</style></head>
+<title>Analyser reference: terms, charts and settings</title>
+<link href="https://stepchangeanalysis.com/interpret-results.html" rel="canonical"/>
+<meta http-equiv="refresh" content="0; url=interpret-results.html#reference"/>
+</head>
 <body>
-<div id="site-header"></div>
-<main class="improvement-page" id="main-content"><h1>Analyser reference: terms, charts and settings</h1>
-<p><strong>What does this number, line or setting mean?</strong></p>
-<p>Open the section you need. For help deciding what a result might mean and what to check next, use <a href="interpret-results.html">Interpret your StepChange chart</a>.</p>
-<details class="conditions" id="terms"><summary>1. Statistical terms in plain English</summary><div class="conditions-body">
-<ul>
-<li><strong>Observation / N:</strong> an observation is one recorded value. N is the number analysed after cleaning and date filtering. Check unexpected differences from your source records.</li>
-<li><strong>Mean:</strong> add the values and divide by how many there are. This is the average. Extreme values can pull it up or down.</li>
-<li><strong>Median:</strong> the middle value when values are sorted; with an even number, the average of the middle two. It is less affected by extremes than the mean.</li>
-<li><strong>Standard deviation (SD):</strong> a measure of spread around the mean, in the same units as the observations. A small SD does not, by itself, prove stability or predictability. Summary-bar SD covers the selected series; Stage Summary SD covers that stage.</li>
-<li><strong>Stage / change point:</strong> a stage is a period assigned its own average by the analysis. A change point separates stages. These are estimates from the available observations—not proof of permanent system change. “Baseline” labels the first stage; it does not certify stability.</li>
-<li><strong>Change %:</strong> the relative difference between a stage average and the previous one. For a percentage measure, this is not the same as a percentage-point difference. It is undefined when the previous average is zero.</li>
-<li><strong>Confidence score / Conf %:</strong> the method compares a segment’s cumulative pattern with randomly shuffled versions of its values. Higher scores indicate stronger evidence against that shuffled-order comparison. They are not probabilities that a change is real or an intervention worked. Repeated testing can produce false alarms.</li>
-<li><strong>Common-cause and special-cause variation:</strong> routine variation within a stable process, versus signals suggesting something outside that routine pattern. One detected stage does not establish that all variation is common-cause.</li>
-</ul>
-</div></details>
-<details class="conditions" id="charts"><summary>2. What each chart displays</summary><div class="conditions-body">
-<p><strong>Step Change Analysis:</strong> red points show observations; the blue line shows stage averages, both on the left-hand scale. The green CUSUM uses the right-hand scale. Stage Summary lists dates, Mean, SD and Change %. Individual final-stage confidence scores are not shown.</p>
-<p><strong>CUSUM:</strong> a cumulative sum—a running total of each observation’s difference from the whole-series mean. It rises for values above that mean and falls for values below it. Steeper movement means a larger difference per observation, not statistical significance. The separate CUSUM tab shows this line alone. A bend is not automatically a detected change, and “rising” does not necessarily mean “improving”.</p>
-<p><strong>Run Chart:</strong> observations in time order with a median line. This tool marks runs of six or more observations on the same side of the median, ignoring values exactly on it. It does not apply every published run-chart rule. Marked runs prompt investigation; they do not identify causes.</p>
-<p><strong>X-mR:</strong> the upper chart shows individual observations (X). The lower shows moving ranges (mR): absolute differences between successive values. There is no moving range for the first observation.</p>
-<ul>
-<li><strong>UNPL / LNPL:</strong> upper and lower natural process limits for individual values. Here they are the whole-series mean plus or minus 2.66 times the average moving range.</li>
-<li><strong>URL:</strong> upper range limit for mR, calculated as 3.267 times the average moving range.</li>
-</ul>
-<p>A point beyond a limit prompts investigation—not automatic blame or adjustment. These limits use the entire selected series, not separate stages. Shifts, seasonality and links between successive values can affect them. Limits are not targets, acceptable-performance standards or guaranteed 99.7% coverage.</p>
-</div></details>
-<details class="conditions" id="settings"><summary>3. Settings and practical cautions</summary><div class="conditions-body">
-<ul>
-<li><strong>Turn Length:</strong> controls when the algorithm stops testing short segments for further splits. It does not guarantee a minimum number of observations in every returned stage.</li>
-<li><strong>Loops:</strong> the number of random shuffles for each comparison. More loops reduce simulation variability but take longer. Small differences on rerunning can occur, especially near a threshold; extra loops do not fix unsuitable data.</li>
-<li><strong>Conf %:</strong> the minimum comparison score required for a split. Higher thresholds generally report fewer splits. The headline chart label shows this selected threshold. Individual final-stage scores are not shown because a score from an earlier split is not a separate test of the final stage. The setting is not a guarantee about cause or permanence.</li>
-<li><strong>Show 3SD Limits:</strong> adds each stage mean plus or minus three stage SDs. These bands describe spread—not confidence intervals for the mean, targets or the moving-range-based X-mR limits.</li>
-<li><strong>Start / End Date:</strong> limits the observations analysed. Changing the period changes the reference statistics and may change the result.</li>
-</ul>
-<p>Record your settings and period. Do not keep adjusting them to obtain a preferred answer. Too little data, missing records, seasonal patterns, gradual trends or related successive observations may require a different approach.</p>
-</div></details>
-<p class="reference-end"><strong>No chart alone establishes a cause, proves an intervention worked or replaces action on an urgent safety concern.</strong></p>
-<a class="more" href="interpret-results.html">Interpret your results and choose what to check next →</a><br/>
-<a class="more" href="./">Return to the analyser →</a></main>
-<div id="site-footer"></div>
-<script src="assets/site-chrome.js"></script>
+<p>The analyser reference is now part of <a href="interpret-results.html#reference">Interpreting your StepChange chart</a>.</p>
 </body>
 </html>
