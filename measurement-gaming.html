@@ -1,76 +1,13 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<link href="https://stepchangeanalysis.com/measurement-gaming.html" rel="canonical"/>
-<title>Gaming the Measure — Deming’s Point 11 and Balancing Measures — StepChangeAnalysis.com</title>
-<meta content="Why targets can distort behaviour, how gaming can happen, and how outcome, process and balancing measures help you check whether improvement is real." name="description"/>
-<meta content="Deming Point 11 targets, gaming the metric NHS, balancing measures improvement, measurement design NHS, Goodhart's law healthcare, NHS targets gaming, corridor care measurement, Bootstrap CUSUM balancing measures" name="keywords"/>
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-NZLMMS3ZGG"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NZLMMS3ZGG");</script>
-<link href="assets/styles.css" rel="stylesheet"/>
-<style>/* Scoped article presentation; shared navigation and styles remain unchanged. */
-body.tier3-short{background:#fff;color:#2c2c2b;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.tier3-page.article-wrap{box-sizing:border-box;max-width:824px;margin:0 auto;padding:32px 32px 56px;font-family:inherit;font-size:17px;line-height:1.65;color:#2c2c2b;background:transparent}
-.tier3-page *{box-sizing:border-box}
-.tier3-page h1{font-family:inherit;font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-.025em;margin:20px 0 16px;color:inherit;font-weight:700}
-.tier3-page h2{font-family:inherit;font-size:26px;line-height:1.3;letter-spacing:-.015em;color:inherit;border:0;padding:0;margin:0 0 16px}
-.tier3-page p{font-size:inherit;line-height:inherit;margin:0 0 16px}
-.tier3-page section{margin:40px 0 0;scroll-margin-top:110px}
-.tier3-page ul,.tier3-page ol{padding-left:24px;margin:16px 0}
-.tier3-page li{margin:8px 0;padding-left:3px}
-.tier3-page a{color:#1763aa;text-underline-offset:3px;overflow-wrap:anywhere;text-decoration:underline}
-.tier3-page .breadcrumb{font-size:14px;color:#625f5b;line-height:1.6;margin:0 0 24px}
-.tier3-page .article-flag{font-size:14px;font-weight:600;color:#1763aa;letter-spacing:.02em;background:none;padding:0;display:block;margin:0}
-.tier3-page .article-subtitle{font-size:21px;line-height:1.5;color:#514e4a;max-width:72ch;margin:0 0 16px}
-.tier3-page .article-meta{font-size:14px;color:#625f5b;line-height:1.5;margin-bottom:24px}
-.tier3-page .key-point{border-left:3px solid #2783de;background:#e5f2fc;border-radius:0 8px 8px 0;padding:20px 24px;margin:24px 0;color:#263c50}
-.tier3-page .key-point p:last-child{margin:8px 0 0}
-.tier3-page figure{margin:24px 0 32px;padding:0;border:1px solid #e6e5e3;border-radius:8px;overflow:hidden;background:#fff}
-.tier3-page figure img{display:block;width:100%;height:auto!important;max-width:100%;object-fit:contain}
-.tier3-page figcaption{font-family:inherit;font-size:14px;line-height:1.55;color:#514e4a;background:#f9f8f7;padding:16px 20px}
-.tier3-page figcaption a{display:inline-block;min-height:44px;padding:10px 0}
-.tier3-page .chart-open{display:inline-block;min-height:44px;padding:10px 20px;font-size:14px}
-.tier3-page .evidence-fold{margin:32px 0;border:1px solid #d5d3cf;border-radius:8px;background:#f9f8f7}
-.tier3-page summary{cursor:pointer;padding:16px 20px;min-height:56px;font-size:16px;font-weight:600;line-height:1.5;color:inherit}
-.tier3-page .fold-content{padding:8px 20px 20px}
-.tier3-page pre{font-family:Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;padding:20px;background:#f0efed;border:1px solid #e6e5e3;border-radius:8px;color:#2c2c2b;margin:16px 0}
-.tier3-page pre code{background:none;color:inherit;padding:0;font:inherit}
-.tier3-page .table-scroll{overflow-x:auto}
-.tier3-page table{border-collapse:collapse;font-size:16px;margin:8px 0 16px;width:100%;color:inherit}
-.tier3-page th,.tier3-page td{padding:10px 16px;border-bottom:1px solid #d5d3cf;text-align:left;background:none;color:inherit}
-.tier3-page .note,.tier3-page .article-footer{font-size:14px;line-height:1.6;color:#625f5b}
-.tier3-page .article-footer{border-top:1px solid #e6e5e3;padding:24px 0 0;margin-top:40px;background:none}
-.tier3-page .tool-link{padding:20px;background:#f9f8f7;border-radius:8px}
-.tier3-page a:focus-visible,.tier3-page summary:focus-visible{outline:3px solid #1763aa;outline-offset:4px}
-.skip-link{position:absolute;top:8px;left:16px;transform:translateY(-200%);padding:12px;background:#fff;color:#1763aa;z-index:9999}
-.skip-link:focus{transform:none}
-@media(max-width:600px){.tier3-page.article-wrap{padding:24px 20px 40px;font-size:16px}.tier3-page h2{font-size:24px}.tier3-page .article-subtitle{font-size:19px}.tier3-page .key-point{padding:16px}.tier3-page .fold-content{padding:0 12px 12px}.tier3-page figcaption{padding:12px 16px}}
-@media(prefers-color-scheme:dark){body.tier3-short{background:#191919;color:#fff}.tier3-page.article-wrap{color:#fff}.tier3-page a,.tier3-page .article-flag{color:#8cbcf0}.tier3-page .article-subtitle,.tier3-page figcaption,.tier3-page .article-meta,.tier3-page .breadcrumb,.tier3-page .note,.tier3-page .article-footer{color:#c8c5c0}.tier3-page .key-point{background:#202e3c;color:#fff}.tier3-page .evidence-fold,.tier3-page .tool-link,.tier3-page figcaption{background:#202020}.tier3-page .evidence-fold,.tier3-page figure,.tier3-page .article-footer,.tier3-page th,.tier3-page td{border-color:#555550}.tier3-page pre{background:#202020;border-color:#555550;color:#fff}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tier3-page *{transition:none!important;animation:none!important}}
-@media(prefers-color-scheme:dark){.tier3-page strong{color:inherit}.tier3-page .note{background:#202020;border-color:#555550}.tier3-page .article-subtitle{border-left-color:#5e9fe8}}
-@media(prefers-color-scheme:dark){.tier3-page .tool-link{color:#fff}.tier3-short #site-footer .page-footer,.tier3-short #site-footer p{color:#c8c5c0}.tier3-short #site-footer strong{color:#fff}.tier3-short #site-footer a{color:#8cbcf0!important}}
-
-.tier3-page h3{font-family:inherit;font-size:21px;line-height:1.4;color:inherit;font-weight:700;font-style:normal;margin:28px 0 12px}.tier3-page .source-list{font-size:14px;line-height:1.6}
-
-.tier3-page .anchor-alias{display:block;scroll-margin-top:110px}
-.tier3-page .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
-.tier3-page .concept-card{border:1px solid #c4d4e5;border-radius:8px;padding:20px;background:#f5f8fc}
-.tier3-page .concept-card:first-child{grid-column:1 / -1;width:66%;justify-self:center}
-.tier3-page .concept-card h3{margin:0 0 8px;font-size:20px}
-.tier3-page .concept-card p{margin:0}
-.tier3-page .chain{margin:24px 0;padding:20px 24px;border-left:3px solid #2783de;background:#f9f8f7;border-radius:0 8px 8px 0}
-.tier3-page .chain li{margin:12px 0}
-.tier3-page .related-list a{display:inline-block;min-height:44px;padding:8px 0}
-@media(max-width:600px){.tier3-page .concept-grid{grid-template-columns:1fr}.tier3-page .concept-card:first-child{width:100%;grid-column:auto}.tier3-page .chain{padding:16px 20px}}
-@media(prefers-color-scheme:dark){.tier3-page .concept-card{background:#202e3c;border-color:#61778e}.tier3-page .chain{background:#202020}}
-</style></head>
-<body class="tier3-short"><a class="skip-link" href="#main-content">Skip to content</a>
-<div id="site-header"></div>
-<main class="article-wrap tier3-page" id="main-content"><nav aria-label="Breadcrumb" class="breadcrumb"><a href="./">Home</a> › <a href="why-improvements-fail.html">Improvement guide</a> › <a href="why-improvements-fail.html#right-measures">Right Measures</a> › Gaming the Measure</nav><div class="article-flag">MEASUREMENT · TARGETS · BALANCING MEASURES</div><h1>Gaming the Measure</h1><p class="article-subtitle">When improving the reported number is easier than improving the work.</p><div class="article-meta">By Syd Stewart · Chartered Chemical Engineer</div><div class="key-point"><strong>The practical lesson</strong><p>A target can focus attention, but it can also reward a better-looking number. Check what changed for people, what changed in the work, and whether delay or harm moved elsewhere.</p></div><section id="section-deming"><h2>Why targets can distort behaviour</h2><p>Deming’s Point 11 warns against quotas and management by numerical goals, calling for leadership instead. A number does not explain the system that produces it or provide the means to improve it.</p><span class="anchor-alias" id="section-goodhart"></span><p>The concern often associated with <strong>Goodhart’s law</strong> is that a measure can become less useful when people are rewarded or penalised for hitting it. Gaming is a risk, not an inevitable response to every target. Pressure, definitions and incentives matter.</p><p>Start by asking whether the measure still represents its intended purpose. A shorter reported wait is useful only if people receive appropriate help sooner—not simply if the clock stops earlier.</p></section><section id="section-how"><h2>How the number can improve without the service</h2><ul><li><strong>Retiming:</strong> move work across a reporting boundary or change when a clock starts or stops.</li><li><strong>Reclassification:</strong> move cases into a category excluded from the measure.</li><li><strong>Selection:</strong> prioritise easier cases while people with greater needs wait longer.</li><li><strong>Incomplete recording:</strong> leave difficult contacts, delays or adverse outcomes out of the data.</li></ul><p>These are possible mechanisms to investigate, not accusations about a particular service. Involve staff and people using the service; check definitions and records before concluding that anyone has deliberately manipulated results.</p></section><section id="section-nhs"><h2>A corridor-care example</h2><p>Suppose a hospital targets the number of patients in corridors at one daily census. That count could fall even if corridor use grows at other times or patients wait in a differently labelled space.</p><p>Keep the snapshot if it is useful, but pair it with the duration and scale of the problem: for example, patient-hours in unsuitable spaces, long waits and safety concerns. Keep definitions consistent and record exclusions. The <a href="corridor-care-2029.html#section-measures">corridor-care worked example</a> shows a proposed evaluation—not evidence of a completed improvement.</p></section><section id="section-defence"><h2>Use a small, connected set of measures</h2><p><a href="types-of-measures.html">Outcome, process and balancing measures</a> answer different questions:</p><ul><li><strong>Outcome:</strong> did the result that matters improve—for example, less time waiting for appropriate care?</li><li><strong>Process:</strong> did the intended change happen—for example, were agreed discharge tasks completed when needed?</li><li><strong>Balancing:</strong> did the change create problems elsewhere—for example, more repeat contacts, workload or unequal access?</li></ul><p>This makes misleading improvement easier to challenge. It does not make the measures impossible to game, or prove that the intervention caused an outcome.</p></section><section id="section-design"><h2>Agree the checks before making the change</h2><ol><li>State the intended benefit and who should experience it.</li><li>Define each measure, its denominator, exclusions and data source.</li><li>Record a baseline and predict what should change, by when.</li><li>Check implementation, data quality, differences between groups and possible harm.</li><li>Review results with staff and service users, including evidence that challenges the preferred story.</li></ol></section><section id="section-cusum"><h2>Read the pattern, not just the score</h2><p>Use suitable time-ordered data rather than two selected before-and-after figures. <a href="variation-and-spc.html#choose-a-chart">Choose a chart that fits the question and data</a>. A fitted change in a retrospective StepChange chart can guide investigation; it does not establish the cause or show that every measure improved.</p><p>Avoid <a href="variation-and-spc.html#tampering">tampering with the process after routine fluctuations</a>. Equally, do not ignore poor performance or a safety concern while waiting for a statistical signal.</p></section><section id="take-further"><h2>How to take this further</h2><p><strong>Start with <a href="why-improvements-fail.html#right-measures">Right Measures</a></strong> in the improvement guide. Then use the other two questions to connect the explanation, the change and its evaluation.</p><ul class="related-list"><li><a href="types-of-measures.html">Types of Measures</a> — build a balanced evaluation</li><li><a href="why-improvements-fail.html#right-problem">Right Problem</a> — check the difficulty behind the reported number</li><li><a href="why-improvements-fail.html#right-intervention">Right Intervention</a> — test a change that addresses that difficulty</li></ul><p>Return to <a href="why-improvements-fail.html">Why Improvement Programmes Fail</a> for the complete framework.</p><p class="tool-link"><a href="interpret-results.html">Read your StepChange chart and decide what to check next →</a> Use a chart alongside the intervention history and other evidence, not as a substitute for an explanation.</p></section><section id="sources"><h2>Source and scope</h2><p class="note"><a href="https://deming.org/explore/fourteen-points/">The Deming Institute: the 14 Points</a>, particularly Points 10 and 11. The gaming mechanisms and corridor scenario above are explanatory examples, not findings about a named organisation.</p></section><div class="article-footer">Independent analysis by Syd Stewart / StepChangeAnalysis.com · Revised concise edition</div></main>
-<div id="site-footer"></div>
-<script src="assets/site-chrome.js"></script>
+<title>When the measure becomes the target</title>
+<link href="https://stepchangeanalysis.com/types-of-measures.html" rel="canonical"/>
+<meta http-equiv="refresh" content="0; url=types-of-measures.html#gaming"/>
+</head>
+<body>
+<p>This page is now part of <a href="types-of-measures.html#gaming">Types of measures</a>.</p>
 </body>
 </html>
