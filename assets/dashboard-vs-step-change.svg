@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="1200" height="1200" fill="#fff"/>
+<text x="600" y="78" font-size="46" font-weight="700" fill="#002d5b" text-anchor="middle">Same data, two views</text>
+<text x="600" y="126" font-size="27" fill="#3f4d5a" text-anchor="middle">Average waiting time, days, monthly (lower is better)</text>
+<text x="130" y="205" font-size="34" font-weight="700" fill="#002d5b">What the dashboard shows</text>
+<text x="130" y="243" font-size="25" fill="#3f4d5a">Red, amber, green against a target: flips back and forth</text>
+<line x1="130" y1="472" x2="1110" y2="472" stroke="#64748b" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="122" y="480" font-size="22" fill="#3f4d5a" text-anchor="end">target</text>
+<circle cx="150" cy="490" r="15" fill="#1d9e75"/>
+<circle cx="191" cy="477" r="15" fill="#1d9e75"/>
+<circle cx="232" cy="505" r="15" fill="#1d9e75"/>
+<circle cx="273" cy="481" r="15" fill="#1d9e75"/>
+<circle cx="313" cy="462" r="15" fill="#e0a100"/>
+<circle cx="354" cy="428" r="15" fill="#c0392b"/>
+<circle cx="395" cy="444" r="15" fill="#e0a100"/>
+<circle cx="436" cy="518" r="15" fill="#1d9e75"/>
+<circle cx="477" cy="489" r="15" fill="#1d9e75"/>
+<circle cx="518" cy="513" r="15" fill="#1d9e75"/>
+<circle cx="559" cy="515" r="15" fill="#1d9e75"/>
+<circle cx="600" cy="497" r="15" fill="#1d9e75"/>
+<circle cx="640" cy="427" r="15" fill="#c0392b"/>
+<circle cx="681" cy="422" r="15" fill="#c0392b"/>
+<circle cx="722" cy="419" r="15" fill="#c0392b"/>
+<circle cx="763" cy="367" r="15" fill="#c0392b"/>
+<circle cx="804" cy="497" r="15" fill="#1d9e75"/>
+<circle cx="845" cy="482" r="15" fill="#1d9e75"/>
+<circle cx="886" cy="427" r="15" fill="#c0392b"/>
+<circle cx="927" cy="453" r="15" fill="#e0a100"/>
+<circle cx="967" cy="450" r="15" fill="#e0a100"/>
+<circle cx="1008" cy="394" r="15" fill="#c0392b"/>
+<circle cx="1049" cy="441" r="15" fill="#c0392b"/>
+<circle cx="1090" cy="493" r="15" fill="#1d9e75"/>
+<text x="130" y="650" font-size="34" font-weight="700" fill="#002d5b">What step change analysis shows</text>
+<text x="130" y="688" font-size="25" fill="#3f4d5a">One lasting shift for the worse, around month 13</text>
+<polyline points="150,910 191,897 232,925 273,901 313,882 354,848 395,864 436,938 477,909 518,933 559,935 600,917 640,847 681,842 722,839 763,787 804,917 845,902 886,847 927,873 967,870 1008,814 1049,861 1090,913" fill="none" stroke="#9aa8b8" stroke-width="2.5"/>
+<circle cx="150" cy="910" r="9" fill="#2c2c2b"/>
+<circle cx="191" cy="897" r="9" fill="#2c2c2b"/>
+<circle cx="232" cy="925" r="9" fill="#2c2c2b"/>
+<circle cx="273" cy="901" r="9" fill="#2c2c2b"/>
+<circle cx="313" cy="882" r="9" fill="#2c2c2b"/>
+<circle cx="354" cy="848" r="9" fill="#2c2c2b"/>
+<circle cx="395" cy="864" r="9" fill="#2c2c2b"/>
+<circle cx="436" cy="938" r="9" fill="#2c2c2b"/>
+<circle cx="477" cy="909" r="9" fill="#2c2c2b"/>
+<circle cx="518" cy="933" r="9" fill="#2c2c2b"/>
+<circle cx="559" cy="935" r="9" fill="#2c2c2b"/>
+<circle cx="600" cy="917" r="9" fill="#2c2c2b"/>
+<circle cx="640" cy="847" r="9" fill="#2c2c2b"/>
+<circle cx="681" cy="842" r="9" fill="#2c2c2b"/>
+<circle cx="722" cy="839" r="9" fill="#2c2c2b"/>
+<circle cx="763" cy="787" r="9" fill="#2c2c2b"/>
+<circle cx="804" cy="917" r="9" fill="#2c2c2b"/>
+<circle cx="845" cy="902" r="9" fill="#2c2c2b"/>
+<circle cx="886" cy="847" r="9" fill="#2c2c2b"/>
+<circle cx="927" cy="873" r="9" fill="#2c2c2b"/>
+<circle cx="967" cy="870" r="9" fill="#2c2c2b"/>
+<circle cx="1008" cy="814" r="9" fill="#2c2c2b"/>
+<circle cx="1049" cy="861" r="9" fill="#2c2c2b"/>
+<circle cx="1090" cy="913" r="9" fill="#2c2c2b"/>
+<line x1="130" y1="905" x2="620" y2="905" stroke="#185fa5" stroke-width="7"/>
+<line x1="620" y1="905" x2="620" y2="859" stroke="#185fa5" stroke-width="7"/>
+<line x1="620" y1="859" x2="1110" y2="859" stroke="#185fa5" stroke-width="7"/>
+<rect x="220" y="747" width="380" height="58" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="3"/>
+<text x="410" y="785" font-size="25" font-weight="700" fill="#8f2a1f" text-anchor="middle">a real shift: act on this</text>
+<line x1="600" y1="776" x2="614" y2="845" stroke="#c0392b" stroke-width="3"/>
+<text x="140" y="945" font-size="22" fill="#185fa5">average about 51</text>
+<text x="1100" y="899" font-size="22" fill="#185fa5" text-anchor="end">average about 55</text>
+<rect x="80" y="1062" width="1040" height="86" rx="18" fill="#002d5b"/>
+<text x="600" y="1098" font-size="29" font-weight="700" fill="#fff" text-anchor="middle">Dashboards show what happened.</text>
+<text x="600" y="1134" font-size="29" font-weight="700" fill="#fff" text-anchor="middle">Step change analysis shows what changed.</text>
+<text x="1170" y="1186" font-size="20" fill="#64748b" text-anchor="end">An illustration, not real data &#183; stepchangeanalysis.com</text>
+</svg>
