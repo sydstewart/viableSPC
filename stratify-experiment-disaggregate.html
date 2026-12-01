@@ -1,543 +1,110 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="canonical" href="https://stepchangeanalysis.com/stratify-experiment-disaggregate.html">
-    <title>PDSA Cycle: How to Tell If Your Improvement Is Real — Stratify, Experiment, Disaggregate — StepChangeAnalysis.com</title>
-    <meta name="description" content="When your run chart or SPC chart shows no step change, Joiner's three strategies tell you what to do next: Stratify (find who is already doing it better), Experiment (PDSA with a pre-specified prediction tested by Bootstrap CUSUM), Disaggregate (find which pathway is driving the aggregate). NHS quality improvement examples throughout.">
-    <meta name="keywords" content="Joiner stratify experiment disaggregate, common cause variation improvement, Fourth Generation Management p141, PDSA Bootstrap CUSUM, Deming system of profound knowledge, stable system improvement, NHS improvement method">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Improving a Stable Process — StepChangeAnalysis.com</title>
+<meta content="What to do when a process is stable but not good enough: three strategies for common cause variation: stratify, experiment and disaggregate." name="description"/>
+<link href="https://stepchangeanalysis.com/stratify-experiment-disaggregate.html" rel="canonical"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-NZLMMS3ZGG"></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-NZLMMS3ZGG");
+    </script>
+<link href="assets/styles.css" rel="stylesheet"/>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZLMMS3ZGG"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NZLMMS3ZGG");</script>
-
-    <link rel="stylesheet" href="assets/styles.css">
+<style>
+main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c2c2b}
+.improvement-page h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 20px;color:#002d5b}
+.improvement-page h2{font:700 25px/1.3 system-ui,sans-serif;color:#002d5b;margin:0 0 16px}
+.improvement-page p{margin:0 0 16px}.improvement-page section{margin-top:36px;padding-top:28px;border-top:1px solid #dededc}
+.improvement-page ul{padding-left:24px;margin:12px 0 16px}.improvement-page li{margin-bottom:8px}
+.improvement-page a{color:#185fa5;text-underline-offset:3px;overflow-wrap:anywhere}.improvement-page .more{display:inline-block;padding:10px 0;min-height:44px;box-sizing:border-box}
+.improvement-page .summary{padding:20px 24px;background:#eef4fa;border-left:4px solid #185fa5;margin:32px 0 0}
+.improvement-page .conditions{margin:24px 0 12px;border:1px solid #cbd5df;border-radius:8px;background:#f1f5f9}
+.improvement-page .conditions summary{padding:14px 16px;min-height:48px;box-sizing:border-box;cursor:pointer;font-weight:650;color:#002d5b}
+.improvement-page .conditions-body{padding:0 16px 8px}.improvement-page summary:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
+.improvement-page .summary p{margin:0}.improvement-page a:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
+@media(max-width:600px){main.improvement-page{padding:28px 20px 40px;font-size:16px}.improvement-page h2{font-size:23px}}
+.improvement-page h3{font:700 19px/1.35 system-ui,sans-serif;color:#002d5b;margin:20px 0 8px}
+.improvement-page .message{padding:16px 20px;background:#e6f4ef;border-left:4px solid #1d9e75;margin:20px 0}.improvement-page .message p{margin:0}
+.improvement-page table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 16px}.improvement-page th,.improvement-page td{border:1px solid #cbd5df;padding:8px 10px;text-align:left;vertical-align:top}.improvement-page th{background:#eef4fa;color:#002d5b}.improvement-page td:first-child{white-space:nowrap}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What to do when a process is stable but not good enough", "description": "What to do when a process is stable but not good enough: three strategies for common cause variation: stratify, experiment and disaggregate.", "author": {"@type": "Person", "name": "Syd Stewart"}, "publisher": {"@type": "Organization", "name": "StepChangeAnalysis.com", "url": "https://stepchangeanalysis.com/"}, "dateModified": "2026-12-01", "inLanguage": "en-GB", "mainEntityOfPage": "https://stepchangeanalysis.com/stratify-experiment-disaggregate.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I do when a process is stable but not good enough?", "acceptedAnswer": {"@type": "Answer", "text": "Stop looking for a single cause, because there isn't one: the results come from the system as a whole. Use three strategies, in order: stratify the data to see whether some groups do better; experiment, testing a change on a small scale with a written prediction; and disaggregate the process to find which part contributes most. Then change the system there."}}, {"@type": "Question", "name": "What is common cause variation?", "acceptedAnswer": {"@type": "Answer", "text": "The routine ups and downs that come from the way a process is designed and run, present all the time. A process with only common cause variation is stable, or predictable, but it may still be stable at a level that is not good enough."}}, {"@type": "Question", "name": "What is the difference between stratifying and disaggregating?", "acceptedAnswer": {"@type": "Answer", "text": "Stratifying splits the results by who or where, such as sites, teams or types of case, to see whether some do better. Disaggregating splits the process by how, into its steps, routes or mechanisms, to find which one drives most of the problem."}}]}</script>
 </head>
 <body>
-
 <div id="site-header"></div>
-
-<main class="article-wrap">
-
-    <div class="breadcrumb"><a href="./">Home</a> &rsaquo; <a href="why-improvements-fail.html">Design the Fix?</a> &rsaquo; Stratify, Experiment, Disaggregate</div>
-    <div class="article-flag">&#128202; Quality Improvement &middot; PDSA &middot; NHS Improvement Method &middot; Joiner p.141</div>
-
-    <h1>PDSA Cycle: How to Tell If Your Improvement Is Real</h1>
-    <p class="article-subtitle">When a run chart or SPC chart shows a system is stable but performing at the wrong level, the instinct is to intervene harder. Joiner&rsquo;s answer &mdash; drawn from page 141 of <em>Fourth Generation Management</em> &mdash; is to think harder first. Three strategies &mdash; Stratify, Experiment, Disaggregate &mdash; reveal what the aggregate data conceals: who is already doing it better, whether any tested change actually moves the measure, and which part of the process is driving the result you need to change.</p>
-    <div class="article-meta">StepChangeAnalysis.com &nbsp;&middot;&nbsp; Source: Joiner, <em>Fourth Generation Management</em>, p.141 &nbsp;&middot;&nbsp; <a href="./" style="color:#0056b3;font-weight:600;">Open the StepChange Analyzer</a></div>
-
-    <!-- Promise block -->
-    <div class="callout blue" style="margin-top:18px;">
-        <strong>The PDSA Study step — done properly</strong>
-        <p>Most NHS improvement programmes implement at scale first and evaluate afterwards. The result: interventions that feel like they worked, data that is inconclusive, and no way to know what to do next. This page shows how to run a genuine PDSA experiment — with a pre-specified prediction, a rigorous Study step, and an honest answer from your own data.</p>
-    </div>
-
-    <!-- Slim routing box -->
-    <div class="cta-box" style="padding:14px 20px;margin:16px 0 24px;">
-        <p style="margin:0 0 8px;font-size:0.95em;">Already know what to do next? Go straight to the tool.</p>
-        <a href="./" class="cta-btn">&#9654; Open the StepChange Analyzer</a>
-        <p style="margin:10px 0 0;font-size:0.88em;">Next: <a href="interpret-results.html" style="color:white;font-weight:600;">Interpret results</a> &nbsp;&rarr;&nbsp; <a href="interpret-results.html#no-change" style="color:white;font-weight:600;">No change detected — what next?</a></p>
-    </div>
-
-    <!-- Summary box -->
-    <div style="background:#f0f4f8;border:2px solid var(--brand-mid);border-radius:10px;padding:24px 28px;margin:0 0 36px;font-family:system-ui,sans-serif;">
-        <div style="font-size:0.68em;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--brand-mid);margin-bottom:14px;">&#128203; The three strategies at a glance</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;">
-            <div style="background:white;border-radius:8px;padding:16px;border-left:4px solid var(--brand-blue);">
-                <div style="font-weight:700;color:var(--brand-blue);font-size:0.95em;margin-bottom:6px;">1. Stratify — find who is already doing it better</div>
-                <div style="font-size:0.88em;color:var(--text);line-height:1.6;">Break the aggregate into subgroups. Which ward, team, or trust is achieving better results within the same system? That is a Bright Spot — and the starting point for a transferable, testable improvement hypothesis. Used in NHS quality improvement to identify positive deviance before designing interventions.</div>
-            </div>
-            <div style="background:white;border-radius:8px;padding:16px;border-left:4px solid var(--orange);">
-                <div style="font-weight:700;color:var(--brand-blue);font-size:0.95em;margin-bottom:6px;">2. Experiment — test whether the change is real</div>
-                <div style="font-size:0.88em;color:var(--text);line-height:1.6;">Run a genuine PDSA cycle: write the prediction before implementation, then test it with Bootstrap CUSUM in the Study step. A pre-specified prediction is what separates honest improvement evidence from "the numbers look better this month." The method used by NHS QI teams to confirm structural change.</div>
-            </div>
-            <div style="background:white;border-radius:8px;padding:16px;border-left:4px solid var(--green);">
-                <div style="font-weight:700;color:var(--brand-blue);font-size:0.95em;margin-bottom:6px;">3. Disaggregate — find what is driving the measure</div>
-                <div style="font-size:0.88em;color:var(--text);line-height:1.6;">Divide the process into its component mechanisms. The aggregate metric combines multiple distinct pathways. Disaggregation identifies which pathway is responsible for most of the problem — so the PDSA experiment targets the right constraint, not the most visible one.</div>
-            </div>
-        </div>
-    </div>
-
-    <details class="toc-details">
-        <summary>&#9776;&nbsp; Contents</summary>
-        <div class="toc-inner">
-            <ol>
-                <li><a href="#section-context">When the run chart shows no improvement — the problem these strategies solve</a></li>
-                <li><a href="#section-stratify">Strategy 1 — Stratify: find who is already doing it better</a></li>
-                <li><a href="#section-experiment">Strategy 2 — Experiment: how to run a PDSA cycle that gives an honest answer</a>
-                    <ul style="margin-top:4px;">
-                        <li><a href="#section-checking">Checking your prediction with the StepChange Analyser</a></li>
-                        <li><a href="#section-worked-example">A worked example — DOAC review programme</a></li>
-                    </ul>
-                </li>
-                <li><a href="#section-disaggregate">Strategy 3 — Disaggregate: find which pathway is driving your measurement</a></li>
-                <li><a href="#section-sequence">The sequence — how the three strategies work together in a QI programme</a></li>
-                <li><a href="#section-deming">The Deming connection — System of Profound Knowledge</a></li>
-                <li><a href="#section-pdsa">The PDSA cycle — where Bootstrap CUSUM fits in the Study step</a></li>
-                <li><a href="#section-examples">NHS applied examples</a></li>
-            </ol>
-        </div>
-    </details>
-
-    <h2 id="section-context">When the run chart shows no improvement — the problem these strategies solve</h2>
-
-    <p>A system is stable. The run chart or SPC chart shows common cause variation — the process is in control, but at a level that is not good enough. Previous PDSA cycles have not moved it. Previous improvement programmes have not moved it. The temptation is to try a bigger version of the same intervention, implement at scale, or commission another review.</p>
-
-    <p>Joiner&rsquo;s diagnosis is precise: the problem is not insufficient effort. It is insufficient <em>understanding</em>. The aggregate metric obscures three things that are essential for quality improvement — who is doing it differently, whether any tested change actually works, and which specific mechanism within the process is responsible for most of the problem.</p>
-
-    <p>Until all three questions are answered, any intervention is a guess. It may be a well-intentioned, evidence-informed guess — but it is still a guess. Stratify, Experiment, and Disaggregate replace guessing with knowing. They are the method that makes the PDSA Study step mean something.</p>
-
-    <div class="callout blue">
-        <strong>Why aggregate NHS data blocks quality improvement</strong>
-        <p>An aggregate metric — national A&amp;E four-hour performance, trust-level HSMR, ward-level medication error rate — is a summary. Summaries are useful for tracking direction. They are useless for identifying causes. An aggregate that is stable in common cause variation is telling you the average of a set of processes that may be very different from each other. Some wards or trusts may be performing well. Others may be failing. The average obscures both. Stratification is the act of looking inside the average — and it is the first move in any honest quality improvement investigation.</p>
-    </div>
-
-    <hr>
-
-    <h2 id="section-stratify">Strategy 1 — Stratify: find who is already doing it better (positive deviance in QI)</h2>
-
-    <p>Stratification means breaking the aggregate data into meaningful subgroups and asking whether the variation between those subgroups explains the overall result. The subgroups might be sites, teams, patient groups, time periods, geographies, product types, or any other dimension that might plausibly drive different performance.</p>
-
-    <div class="dark-box">
-        <h3>The stratification question</h3>
-        <p>If the aggregate metric is stable at an unacceptable level, ask: <strong>is everyone performing at this level, or does the aggregate conceal some units performing well and others performing badly?</strong></p>
-        <p style="margin-top:10px;">If performance is uniformly poor across all subgroups, the cause is in the shared system — the conditions, resources, or design that all subgroups have in common. The solution is a system redesign that reaches every subgroup simultaneously.</p>
-        <p style="margin-top:10px;">If performance varies significantly between subgroups, the cause is in what differentiates them. Some subgroups have found a way to perform better within the same overall system. Those subgroups are Bright Spots — and the question becomes: <em>what are they doing differently, and can it be standardised?</em></p>
-    </div>
-
-    <div class="timeline-box">
-        <h3>&#128270; How to stratify</h3>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 1</span>
-            <span class="timeline-text">
-                <strong>Choose the stratification dimensions.</strong> Start with the dimensions most likely to explain variation: geography (site, region, trust), patient group (age, diagnosis, complexity), time (season, shift, day of week), and process pathway (route, channel, team). Do not stratify by everything at once — choose the two or three dimensions most plausible given what you know about the system.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 2</span>
-            <span class="timeline-text">
-                <strong>Run Bootstrap CUSUM on each subgroup separately.</strong> A change point that is invisible in the aggregate may be clearly visible in a subgroup. Equally, a change point that appears in the aggregate may be driven by a single outlier subgroup — detectable only by looking at each subgroup independently.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 3</span>
-            <span class="timeline-text">
-                <strong>Identify the Bright Spots.</strong> Which subgroups are performing significantly better than the aggregate? Are they sustaining that performance over time — a genuine structural difference, detectable as a consistently lower level in their Bootstrap CUSUM output — or is it a temporary fluctuation? A Bright Spot that is genuinely structurally different is worth studying. See <a href="bright-spots.html">Bright Spots</a> for the investigation framework.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 4</span>
-            <span class="timeline-text">
-                <strong>Ask what the Bright Spot is doing differently — and whether it can be standardised.</strong> Deming&rsquo;s question applies: &ldquo;by what method?&rdquo; A Bright Spot that cannot describe its own mechanism cannot be replicated. A Bright Spot that can describe a specific, transferable practice is the seed of the next experiment.
-            </span>
-        </div>
-    </div>
-
-    <div class="callout orange">
-        <strong>&#9888;&#65039; The stratification trap — explaining away variation</strong>
-        <p>Stratification can be used honestly or defensively. Honestly: to find subgroups that are performing better and understand why. Defensively: to explain away poor performance by finding a reason why &ldquo;our subgroup is different.&rdquo; The test is simple — does the stratification lead to a transferable insight that could improve the aggregate, or does it lead to a conclusion that nothing can be done? If the latter, the stratification is not analytical discipline. It is rationalisation.</p>
-    </div>
-
-    <hr>
-
-    <h2 id="section-experiment">Strategy 2 — Experiment: how to run a PDSA cycle that gives you an honest answer</h2>
-
-    <p>Experimentation is the act of testing a change on a small scale, with a pre-specified prediction, before implementing it at scale. It is the direct application of Deming&rsquo;s PDSA cycle — and it is the strategy most consistently absent from NHS improvement programmes, which tend to implement at scale first and evaluate (or not) afterwards.</p>
-
-    <p>The pre-specification is not a bureaucratic formality. It is the mechanism that makes the PDSA Study step honest. Without a pre-specified prediction, any subsequent data movement — including random common cause fluctuation in a run chart — can be interpreted as evidence the intervention worked. This is the most common form of false attribution in quality improvement work, and it is almost invisible because it feels like rigour. It is how improvement programmes produce confident-sounding reports while the underlying measure stays flat.</p>
-
-    <div class="dark-box">
-        <h3>&#128221; What a pre-specified experiment looks like</h3>
-        <p>Before implementing a change, state in writing:</p>
-        <ul style="margin-top:10px;line-height:2.2;">
-            <li><strong>What will change:</strong> the specific intervention, applied to which subgroup, starting when.</li>
-            <li><strong>What metric will move:</strong> the primary outcome measure — not a process measure, not a proxy, but the metric that matters.</li>
-            <li><strong>Which metric will move first:</strong> the leading indicator, if one exists — and the expected lag between the leading indicator change point and the outcome change point.</li>
-            <li><strong>The direction:</strong> up or down.</li>
-            <li><strong>The timing:</strong> within how many periods of the intervention start do you expect a Bootstrap CUSUM change point to be detectable?</li>
-            <li><strong>The confidence threshold:</strong> 90%, 95%, or 99% — and why.</li>
-            <li><strong>The balancing measures:</strong> what could get worse if this intervention works — and you will monitor those simultaneously.</li>
-        </ul>
-        <p style="margin-top:12px;">If the change point appears at the predicted time, in the predicted direction, in the predicted metric, at the predicted confidence level — and the balancing measures have not deteriorated — the experiment has produced genuine evidence. That is the Study step of PDSA. Act by standardising and scaling. Then Plan the next PDSA cycle.</p>
-        <p style="margin-top:10px;">If the change point does not appear: the intervention did not work at this level for this constraint. Return to Stratify or Disaggregate to refine the understanding before the next experiment. Do not scale the intervention.</p>
-    </div>
-
-    <div class="callout blue">
-        <strong>Bootstrap CUSUM is the Study step of PDSA</strong>
-        <p>The PDSA cycle is only as strong as its Study step. Without a rigorous method for detecting whether a change produced a genuine structural shift — rather than a temporary fluctuation or a seasonal effect — the Study step defaults to judgement: &ldquo;it feels like it worked&rdquo; or &ldquo;the numbers are better this month.&rdquo; Bootstrap CUSUM replaces that judgement with a pre-committed statistical test. It answers, at a specified confidence level, whether the data shows a structural change point — and it dates that change point so you can verify it coincides with the intervention. That is the Study step done properly.</p>
-    </div>
-
-    <div class="dark-box" id="section-checking">
-        <p>The pre-specified prediction is written before implementation. The StepChange Analyser is how you test it afterwards. Here is the exact sequence:</p>
-
-        <div class="timeline-box" style="margin-top:18px;">
-            <div class="timeline-item">
-                <span class="timeline-date">Step 1</span>
-                <span class="timeline-text">
-                    <strong>Collect the data in the required format.</strong> One row per time period. Two columns: date (YYYY-MM or YYYY for annual data) and the metric value. Include data from before the intervention — you need the pre-intervention baseline so Bootstrap CUSUM can detect where the level shifts. A minimum of 12 pre-intervention periods is recommended; more gives greater detection power.
-                </span>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Step 2</span>
-                <span class="timeline-text">
-                    <strong>Upload to the StepChange Analyser and set the parameters to match your pre-specification.</strong> Set the confidence threshold to exactly the level you committed to in your written prediction — 90%, 95%, or 99%. Do not raise or lower the threshold after seeing the data. Changing the threshold post-hoc is the statistical equivalent of moving the goalposts. Set Turn Length to approximately 10% of your total data length (minimum 5).
-                </span>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Step 3</span>
-                <span class="timeline-text">
-                    <strong>Click Recalculate Chart. Read the CUSUM line, not the raw data line.</strong> The green CUSUM line shows cumulative deviation from the mean. A genuine structural change point appears as a sharp inflection — a clear change in the slope of the CUSUM line — at the point the algorithm identifies as statistically significant. The vertical marker shows the change point date.
-                </span>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Step 4</span>
-                <span class="timeline-text">
-                    <strong>Compare the change point date to your intervention date.</strong> The question is not "did the numbers improve?" It is "did a structural change point appear at the predicted time, in the predicted direction, at the predicted confidence level?" If the change point precedes your intervention, something else caused the shift. If it follows by more than your predicted lag, the intervention may have worked but later than expected — note that and investigate why. If no change point appears, the intervention did not produce a detectable structural change at this confidence level.
-                </span>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Step 5</span>
-                <span class="timeline-text">
-                    <strong>Check the balancing measures using the same method.</strong> Upload the data for each balancing measure and run the same analysis. If a change point appears in a balancing measure in an adverse direction, that is a harm signal — even if the primary metric confirmed the prediction. A confirmed primary change point with an adverse balancing change point means the intervention worked on the target but created a cost elsewhere. Do not scale until that cost is understood.
-                </span>
-            </div>
-        </div>
-    </div>
-
-    <div class="callout blue" id="section-worked-example">
-        <strong>&#128203; A worked example — what the written prediction looks like</strong>
-        <p>Before implementing a pharmacy-led DOAC review programme across three wards:</p>
-        <ul style="margin-top:10px;line-height:2.2;">
-            <li><strong>What will change:</strong> Pharmacist review of all new DOAC prescriptions within 24 hours of initiation, Wards 7, 8, and 9, commencing 1 September.</li>
-            <li><strong>Primary metric:</strong> Monthly rate of DOAC-related adverse drug reactions per 1,000 patient-days on those three wards.</li>
-            <li><strong>Leading indicator:</strong> Proportion of DOAC prescriptions with documented renal function check at initiation — expected to shift first, within 4–6 weeks.</li>
-            <li><strong>Direction:</strong> Down (reduction in adverse reaction rate).</li>
-            <li><strong>Timing:</strong> A Bootstrap CUSUM change point detectable within 6 months of the intervention start date.</li>
-            <li><strong>Confidence threshold:</strong> 90% — chosen because the dataset is small (monthly data, three wards) and a lower threshold is needed for adequate detection power at this sample size.</li>
-            <li><strong>Balancing measures:</strong> Rate of anticoagulation omissions (risk that review creates delay or omission); time from admission to first DOAC dose (risk of therapeutic gap).</li>
-        </ul>
-        <p style="margin-top:14px;"><strong>How to check it:</strong> On 1 March (six months later), upload the September–February data appended to the pre-intervention baseline to the StepChange Analyser. Set confidence to 90%, X-axis to Month, Y-axis to ADR Rate. Click Recalculate. If a change point appears between September and November and the CUSUM line slopes downward from that point — and the balancing measure uploads show no adverse change point — the prediction is confirmed. Act: standardise and prepare to scale to other wards. Plan the next PDSA.</p>
-    </div>
-
-    <div class="numbers-box">
-        <table>
-            <thead><tr>
-                <th>PDSA phase</th>
-                <th>What it requires</th>
-                <th>Bootstrap CUSUM role</th>
-            </tr></thead>
-            <tbody>
-                <tr>
-                    <td><strong>Plan</strong></td>
-                    <td>A specific change, a specific prediction, a specific metric, a specific confidence threshold, a specific timeframe. Written down before implementation.</td>
-                    <td>Defines the test: which metric, which threshold, which timeframe. Without this, the Study step has no benchmark.</td>
-                </tr>
-                <tr>
-                    <td><strong>Do</strong></td>
-                    <td>Implement the change at small scale. Collect data consistently. Do not make additional changes during the Do phase — they muddy the baseline.</td>
-                    <td>Data is collected in the format required for Bootstrap CUSUM input: date and metric value, one row per period.</td>
-                </tr>
-                <tr>
-                    <td><strong>Study</strong></td>
-                    <td>Test the prediction against the data. Did a change point appear? When? In which metric? At what confidence level? Did balancing measures hold?</td>
-                    <td><strong>Bootstrap CUSUM is the Study step.</strong> Run the algorithm at the pre-specified confidence level. Compare the change point date to the intervention date. Check the direction. Check the balancing measures.</td>
-                </tr>
-                <tr>
-                    <td><strong>Act</strong></td>
-                    <td>If the change point confirmed the prediction: standardise and scale. If not: return to Plan with the new understanding. Do not scale an intervention that did not produce a confirmed change point.</td>
-                    <td>The change point date and magnitude inform the standardisation — you know exactly when the shift occurred and how large it was. Future monitoring runs Bootstrap CUSUM to detect any subsequent reversal.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <hr>
-
-    <h2 id="section-disaggregate">Strategy 3 — Disaggregate: find which pathway is driving your measurement</h2>
-
-    <p>Disaggregation means dividing the process into its component mechanisms and managing those mechanisms separately. An aggregate metric — total events, overall rate, national average — is a sum of several distinct pathways, each with its own root cause and its own solution. Managing the total without understanding the components is managing the wrong thing.</p>
-
-    <p>Joiner&rsquo;s insight is that the dominant mechanism — the one pathway responsible for the majority of the total — is rarely obvious from the aggregate. It requires dividing the data by process type, route, mechanism, or cause until the dominant contributor is visible. Once visible, it can be addressed specifically. Fix the dominant mechanism and the aggregate will move. Fix a minor mechanism and the aggregate will barely shift, regardless of how successful the local intervention was.</p>
-
-    <div class="timeline-box">
-        <h3>&#9965;&#65039; How to disaggregate</h3>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 1</span>
-            <span class="timeline-text">
-                <strong>Map the pathways that contribute to the aggregate metric.</strong> For a patient safety metric: list every distinct mechanism by which the adverse event can occur. For a waiting time metric: list every pathway through the system that contributes to total wait. For an error rate: list every step in the process where the error can originate. A fishbone diagram or process map is the right tool here — not statistical analysis. You need to understand the structure before you can measure the components.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 2</span>
-            <span class="timeline-text">
-                <strong>Measure each pathway separately.</strong> What proportion of the aggregate total does each pathway contribute? Run Bootstrap CUSUM on each pathway independently. A pathway that has already improved but is hidden in a stable aggregate is now visible. A pathway that is driving the aggregate upwards is now identifiable.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 3</span>
-            <span class="timeline-text">
-                <strong>Identify the dominant mechanism.</strong> Which pathway contributes the largest proportion of the total? This is the binding constraint within the process — the one that, if addressed, will move the aggregate most. In Goldratt&rsquo;s terms: this is where the constraint sits within the process itself, once the system boundary question has been answered.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Step 4</span>
-            <span class="timeline-text">
-                <strong>Design the intervention for the dominant mechanism — not the aggregate.</strong> An intervention designed for the aggregate metric is usually too broad to address any specific mechanism effectively. An intervention designed for the dominant pathway can be precise, testable, and measurable. Run the PDSA experiment on that specific pathway, with Bootstrap CUSUM on the pathway metric — not the aggregate — as the Study step.
-            </span>
-        </div>
-    </div>
-
-    <div class="callout orange">
-        <strong>&#9888;&#65039; The dominant mechanism trap — fixing the wrong pathway</strong>
-        <p>The most common disaggregation failure is addressing a visible or politically salient pathway rather than the dominant one. In NHS wrong-route medication errors, the NRFit connector mandate addressed neuraxial-to-IV misconnection — a real problem with a clear engineering solution, and one that generated significant advocacy. But 16 of 20 wrong-route events in 2023&ndash;24 were oral-to-IV: a different mechanism, a different root cause, a different solution. An intervention that successfully eliminates neuraxial-to-IV errors entirely would — if oral-to-IV is unchanged — reduce the aggregate by at most 20%. That is the dominant mechanism trap. Fix what is visible and politically tractable rather than what is driving the number.</p>
-    </div>
-
-    <hr>
-
-    <h2 id="section-sequence">The sequence — how the three strategies work together in a quality improvement programme</h2>
-
-    <p>The three strategies are not independent options — they are a sequence. Each one sets up the next, and skipping one reduces the precision of those that follow.</p>
-
-    <div class="numbers-box">
-        <table>
-            <thead><tr>
-                <th>Stage</th>
-                <th>Strategy</th>
-                <th>Question answered</th>
-                <th>Output</th>
-            </tr></thead>
-            <tbody>
-                <tr>
-                    <td><strong>1</strong></td>
-                    <td><strong>Stratify</strong></td>
-                    <td>Is the variation between subgroups or within the system? Who is doing it better?</td>
-                    <td>Bright Spots to study. Hypothesis about what differentiates better-performing subgroups. Candidate intervention derived from observed practice, not theory.</td>
-                </tr>
-                <tr>
-                    <td><strong>2</strong></td>
-                    <td><strong>Experiment</strong></td>
-                    <td>Does the candidate intervention actually produce a structural change point when tested at small scale?</td>
-                    <td>A Bootstrap CUSUM-confirmed change point — or an honest null result that sends you back to the hypothesis. Either way, knowledge rather than assumption.</td>
-                </tr>
-                <tr>
-                    <td><strong>3</strong></td>
-                    <td><strong>Disaggregate</strong></td>
-                    <td>Which specific pathway or mechanism within the process is responsible for the dominant proportion of the aggregate result?</td>
-                    <td>A precisely targeted intervention designed for the dominant mechanism — not the aggregate. A PDSA experiment that can detect success or failure in the pathway metric specifically.</td>
-                </tr>
-                <tr>
-                    <td><strong>Repeat</strong></td>
-                    <td><strong>Iterate</strong></td>
-                    <td>Once a change point is confirmed in the dominant pathway, what is the next constraint?</td>
-                    <td>Return to Stratify at the new baseline. Goldratt&rsquo;s Step 5 applies: do not let inertia become the next constraint. The constraint will move.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <hr>
-
-    <h2 id="section-deming">The Deming connection — System of Profound Knowledge</h2>
-
-    <p>Joiner&rsquo;s three strategies are a direct application of Deming&rsquo;s System of Profound Knowledge — specifically its four components, each of which maps precisely onto the Stratify/Experiment/Disaggregate framework.</p>
-
-    <div class="numbers-box">
-        <table>
-            <thead><tr>
-                <th>Deming&rsquo;s component</th>
-                <th>What it means</th>
-                <th>Where it appears in Joiner&rsquo;s three strategies</th>
-            </tr></thead>
-            <tbody>
-                <tr>
-                    <td><strong>Appreciation for a system</strong></td>
-                    <td>Understanding that outcomes are produced by the system, not by individuals. The system has structure, interdependencies, and boundaries. Improving it requires understanding those boundaries.</td>
-                    <td><strong>Disaggregate.</strong> Mapping the pathways within the process is the act of understanding the system&rsquo;s internal structure. Identifying the dominant mechanism is identifying where the system most needs to change.</td>
-                </tr>
-                <tr>
-                    <td><strong>Knowledge of variation</strong></td>
-                    <td>Distinguishing common cause variation (the system) from special cause variation (a specific event). Not reacting to common cause variation as if it were a special cause. Using statistical methods to tell the difference.</td>
-                    <td><strong>Experiment.</strong> Bootstrap CUSUM is the application of knowledge of variation to the Study step of PDSA — detecting whether a genuine structural shift has occurred or whether the observed change is within the system&rsquo;s normal common cause range.</td>
-                </tr>
-                <tr>
-                    <td><strong>Theory of knowledge</strong></td>
-                    <td>Knowledge requires a theory — a prediction that can be tested. Data alone is not knowledge. An observation that was not predicted in advance is not confirmed evidence. Improvement requires prediction, test, and update.</td>
-                    <td><strong>Experiment.</strong> The pre-specified prediction — direction, metric, timing, confidence threshold — is Deming&rsquo;s theory of knowledge applied to improvement. Without the pre-specification, the Study step has no theory to test.</td>
-                </tr>
-                <tr>
-                    <td><strong>Psychology</strong></td>
-                    <td>Understanding how people respond to measurement, management, and change. Fear of data produces gaming. Blame produces concealment. Intrinsic motivation produces genuine improvement.</td>
-                    <td><strong>Stratify.</strong> Finding Bright Spots — units that are performing better within the same system — is an act of positive psychology. It reframes the question from &ldquo;who is failing?&rdquo; to &ldquo;who has found a better way?&rdquo; That is a fundamentally different relationship between measurement and the people being measured.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <hr>
-
-    <h2 id="section-pdsa">The PDSA cycle — where Bootstrap CUSUM fits in the Study step</h2>
-
-    <p>The PDSA cycle and Joiner&rsquo;s three strategies are not parallel frameworks — PDSA is the operational container inside which Stratify, Experiment, and Disaggregate are run. Each strategy generates a PDSA cycle, and the cycles run in sequence. The worked example above shows a single PDSA 2 cycle (Experiment). The three cycles below show how the full sequence connects end to end — from Bright Spot discovery through to confirmed structural change in the aggregate metric.</p>
-
-    <div class="timeline-box">
-        <h3>&#128257; Three PDSA cycles — one for each strategy</h3>
-
-        <div class="timeline-item">
-            <span class="timeline-date">PDSA 1</span>
-            <span class="timeline-text">
-                <strong>Stratify PDSA — find the Bright Spot.</strong><br><br>
-                <em>Plan:</em> Hypothesise which subgroup dimension is most likely to explain variation. Predict that at least one subgroup will show significantly better performance than the aggregate. Define &ldquo;significantly better&rdquo; in Bootstrap CUSUM terms: a sustained level at least X% below the aggregate, visible as a structurally different baseline.<br><br>
-                <em>Do:</em> Collect and disaggregate the data by the chosen dimension.<br><br>
-                <em>Study:</em> Run Bootstrap CUSUM on each subgroup. Is any subgroup genuinely structurally better? Is the difference sustained or a fluctuation?<br><br>
-                <em>Act:</em> If a Bright Spot is confirmed: investigate what it is doing differently. Produce a transferable hypothesis — a candidate intervention. If no Bright Spot: the variation is in the shared system, not between subgroups. Proceed to disaggregation.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">PDSA 2</span>
-            <span class="timeline-text">
-                <strong>Experiment PDSA — test the candidate intervention.</strong><br><br>
-                <em>Plan:</em> Define the intervention precisely. State the pre-specified prediction: which metric, which direction, within how many periods, at what confidence threshold. Define the balancing measures. Apply to a small number of sites or patients — enough to generate detectable data, small enough to limit harm if the intervention does not work.<br><br>
-                <em>Do:</em> Implement. Collect data. Make no other changes during the Do phase.<br><br>
-                <em>Study:</em> Run Bootstrap CUSUM at the pre-specified confidence threshold. Did the change point appear? When? Does the date match the intervention? Are balancing measures stable?<br><br>
-                <em>Act:</em> If confirmed: standardise the conditions that produced the change point. Prepare to scale. If not confirmed: return to Plan. What was wrong with the hypothesis? Was the intervention at the right level? Was the constraint correctly identified?
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">PDSA 3</span>
-            <span class="timeline-text">
-                <strong>Disaggregate PDSA — scale to the dominant mechanism.</strong><br><br>
-                <em>Plan:</em> Having confirmed the intervention works in the experiment, design the scaled application targeted at the dominant mechanism. Define the aggregate change point you expect as a result — the timing, direction, magnitude, and confidence threshold.<br><br>
-                <em>Do:</em> Implement at scale across the dominant pathway.<br><br>
-                <em>Study:</em> Run Bootstrap CUSUM on both the pathway metric and the aggregate. The pathway change point should appear first; the aggregate change point should follow with a lag proportional to the pathway&rsquo;s share of the aggregate.<br><br>
-                <em>Act:</em> If both change points confirmed: standardise, monitor, and return to Stratify at the new baseline. Identify the next dominant mechanism. If aggregate does not follow pathway: the pathway share of the aggregate was smaller than estimated, or a compensating adverse change occurred in another pathway. Disaggregate further.
-            </span>
-        </div>
-    </div>
-
-    <hr>
-
-    <h2 id="section-examples">NHS applied examples — the three strategies in practice</h2>
-
-    <div class="timeline-box">
-        <h3>&#128203; How the three strategies have been applied on this site</h3>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Wrong-route medication errors</span>
-            <span class="timeline-text">
-                <strong>Stratify:</strong> Trust-level analysis would reveal whether wrong-route events are distributed uniformly across NHS trusts or concentrated in a minority. Trusts with zero sustained events over multiple years are the Bright Spots — they have achieved something within the same national system that others have not.<br><br>
-                <strong>Experiment:</strong> Any intervention — pharmacy unit-dose dispensing, separated storage, ENFit rollout — should be tested with a pre-specified Bootstrap CUSUM prediction on the pathway metric before national rollout. Previous mandates (NatSSIPs, MSO, colour coding) were implemented at scale without pre-specified predictions and are not detectable as change points in the aggregate data.<br><br>
-                <strong>Disaggregate:</strong> 16 of 20 wrong-route events in 2023&ndash;24 were oral-to-IV. The NRFit mandate addresses neuraxial-to-IV — a real problem, but not the dominant mechanism. Managing the aggregate number without addressing the oral-to-IV pathway specifically is addressing the wrong constraint. See <a href="never-events-wrong-route.html">Never Events — Wrong Route</a>.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">Anticoagulation safety</span>
-            <span class="timeline-text">
-                <strong>Stratify:</strong> Regional variation in DOAC prescribing appropriateness ranges from 53% to 99% (Bassi 2020). The aggregate national figure conceals regions where almost all prescribing is appropriate alongside regions where half of it is not. The regions performing well are the Bright Spots — they have protocols, pharmacy review processes, or clinical leadership structures that others do not.<br><br>
-                <strong>Experiment:</strong> The COBRRA trial (NEJM, March 2026) is the correct form of this strategy — a pre-specified, controlled experiment testing apixaban versus rivaroxaban with a defined outcome measure. The Bootstrap CUSUM change point in DOAC-specific adverse drug reaction rates at 2016 corresponds to the ROCKET-AF controversy and the subsequent rivaroxaban-to-apixaban switch — a natural experiment with a dateable cause.<br><br>
-                <strong>Disaggregate:</strong> The aggregate adverse event rate combines events from inappropriate prescribing (wrong drug, wrong dose, wrong patient), monitoring failures (renal function not checked), and drug interactions (50% of DOACs not adjusted for renal function by 2019). Each has a different cause and a different solution. See <a href="anticoag-safety.html">Anticoagulation Safety</a>.
-            </span>
-        </div>
-
-        <div class="timeline-item">
-            <span class="timeline-date">NHS A&amp;E performance</span>
-            <span class="timeline-text">
-                <strong>Stratify:</strong> The national four-hour performance figure is the average of 136 NHS trusts, some of which consistently outperform the aggregate. Those trusts are the Bright Spots. The question is whether their performance is explained by case-mix (lower-acuity populations) or by genuinely transferable practice. Bootstrap CUSUM on individual trust data would separate structural outperformers from lucky averages.<br><br>
-                <strong>Experiment:</strong> No A&amp;E intervention in 15 years was implemented with a pre-specified Bootstrap CUSUM prediction. The consequence: not one improvement change point is detectable in 184 monthly observations. The absence of pre-specified predictions makes it impossible to know whether any intervention worked — or would have worked at a different scale or in a different context.<br><br>
-                <strong>Disaggregate:</strong> &ldquo;A&amp;E performance&rdquo; is an aggregate of at least four distinct bottlenecks: inflow (GP access failure, self-referral), triage and treatment capacity, acute bed availability, and discharge delay (DTOC/NCR). The dominant constraint — blocked discharge — sits outside the trust&rsquo;s system boundary. Improving any of the in-trust pathways without addressing discharge produces a pathway-level change point that does not appear in the aggregate. See <a href="why-nothing-has-worked-nhs-ae-performance.html">Why Nothing Has Worked</a>.
-            </span>
-        </div>
-    </div>
-
-    <div class="wait-box">
-        <div class="wb-label">&#128203; The three questions — applied to your system</div>
-        <h3>Before designing the next intervention, answer these in order:</h3>
-        <ol>
-            <li><strong>Stratify:</strong> Is anyone achieving significantly better results within this same system? Under what conditions? What are they doing differently? Run Bootstrap CUSUM on subgroup data before designing the intervention.</li>
-            <li><strong>Experiment:</strong> What specific, small-scale, pre-specified test would confirm whether the candidate intervention actually produces a structural change point? Write the prediction — direction, metric, timing, confidence threshold, balancing measures — before implementation.</li>
-            <li><strong>Disaggregate:</strong> Which specific pathway or mechanism within this process is responsible for the dominant proportion of the aggregate result? Is the planned intervention aimed at that pathway — or at a more visible but smaller contributor?</li>
-        </ol>
-        <p style="margin-top:12px;">If any of the three questions cannot be answered before implementation, the intervention is a guess. Stratify, Experiment, and Disaggregate replace guessing with knowing.</p>
-    </div>
-
-    <div class="cta-box">
-        <h2>Run the Study step</h2>
-        <p>Write the prediction first. Then upload your pre- and post-intervention data to the StepChange Analyser. Set the confidence threshold you committed to in advance. Click Recalculate. The CUSUM line tells you whether a structural change point appeared — and exactly when.</p>
-        <a href="./" class="cta-btn">&#9654; Open the StepChange Analyser</a>
-    </div>
-
-    <div class="related-box">
-        <div class="related-tag">Related Concept</div>
-        <h3><a href="variation-and-spc.html#common-causes">Common Cause Variation — Improving a Stable System</a></h3>
-        <p>The theory behind why a stable system requires these three strategies — and why reacting to common cause variation without them produces tampering, not improvement.</p>
-        <a href="variation-and-spc.html#common-causes" class="btn">Read the concept &rarr;</a>
-    </div>
-
-    <div class="related-box">
-        <div class="related-tag">Path C</div>
-        <h3><a href="interpret-results.html#no-change">No Change Detected: What to Do Next</a></h3>
-        <p>The decision guide for when Bootstrap CUSUM finds no step change — and how Stratify, Experiment, and Disaggregate fit into the diagnostic sequence.</p>
-        <a href="interpret-results.html#no-change" class="btn">Read the guide &rarr;</a>
-    </div>
-
-    <div class="related-box">
-        <div class="related-tag">Related Concept</div>
-        <h3><a href="pdsa-cycle.html">The PDSA Cycle</a></h3>
-        <p>Plan, Do, Study, Act — and where Bootstrap CUSUM sits in the Study step as the rigorous test of whether a genuine structural change occurred.</p>
-        <a href="pdsa-cycle.html" class="btn">Read the concept &rarr;</a>
-    </div>
-
-    <div class="related-box">
-        <div class="related-tag">Related Concept</div>
-        <h3><a href="bright-spots.html">Bright Spots</a></h3>
-        <p>The investigation framework for Strategy 1 — how to study a Bright Spot rigorously enough to derive a transferable, testable intervention from it.</p>
-        <a href="bright-spots.html" class="btn">Read the concept &rarr;</a>
-    </div>
-
-    <div class="related-box">
-        <div class="related-tag">Related Concept</div>
-        <h3><a href="joiner-levels-of-fix.html">Joiner&rsquo;s Levels of Fix</a></h3>
-        <p>The prerequisite framework — before applying the three strategies, confirm the intervention is being designed at the right level. Stratify, Experiment, and Disaggregate applied to a Level 1 or Level 2 response to a Level 3 constraint will not produce a change point.</p>
-        <a href="joiner-levels-of-fix.html" class="btn">Read the concept &rarr;</a>
-    </div>
-
-    <div class="related-box">
-        <div class="related-tag">Related Concept</div>
-        <h3><a href="theory-of-constraints.html">Theory of Constraints</a></h3>
-        <p>Goldratt&rsquo;s method for identifying the binding constraint — the prerequisite to Disaggregate. Without knowing which constraint is binding, disaggregation may identify the dominant pathway but still address the wrong level.</p>
-        <a href="theory-of-constraints.html" class="btn">Read the concept &rarr;</a>
-    </div>
-
-    <div class="related-box">
-        <div class="related-tag">Applied Example</div>
-        <h3><a href="never-events-wrong-route.html">Never Events — Wrong Route: Ten Years of a Never Event That Never Stopped</a></h3>
-        <p>All three strategies applied to NHS wrong-route medication errors — including the dominant mechanism finding that 16 of 20 events in 2023&ndash;24 were oral-to-IV, not neuraxial.</p>
-        <a href="never-events-wrong-route.html" class="btn">Read the article &rarr;</a>
-    </div>
-
-    <footer class="article-footer">
-        <p><strong>Joiner, B.L.:</strong> <em>Fourth Generation Management: The New Business Consciousness.</em> McGraw-Hill, 1994. The three strategies — Stratify, Experiment, Disaggregate — are set out on p.141 as the approach to improving a stable system in common cause variation. The common cause highway metaphor is on p.140.</p>
-        <p style="margin-top:8px;"><strong>Deming, W.E.:</strong> <em>Out of the Crisis.</em> MIT Press, 1982. The System of Profound Knowledge — Appreciation for a System, Knowledge of Variation, Theory of Knowledge, Psychology — is the intellectual foundation for all four components of the Joiner framework. The PDSA cycle and the requirement for pre-specified predictions are central to Deming&rsquo;s teaching on improvement.</p>
-        <p style="margin-top:8px;"><strong>Deming, W.E.:</strong> <em>The New Economics for Industry, Government, Education.</em> MIT Press, 1993. The System of Profound Knowledge is set out in full in this later work, which refines and extends <em>Out of the Crisis.</em></p>
-        <p style="margin-top:8px;"><strong>Shewhart, W.A.:</strong> <em>Statistical Method from the Viewpoint of Quality Control.</em> Graduate School, Department of Agriculture, 1939. The original formulation of what became the PDSA cycle — Specification, Production, Inspection — later developed by Deming into Plan, Do, Study, Act.</p>
-        <p style="margin-top:8px;"><strong>Goldratt, E.M.:</strong> <em>The Goal.</em> North River Press, 1984. Theory of Constraints — the binding constraint is the one that, if addressed, produces the greatest improvement in system throughput. Disaggregation identifies the dominant mechanism within the process; Theory of Constraints identifies whether that mechanism is the binding constraint.</p>
-        <p style="margin-top:8px;"><strong>Bootstrap CUSUM method:</strong> Taylor (2000), Page (1954), Hinkley (1971), Efron &amp; Tibshirani (1993). Used throughout as the Study step of PDSA — detecting structural change points at pre-specified confidence levels.</p>
-        <p style="margin-top:8px;"><strong>Applied references:</strong> Bassi et al. (2020) — regional variation in DOAC prescribing appropriateness. Burn et al. (2023) — renal adjustment failure rates. Malhotra et al. (2023) — inappropriate prescribing rates. COBRRA trial (NEJM, March 2026) — apixaban vs rivaroxaban. NHS England Never Events data 2023&ndash;24.</p>
-        <p style="margin-top:16px;color:#aaa;">&copy; Syd Stewart / StepChangeAnalysis.com &middot; June 2026</p>
-    </footer>
-
+<main class="improvement-page" id="main-content">
+<p class="part-of" style="font-size:15px;color:#3f4d5a">Part of <a href="why-improvements-fail.html#right-intervention">Why organisations fail to improve &rsaquo; Right intervention?</a></p>
+<h1>What to do when a process is stable but not good enough</h1>
+<p><strong>Where do I look for a change, when there is no single cause to fix?</strong></p>
+<div class="message"><p><strong>When a process is stable but not good enough,</strong> there is no single cause to remove. Three strategies, after Brian Joiner, show where to change the system: <strong>stratify</strong>, <strong>experiment</strong> and <strong>disaggregate</strong>.</p></div>
+<nav class="summary" aria-label="On this page"><p><strong>On this page:</strong> <a href="#stable">Stable is not the same as good</a> &middot; <a href="#stratify">Stratify</a> &middot; <a href="#experiment">Experiment</a> &middot; <a href="#disaggregate">Disaggregate</a> &middot; <a href="#sequence">The sequence</a> &middot; <a href="#questions">Questions people ask</a></p></nav>
+
+<section id="stable"><h2>Stable is not the same as good enough</h2>
+<p><strong>What &ldquo;stable&rdquo; means.</strong> A process is stable when its results go up and down around a steady level, within limits you could predict, month after month, with no sudden shifts or unusual results. That everyday variation comes from the way the work is designed and run, and it is there all the time: it is called <strong>common cause variation</strong>. Something outside that routine, such as a new system, a change of staff or a one-off event, is a <strong>special cause</strong>.</p>
+<figure class="example-figure" style="margin:20px 0">
+<img src="assets/two-highways.svg" width="1100" height="600" alt="Two highways. On the left, a stable process: every point falls somewhere between the edges of a straight road, so the next point is predictable within those edges, though not necessarily good. On the right, an unstable process: part-way along, the whole road suddenly moves sideways, a special cause, which is what step change analysis finds." style="display:block;width:100%;height:auto;border:1px solid #dededc;border-radius:8px"/>
+<figcaption style="font-size:15px;color:#5f5e5a;margin-top:8px">Like a highway: on a stable road we cannot say exactly where the next point will fall, but we can be confident it will be on the road. A special cause moves the road. After the highway idea in Brian Joiner&rsquo;s <em>Fourth Generation Management</em>.</figcaption>
+</figure>
+<p>A stable process is predictable, but its level may still be unacceptable. Previous changes have not moved it, and the temptation is to try a bigger version of the same thing, roll it out further, or commission another review.</p>
+<p>Brian Joiner&rsquo;s diagnosis, in <em>Fourth Generation Management</em>, is that the problem is not too little effort but too little understanding. There is no single special cause to find and remove: the results come from the system as a whole. The overall figure hides three things you need to know: who is already doing better, whether a proposed change actually works, and which part of the process causes most of the problem.</p>
+<p><strong>First, check that it really is stable.</strong> If the analyser reports <a href="interpret-results.html#no-change">no change</a> over a long period, and the run chart shows no unusual patterns, the process is probably stable, and these strategies apply.</p>
+<p><strong>What improvement can look like.</strong> Changing the system can lower (or raise) the average, narrow the spread, or both: results that are better on average, and more consistent.</p>
+<figure class="example-figure" style="margin:20px 0">
+<img src="assets/stable-improvement.svg" width="1100" height="470" alt="Before and after charts of a stable process where lower is better. Before: points vary widely around a higher average, with wide limits. After: points vary around a lower average, within much narrower limits. The average is lower and the spread is narrower." style="display:block;width:100%;height:auto;border:1px solid #dededc;border-radius:8px"/>
+<figcaption style="font-size:15px;color:#5f5e5a;margin-top:8px">Improving a stable process: a lower average and a narrower spread. An illustration, not real data.</figcaption>
+</figure>
+<p>Step change analysis looks for shifts in the <strong>average</strong>. To see whether the <strong>spread</strong> has changed as well, switch on <strong>Show 3SD Limits</strong> on the step change chart: each stage then shows its own band, so a narrower band after the change shows that results have become more consistent. The bands describe the spread; they are not a test of whether it changed (see <a href="interpret-results.html#settings">settings</a>).</p>
+</section>
+
+<section id="stratify"><h2>1. Stratify: who is already doing better?</h2>
+<p>Split the overall figure into meaningful groups, such as sites, teams, shifts, types of case or time periods, and ask whether the groups differ.</p>
+<ul>
+<li><strong>If every group performs about the same,</strong> the cause lies in what they all share: the system&rsquo;s design, resources or conditions. The answer is a redesign that reaches every group.</li>
+<li><strong>If some groups do clearly better,</strong> study them: they are <a href="bright-spots.html">bright spots</a>. What they do differently is a ready-made idea to test, drawn from practice rather than theory.</li>
+</ul>
+</section>
+
+<section id="experiment"><h2>2. Experiment: does the change actually work?</h2>
+<p>Test the change on a small scale, with a prediction written down beforehand, before rolling it out: a <a href="model-for-improvement.html#pdsa">PDSA cycle</a>. Without a prediction, ordinary ups and downs can easily be mistaken for success, the most common false conclusion in improvement work. With one, you learn either way: the change works, or you go back to your explanation.</p>
+</section>
+
+<section id="disaggregate"><h2>3. Disaggregate: which part drives the problem?</h2>
+<p>An overall figure is the sum of several distinct routes or mechanisms, each with its own causes. Split the process by type, route, step or mechanism until the dominant contributor is visible: usually a few parts account for most of the problem. Fix the dominant part and the overall figure moves; fix a minor one and it barely shifts, however well the fix works.</p>
+</section>
+
+<section id="sequence"><h2>The sequence</h2>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Strategy</th><th>Question it answers</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Stratify</strong></td><td>Is the variation between groups, or within the whole system? Who does better?</td><td>Bright spots to study, and an idea to test</td></tr>
+<tr><td><strong>2. Experiment</strong></td><td>Does the idea work when tested on a small scale?</td><td>Evidence of a real shift, or an honest &ldquo;no&rdquo; that sends you back</td></tr>
+<tr><td><strong>3. Disaggregate</strong></td><td>Which part of the process drives most of the problem?</td><td>Where to aim the change for the biggest effect</td></tr>
+</tbody></table></div>
+<p>Each strategy sets up the next. Then use <a href="model-for-improvement.html">the Model for Improvement</a> to run the improvement, and step change analysis to check whether the measure has really shifted.</p>
+<details class="conditions" id="read-more-examples"><summary>Related pages and examples</summary><div class="conditions-body">
+<ul>
+<li><a href="variation-and-spc.html#common-causes">Common cause and special cause variation</a></li>
+<li><a href="joiner-levels-of-fix.html">Joiner&rsquo;s levels of fix</a></li>
+<li><a href="theory-of-constraints.html">The theory of constraints</a></li>
+<li><a href="never-events-wrong-route.html">Never events: wrong route</a></li>
+<li><a href="why-nothing-has-worked-nhs-ae-performance.html">Why nothing has worked: NHS A&amp;E performance</a></li>
+</ul>
+</div></details>
+</section>
+<section id="questions"><h2>Questions people ask</h2>
+<h3>What should I do when a process is stable but not good enough?</h3>
+<p>Stop looking for a single cause, because there isn't one: the results come from the system as a whole. Use three strategies, in order: stratify the data to see whether some groups do better; experiment, testing a change on a small scale with a written prediction; and disaggregate the process to find which part contributes most. Then change the system there.</p>
+<h3>What is common cause variation?</h3>
+<p>The routine ups and downs that come from the way a process is designed and run, present all the time. A process with only common cause variation is stable, or predictable, but it may still be stable at a level that is not good enough.</p>
+<h3>What is the difference between stratifying and disaggregating?</h3>
+<p>Stratifying splits the results by who or where, such as sites, teams or types of case, to see whether some do better. Disaggregating splits the process by how, into its steps, routes or mechanisms, to find which one drives most of the problem.</p>
+</section>
 </main>
-
 <div id="site-footer"></div>
 <script src="assets/site-chrome.js"></script>
 </body>

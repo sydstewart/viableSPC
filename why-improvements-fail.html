@@ -28,6 +28,7 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 .improvement-page .conditions-body{padding:0 16px 8px}.improvement-page summary:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
 .improvement-page .summary p{margin:0}.improvement-page a:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
 @media(max-width:600px){main.improvement-page{padding:28px 20px 40px;font-size:16px}.improvement-page h2{font-size:23px}}
+.improvement-page table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 16px}.improvement-page th,.improvement-page td{border:1px solid #cbd5df;padding:8px 10px;text-align:left;vertical-align:top}.improvement-page th{background:#eef4fa;color:#002d5b}
 </style><style>.question-loop{max-width:435px;margin:24px auto 32px;background:#fff}.question-loop img{display:block;width:100%;height:auto}</style><style>
 .improvement-page .diagnostic-groups{margin:24px 0}
 .improvement-page .diagnostic-groups h3{font:700 22px/1.35 system-ui,sans-serif;color:#002d5b;margin:0 0 12px}
@@ -172,6 +173,30 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 </div></details></section>
 <section id="right-intervention"><h2>Right intervention?</h2>
 <p class="core-question"><strong>What is one bounded change that could help—or help us find out?</strong></p>
+<p>Two pages can help here:</p>
+<ul>
+<li><strong>If you have a change in mind,</strong> test it in small steps before rolling it out: <a href="model-for-improvement.html">the Model for Improvement and the PDSA cycle</a> show how to set an aim, agree the measures, and learn from each test.</li>
+<li><strong>If the process is stable but not good enough,</strong> and there is no single cause to fix, first find where to change the system: <a href="stratify-experiment-disaggregate.html">stratify, experiment and disaggregate</a>.</li>
+</ul>
+<details class="conditions" id="delivery-example"><summary>Example: choosing an intervention to cut delivery time</summary><div class="conditions-body">
+<p><strong>1. Look at delivery time over time first.</strong> If it got worse at some point, look for the special cause: what changed around the <a href="interpret-results.html">likely date</a> of the shift? If it is stable but too long, there is no single cause, and the answer lies in how the system works.</p>
+<p><strong>2. Break delivery time into its parts.</strong> Measure how long orders spend at each stage: taken, checked, approved, made, tested, dispatched. Usually most of the time is spent waiting between stages, and one stage dominates: <a href="finding-the-real-constraint.html">the constraint</a>. Improving any other stage barely changes the total.</p>
+<p><strong>3. Compare groups.</strong> Split orders by product, customer, team or size. Groups that are clearly faster are <a href="bright-spots.html">bright spots</a> worth studying.</p>
+<p><strong>4. Judge the possible changes.</strong></p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Possible change</th><th>Acts on the constraint?</th><th>Cause or symptom?</th><th>Likely side effects</th></tr></thead>
+<tbody>
+<tr><td>Add staff or overtime everywhere</td><td>Only partly</td><td>Symptom</td><td>Cost and fatigue; queues move elsewhere</td></tr>
+<tr><td>Expedite urgent orders</td><td>No</td><td>Symptom</td><td>Other orders wait longer: a fix that fails</td></tr>
+<tr><td>Limit work in progress: fewer orders started at once</td><td>Yes</td><td>Cause</td><td>Feels slower at first</td></tr>
+<tr><td>Fix incomplete orders at the start</td><td>Often</td><td>Cause (<a href="failure-demand.html">failure demand</a>)</td><td>Needs agreement with sales or customers</td></tr>
+<tr><td>Remove an approval step or a hand-off</td><td>If it is at the constraint</td><td>Cause</td><td>Check the risk the step guarded against</td></tr>
+<tr><td>Smaller batches</td><td>Yes, if batching causes waits</td><td>Cause</td><td>More set-ups</td></tr>
+</tbody></table></div>
+<p>A useful rule, Little&rsquo;s law: on average, delivery time equals work in progress divided by throughput. So having fewer orders in progress at once shortens the time each one takes, even if the work itself is no faster. It is often the cheapest change of all.</p>
+<p>Choose a change that acts on the constraint and fixes a cause, with acceptable side effects; if several remain, compare them with <a href="pick-model.html">the PICK model</a>.</p>
+<p><strong>5. Test it small, with a prediction.</strong> Run a <a href="model-for-improvement.html#pdsa">PDSA cycle</a> on one product line or team, for example: &ldquo;limiting work in progress to 10 orders will cut average delivery time from 15 to 10 days within six weeks&rdquo;. Track the outcome (delivery time), the process (work in progress, time waiting at the constraint) and a balancing measure (errors, overtime, complaints): see <a href="types-of-measures.html">types of measures</a>. Then use step change analysis to see whether delivery time really shifted, and when.</p>
+</div></details>
 <ul><li><strong>Explain the connection.</strong> How should this step affect the difficulty? What should change first?</li>
 <li><strong>Make it executable.</strong> Can the people involved carry it out? What must stop, wait or receive cover?</li>
 <li><strong>Check dependencies and harm.</strong> What else must be in place? Who needs to cooperate or authorise it, and could it make things worse elsewhere?</li>

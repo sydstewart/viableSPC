@@ -136,11 +136,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://stepchangeanalysis.com/pdsa-cycle.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://stepchangeanalysis.com/five-whys.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
