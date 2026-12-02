@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="1200" height="1200" fill="#fff"/>
+<text x="600" y="92" font-size="52" font-weight="700" fill="#002d5b" text-anchor="middle">The capability trap</text>
+<text x="600" y="148" font-size="30" fill="#3f4d5a" text-anchor="middle">Too busy fire-fighting to improve anything</text>
+<path d="M798,364 Q850,381 912,515" fill="none" stroke="#c0392b" stroke-width="7"/>
+<polygon points="924,542 899,521 924,509" fill="#c0392b"/>
+<path d="M918,698 Q842,839 827,843" fill="none" stroke="#c0392b" stroke-width="7"/>
+<polygon points="798,850 824,829 831,856" fill="#c0392b"/>
+<path d="M402,850 Q358,839 296,724" fill="none" stroke="#c0392b" stroke-width="7"/>
+<polygon points="282,698 309,718 284,731" fill="#c0392b"/>
+<path d="M276,542 Q350,381 373,373" fill="none" stroke="#c0392b" stroke-width="7"/>
+<polygon points="402,364 378,386 369,360" fill="#c0392b"/>
+<rect x="410.0" y="230.0" width="380" height="140" rx="22" fill="#eef4fa" stroke="#185fa5" stroke-width="4"/>
+<text x="600" y="294" font-size="38" font-weight="700" fill="#002d5b" text-anchor="middle">Fire-fighting</text>
+<text x="600" y="340" font-size="28" fill="#3f4d5a" text-anchor="middle">rework, delays, deadlines</text>
+<rect x="770.0" y="550.0" width="380" height="140" rx="22" fill="#eef4fa" stroke="#185fa5" stroke-width="4"/>
+<text x="960" y="614" font-size="38" font-weight="700" fill="#002d5b" text-anchor="middle">No time</text>
+<text x="960" y="660" font-size="28" fill="#3f4d5a" text-anchor="middle">no slack to improve</text>
+<rect x="410.0" y="830.0" width="380" height="140" rx="22" fill="#eef4fa" stroke="#185fa5" stroke-width="4"/>
+<text x="600" y="894" font-size="38" font-weight="700" fill="#002d5b" text-anchor="middle">No improvement</text>
+<text x="600" y="940" font-size="28" fill="#3f4d5a" text-anchor="middle">causes never fixed</text>
+<rect x="50.0" y="550.0" width="380" height="140" rx="22" fill="#eef4fa" stroke="#185fa5" stroke-width="4"/>
+<text x="240" y="614" font-size="38" font-weight="700" fill="#002d5b" text-anchor="middle">Problems return</text>
+<text x="240" y="660" font-size="28" fill="#3f4d5a" text-anchor="middle">the same ones, again</text>
+<text x="600" y="600" font-size="34" font-weight="700" fill="#c0392b" text-anchor="middle">a vicious</text>
+<text x="600" y="642" font-size="34" font-weight="700" fill="#c0392b" text-anchor="middle">circle</text>
+<rect x="120" y="1015" width="960" height="110" rx="20" fill="#e6f4ef" stroke="#1d9e75" stroke-width="4"/>
+<text x="600" y="1062" font-size="34" font-weight="700" fill="#0f6e56" text-anchor="middle">The way out: protect a little improvement time,</text>
+<text x="600" y="1106" font-size="34" font-weight="700" fill="#0f6e56" text-anchor="middle">and fix one recurring problem properly</text>
+<text x="1170" y="1180" font-size="22" fill="#64748b" text-anchor="end">stepchangeanalysis.com</text>
+</svg>
