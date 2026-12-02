@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect width="1100" height="640" fill="#fff"/>
+<text x="550" y="44" font-size="28" font-weight="700" fill="#002d5b" text-anchor="middle">Worse before better: why the trap holds</text>
+<text x="550" y="76" font-size="17" fill="#3f4d5a" text-anchor="middle">Two ways to respond to pressure, starting from the same point</text>
+<rect x="110" y="110" width="249" height="410" fill="#f3f4f6"/>
+<text x="235" y="134" font-size="15" font-weight="700" fill="#3f4d5a" text-anchor="middle">the short-term view</text>
+<line x1="110" y1="520" x2="1016" y2="520" stroke="#3f4d5a" stroke-width="2.4"/>
+<polygon points="1030,520 1016,527 1016,513" fill="#3f4d5a"/>
+<line x1="110" y1="520" x2="110" y2="104" stroke="#3f4d5a" stroke-width="2.4"/>
+<polygon points="110,90 117,104 103,104" fill="#3f4d5a"/>
+<text x="555" y="556" font-size="17" fill="#3f4d5a" text-anchor="middle">time &#8594;</text>
+<text x="88" y="320" font-size="17" fill="#3f4d5a" text-anchor="middle" transform="rotate(-90 88 320)">performance &#8594;</text>
+<path d="M110.0,340.0 L118.9,333.0 L127.8,326.0 L136.7,319.0 L145.6,312.1 L154.5,305.4 L163.4,298.8 L172.3,292.3 L181.2,286.0 L190.1,280.0 L199.0,274.2 L207.9,268.6 L216.8,263.3 L225.7,258.4 L234.6,253.7 L243.5,249.4 L252.4,245.4 L261.3,241.9 L270.2,238.7 L279.1,235.9 L288.0,233.5 L296.9,231.5 L305.8,230.0 L314.7,228.9 L323.6,228.2 L332.5,228.0 L341.4,228.6 L350.3,229.5 L359.2,230.6 L368.1,231.8 L377.0,233.0 L385.9,234.4 L394.8,235.8 L403.7,237.3 L412.6,238.8 L421.5,240.4 L430.4,242.1 L439.3,243.8 L448.2,245.5 L457.1,247.2 L466.0,249.1 L474.9,250.9 L483.8,252.8 L492.7,254.7 L501.6,256.6 L510.5,258.6 L519.4,260.6 L528.3,262.6 L537.2,264.7 L546.1,266.8 L555.0,268.9 L563.9,271.0 L572.8,273.2 L581.7,275.4 L590.6,277.6 L599.5,279.8 L608.4,282.1 L617.3,284.4 L626.2,286.7 L635.1,289.0 L644.0,291.3 L652.9,293.7 L661.8,296.1 L670.7,298.5 L679.6,300.9 L688.5,303.4 L697.4,305.8 L706.3,308.3 L715.2,310.8 L724.1,313.3 L733.0,315.8 L741.9,318.4 L750.8,320.9 L759.7,323.5 L768.6,326.1 L777.5,328.7 L786.4,331.3 L795.3,334.0 L804.2,336.6 L813.1,339.3 L822.0,342.0 L830.9,344.7 L839.8,347.4 L848.7,350.2 L857.6,352.9 L866.5,355.7 L875.4,358.4 L884.3,361.2 L893.2,364.0 L902.1,366.8 L911.0,369.7 L919.9,372.5 L928.8,375.3 L937.7,378.2 L946.6,381.1 L955.5,384.0 L964.4,386.9 L973.3,389.8 L982.2,392.7 L991.1,395.7 L1000.0,398.6" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M110.0,340.0 L118.9,364.1 L127.8,383.5 L136.7,398.9 L145.6,410.7 L154.5,419.4 L163.4,425.5 L172.3,429.2 L181.2,430.9 L190.1,430.9 L199.0,429.5 L207.9,426.8 L216.8,423.1 L225.7,418.5 L234.6,413.3 L243.5,407.5 L252.4,401.2 L261.3,394.5 L270.2,387.7 L279.1,380.6 L288.0,373.4 L296.9,366.2 L305.8,358.9 L314.7,351.7 L323.6,344.6 L332.5,337.6 L341.4,330.7 L350.3,323.9 L359.2,317.3 L368.1,310.9 L377.0,304.7 L385.9,298.7 L394.8,292.8 L403.7,287.2 L412.6,281.8 L421.5,276.6 L430.4,271.5 L439.3,266.7 L448.2,262.1 L457.1,257.7 L466.0,253.5 L474.9,249.4 L483.8,245.6 L492.7,241.9 L501.6,238.4 L510.5,235.0 L519.4,231.9 L528.3,228.8 L537.2,225.9 L546.1,223.2 L555.0,220.6 L563.9,218.1 L572.8,215.7 L581.7,213.5 L590.6,211.4 L599.5,209.4 L608.4,207.4 L617.3,205.6 L626.2,203.9 L635.1,202.3 L644.0,200.7 L652.9,199.2 L661.8,197.9 L670.7,196.5 L679.6,195.3 L688.5,194.1 L697.4,193.0 L706.3,191.9 L715.2,190.9 L724.1,190.0 L733.0,189.0 L741.9,188.2 L750.8,187.4 L759.7,186.6 L768.6,185.9 L777.5,185.2 L786.4,184.5 L795.3,183.9 L804.2,183.3 L813.1,182.8 L822.0,182.2 L830.9,181.7 L839.8,181.3 L848.7,180.8 L857.6,180.4 L866.5,180.0 L875.4,179.6 L884.3,179.2 L893.2,178.9 L902.1,178.6 L911.0,178.2 L919.9,178.0 L928.8,177.7 L937.7,177.4 L946.6,177.2 L955.5,176.9 L964.4,176.7 L973.3,176.5 L982.2,176.3 L991.1,176.1 L1000.0,175.9" fill="none" stroke="#1d9e75" stroke-width="5"/>
+<circle cx="110" cy="340" r="7" fill="#002d5b"/>
+<text x="122" y="368" font-size="15" fill="#002d5b">today</text>
+<text x="662" y="376" font-size="18" font-weight="700" fill="#c0392b">Work harder</text>
+<text x="662" y="398" font-size="15" fill="#3f4d5a">fire-fight, overtime, quick fixes:</text>
+<text x="662" y="418" font-size="15" fill="#3f4d5a">better before worse</text>
+<text x="448" y="124" font-size="18" font-weight="700" fill="#0f6e56">Work smarter</text>
+<text x="448" y="146" font-size="15" fill="#3f4d5a">fix the causes:</text>
+<text x="448" y="166" font-size="15" fill="#3f4d5a">worse before better</text>
+<text x="208" y="456" font-size="15" font-style="italic" fill="#0f6e56" text-anchor="middle">the dip</text>
+<text x="550" y="590" font-size="16" fill="#002d5b" text-anchor="middle">Judged in the short term, working harder always looks better, so leaders keep choosing it.</text>
+<text x="1080" y="626" font-size="12" fill="#64748b" text-anchor="end">An illustration, not real data &#183; after Repenning and Sterman (2001) &#183; stepchangeanalysis.com</text>
+</svg>
