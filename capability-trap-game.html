@@ -72,12 +72,16 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 .legend .dot::before{width:0;height:14px;border-left:2px dotted #0f6e56;border-radius:0;background:none;vertical-align:-2px;margin:0 8px 0 6px}
 .takeaway{margin:32px 0 8px;padding:20px 24px;background:#e6f4ef;border-left:4px solid #1d9e75;border-radius:4px}
 .takeaway h2{margin-bottom:10px}.takeaway ol{margin-bottom:12px}.takeaway p{margin:0}
+.table-wrap{overflow-x:auto;margin:12px 0 20px}
+.improvement-page table.map{font-size:15px;margin:0;min-width:560px}
+.improvement-page table.map th,.improvement-page table.map td{text-align:left;vertical-align:top;padding:8px}
+.improvement-page table.map td:first-child{font-weight:650;color:#002d5b;white-space:nowrap}
 .summary-box{margin-top:20px;padding:18px 20px;background:#e6f4ef;border-left:4px solid #1d9e75;border-radius:4px}
 .summary-box h3{margin-top:0}
 @media(max-width:600px){main.improvement-page{padding:28px 16px 40px;font-size:16px}.improvement-page h2{font-size:23px}.game{padding:14px}.drawn{grid-template-columns:repeat(10,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The capability trap game","description":"A five-minute browser game, in the spirit of Deming's Red Bead experiment, that lets you feel the capability trap: saving time today, paying for it tomorrow.","author":{"@type":"Person","name":"Syd Stewart"},"publisher":{"@type":"Organization","name":"StepChangeAnalysis.com","url":"https://stepchangeanalysis.com/"},"dateModified":"2026-12-03","inLanguage":"en-GB","mainEntityOfPage":"https://stepchangeanalysis.com/capability-trap-game.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The capability trap game","description":"A five-minute browser game, in the spirit of Deming's Red Bead experiment, that lets you feel the capability trap: saving time today, paying for it tomorrow.","author":{"@type":"Person","name":"Syd Stewart"},"publisher":{"@type":"Organization","name":"StepChangeAnalysis.com","url":"https://stepchangeanalysis.com/"},"dateModified":"2026-12-04","inLanguage":"en-GB","mainEntityOfPage":"https://stepchangeanalysis.com/capability-trap-game.html"}</script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -92,15 +96,18 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 <summary>How to play (one minute to read)</summary>
 <div class="conditions-body">
 <ul>
-<li><strong>The bowl is your process.</strong> White beads are good work. Red beads are deficiencies: anything not right first time, such as rework, delays and missing information.</li>
-<li><strong>Each week has 5 working days.</strong> Each half-day of work draws a scoop of 5 beads at random. You don&rsquo;t pick the beads, so trying harder can&rsquo;t change what you get. The process decides.</li>
-<li><strong>You choose how much time to spend improving,</strong> from none to 2 days a week. Each half-day of improvement takes 2 red beads out of the bowl, <em>but only two weeks later</em>.</li>
-<li><strong>Problems grow.</strong> Every week brings 1 new red bead (new requests and changes), and every 8 red beads that get through cause enough rework to add another.</li>
+<li><strong>The bowl is your process.</strong> The share of red beads in it is the chance that any job goes wrong. At the start, 10 of the 50 beads are red, so 1 job in 5 goes wrong.</li>
+<li><strong>Each bead you draw is one job.</strong> White means it came out right first time: productive work. Red means it came out wrong and needs correcting: rework, chasing and putting things right.</li>
+<li><strong>Each week has 5 working days.</strong> Each half-day of work draws a scoop of 5 jobs at random. You don&rsquo;t pick the beads, so trying harder can&rsquo;t change what you get. The process decides.</li>
+<li><strong>You choose how much time to spend improving,</strong> from none to 2 days a week. Improvement time works on the process, not on the product or this week&rsquo;s jobs: it doesn&rsquo;t put any red beads right, it reduces the chance that future jobs go wrong. Customers notice: more of what they get is right first time, rather than put right afterwards. It comes out of the same five days, so each half-day a week spent improving means 5 fewer jobs that week. In return, it takes 2 red beads out of the bowl, <em>but only two weeks later</em>.</li>
+<li><strong>Problems grow.</strong> Each week, wear and tear adds 1 red bead: people leave, systems change, workarounds pile up. Without improvement, a process slowly gets worse. And correction work breeds more: every 8 red beads drawn add another, through interruptions and rushed fixes.</li>
 <li><strong>Overtime:</strong> working Saturday gives you an extra day of work this week, but tired people add 2 red beads to the bowl.</li>
 <li>A few red beads always stay. No process is perfect.</li>
 </ul>
-<p><strong>The boss wants 40 good beads every week.</strong> Miss it and you&rsquo;ll hear about it. Over 12 weeks that adds up to 480, but your process can&rsquo;t deliver that until it&rsquo;s improved. A target doesn&rsquo;t change what a process can do.</p>
-<p><strong>Your real goal: 400 good beads over the 12 weeks.</strong> A team that never improves gets about 320. Can you hold your nerve when improvement time makes you miss the boss&rsquo;s target? It takes about five minutes.</p>
+<p><strong>The boss wants 40 good beads every week.</strong> That&rsquo;s what the team managed at the start. But the process is wearing down, so without improvement it can&rsquo;t keep it up. Miss it and you&rsquo;ll hear about it. Over 12 weeks the target adds up to 480.</p>
+<p><strong>Your real goal: 400 good beads over the 12 weeks.</strong> This isn&rsquo;t a wish; it comes from how the process works. A team that never improves gets about 320. A team that spends half a day a week improving gets about 420 on average, so 400 is within reach if you improve, allowing for the luck of the draw. <a href="#instead-of-targets">Why this is better than a target&nbsp;&darr;</a></p>
+<p>Can you hold your nerve when improvement time makes you miss the boss&rsquo;s target? It takes about five minutes.</p>
+<p><a href="#real-work">What the beads mean in real work&nbsp;&darr;</a></p>
 </div>
 </details>
 
@@ -149,6 +156,60 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 <p><strong>In one line:</strong> protect a little improvement time every week, hold your nerve through the dip, and measure so the gains can be seen.</p>
 </div>
 
+<section id="real-work"><h2>What the beads mean in real work</h2>
+<p>The bowl can stand for almost any process. Two examples:</p>
+<div class="table-wrap"><table class="map">
+<thead><tr><th>In the game</th><th>A software team</th><th>Patient flow and corridor care</th></tr></thead>
+<tbody>
+<tr><td>Five working days</td><td>A fixed team of developers</td><td>A fixed number of staffed beds and staff</td></tr>
+<tr><td>White bead</td><td>A feature or fix delivered right first time</td><td>A patient journey that goes right: admitted promptly to the right ward, home when ready</td></tr>
+<tr><td>Red bead</td><td>A bug or rework: a job that has to be done again</td><td>A patient waiting in a corridor, a delayed discharge, a bed move, a readmission</td></tr>
+<tr><td>Wear and tear</td><td>Code grows more complex, people leave, workarounds pile up</td><td>Rising demand and frailty, staff leaving, workarounds becoming &ldquo;the way it is&rdquo;</td></tr>
+<tr><td>Correction breeds correction</td><td>Quick fixes break other things</td><td>Patients in corridors stay longer, lose mobility or pick up infections, filling more beds</td></tr>
+<tr><td>The boss&rsquo;s target</td><td>&ldquo;All effort on new features to grow revenue&rdquo;</td><td>Four-hour and 12-hour waits, reported every week</td></tr>
+<tr><td>Saturday overtime</td><td>Late nights before a release</td><td>Extra shifts, agency staff, escalation beds</td></tr>
+<tr><td>Improvement time</td><td>Automated testing, code review, clearer requirements, tidying fragile code</td><td>Planning discharge from admission, same-day emergency care, discharge earlier in the day, quicker test and scan results and medicines to take home</td></tr>
+</tbody></table></div>
+<h3>Fixing the faults is not the same as fixing the process</h3>
+<p>Correcting a red bead puts that job right, and it does make the product or the service better. But it doesn&rsquo;t change the chance that the next job goes wrong. Fixing bugs doesn&rsquo;t stop new bugs being made; finding a bed for today&rsquo;s corridor patient doesn&rsquo;t stop tomorrow&rsquo;s. Only work on the process takes red beads out of the bowl. In <a href="joiner-levels-of-fix.html">Joiner&rsquo;s terms</a>, correcting faults fixes the output; improvement fixes the process.</p>
+<p>That is why correction work can look like quality work: it is visible, it is measured, and people are thanked for it. The process work that would prevent the faults is quieter, and it pays back later. But the customer feels the difference: a product or service that is right first time, rather than one that is put right after something has gone wrong.</p>
+
+<details class="conditions" id="example-software">
+<summary>Example: a software company</summary>
+<div class="conditions-body">
+<p>A software company has a team of 10 developers. About 1 job in 5 comes back: a bug, or a feature that didn&rsquo;t do what the customer needed. The boss wants every hour spent on new features, because new features win new customers.</p>
+<p>The team fixes bugs as they come in, and the product gets better for customers each time. But the bug rate doesn&rsquo;t fall, because nothing has changed in how the work is done. Over time it rises: the code grows more complex, quick fixes break other things, and people who understood the older parts leave. More of the team&rsquo;s week goes on putting things right, fewer features ship, and the boss presses harder.</p>
+<p>The team lead protects half a day a week for improvement. The team looks at which kinds of bug keep coming back and why, adds automated tests for the parts that break most often, and agrees with customers what &ldquo;done&rdquo; means before work starts. For a few weeks, fewer features ship and the boss isn&rsquo;t happy.</p>
+<p>Then fewer jobs come back. The time saved on putting things right is more than the half-day spent improving, and more features ship than before. Customers notice too: fewer faults, and fewer frustrating calls to support.</p>
+<p class="note">A made-up example, based on patterns common in many software teams.</p>
+</div>
+</details>
+
+<details class="conditions" id="example-corridor-care">
+<summary>Example: patient flow and corridor care</summary>
+<div class="conditions-body">
+<p>A hospital is full most days. Patients wait for beds in A&amp;E corridors, and the pressure to meet the four-hour and 12-hour waits is relentless. Every day, staff spend hours finding beds, moving patients and chasing discharges.</p>
+<p>That work is essential, because the patient in the corridor needs a bed now. But it doesn&rsquo;t change how many patients will be in the corridor tomorrow. Meanwhile, patients who wait longest in corridors often stay in hospital longer, which fills more beds. Escalation beds and agency shifts bring relief, but at a cost to staff and budgets.</p>
+<p>The hospital protects time for a small team, including senior nurses and doctors, to work on the process. They plan discharge from the day a patient is admitted, move more ward rounds to the morning so patients can go home earlier in the day, and expand same-day emergency care so fewer people need a bed at all. They also work with the departments the wards depend on, such as pathology, radiology and pharmacy, so that test and scan results, and medicines to take home, come through much sooner. Less waiting for them means patients can go home when they are ready. It means taking experienced staff away from the daily crisis to work on improving the process, and for a few weeks it feels like the wrong choice.</p>
+<p>Gradually, beds free up earlier in the day, and fewer patients wait in corridors. Patients and families notice: shorter waits, and a bed on the right ward. Some causes, such as the capacity of social care, sit outside the hospital&rsquo;s control, so they are named openly and worked on with partners, rather than absorbed.</p>
+<p class="note">A made-up example, based on patterns common in many hospitals. It is not a description of any particular trust.</p>
+</div>
+</details>
+<p class="note">Real processes are messier than the game. Demand varies by day and season, and some causes lie outside a team&rsquo;s control. In patient flow, social care capacity is one example. More on corridor care: <a href="corridor-care-2029.html">Corridor Care 2029</a>.</p>
+</section>
+
+<section id="instead-of-targets"><h2>What Deming would do instead of a target</h2>
+<p>Deming&rsquo;s point 11 asks leaders to stop managing by numerical targets and to lead instead. A target set from what someone wants says nothing about what the process can do, or how to change it. Here is the approach he taught, applied to the game:</p>
+<ol>
+<li><strong>Start with the baseline.</strong> Measure what the process produces now, over time, and how much it varies. In the game: about 40 good beads a week at first, falling by about 2 a week if nothing is improved, because of wear and tear.</li>
+<li><strong>Understand why.</strong> Find what makes jobs go wrong: here, the red beads, and what adds them. When the process is steady but not good enough, Brian Joiner&rsquo;s three strategies show where to look: <a href="stratify-experiment-disaggregate.html">stratify, experiment and disaggregate</a>.</li>
+<li><strong>Improve the process by method.</strong> Decide how: in the game, protected improvement time that takes red beads out.</li>
+<li><strong>Predict what the improved process can deliver, then check it over time.</strong> The 400 goal is a prediction of this kind: teams that improve half a day a week average about 420, so 400 allows for the luck of the draw.</li>
+<li><strong>Judge the method, not the number.</strong> Ask: did we protect the improvement time, and is the process getting better? Not: who missed this week&rsquo;s figure?</li>
+</ol>
+<p>A number that comes from the process tells you what to expect. A target imposed on the process mostly tells you how often people will fall short, and puts pressure on them to stop improving. More on <a href="deming-14-points.html">Deming&rsquo;s 14 points</a>.</p>
+</section>
+
 <section id="what-it-shows"><h2>What the game shows</h2>
 <ul>
 <li><strong>Not improving is better before worse.</strong> All five days go on work, so output is highest in the early weeks. Then the red beads build up and output slides. That&rsquo;s the capability trap.</li>
@@ -156,7 +217,7 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 <li><strong>The two paths cross.</strong> At the end of the game, the chart shows both as dashed lines. Until they cross, the quick choice always looks the safer one, which is why the trap is so hard to escape.</li>
 <li><strong>Overtime feels like rescue,</strong> but the extra deficiencies make the following weeks harder.</li>
 <li><strong>Once the process is better, you need less time to keep it there.</strong> Fixing hard early and then easing off often does best.</li>
-<li><strong>A target doesn&rsquo;t change what a process can do.</strong> At the start, the bowl can&rsquo;t produce 40 good beads a week, however hard anyone tries. Even a well-improved bowl keeps a few red beads, and improvement time itself takes hours from the work, so the target stays hard to reach. The game shows what to expect each week before you run it. Only changing the process, by taking red beads out, raises what it can deliver. This is why Deming urged leaders to drop numerical targets and quotas, and to improve the system instead (<a href="deming-14-points.html">points 10 and 11 of his 14 points</a>).</li>
+<li><strong>A target doesn&rsquo;t change what a process can do.</strong> The boss&rsquo;s 40 is what the team managed at the start, but the process is wearing down, so without improvement it can&rsquo;t keep it up, however hard anyone tries. Even a well-improved bowl keeps a few red beads, and improvement time itself takes hours from the work, so the target stays hard to reach. The game shows what to expect each week before you run it. Only changing the process, by taking red beads out, raises what it can deliver. This is why Deming urged leaders to drop numerical targets and quotas, and to improve the system instead (<a href="deming-14-points.html">points 10 and 11 of his 14 points</a>).</li>
 <li><strong>Weekly targets push you into the trap.</strong> Improvement time makes you miss the boss&rsquo;s target early on, so the pressure is to stop improving, just when it&rsquo;s about to pay off.</li>
 <li><strong>Effort doesn&rsquo;t change the draw.</strong> As in Deming&rsquo;s Red Bead experiment, the results come from the process, not from how hard anyone tries.</li>
 </ul>
@@ -170,7 +231,7 @@ main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:
 <ol>
 <li><strong>Measure before you change anything,</strong> so you know the usual level and how much it varies.</li>
 <li><strong>Keep measuring afterwards,</strong> week by week, on the same basis.</li>
-<li><strong>Check whether the level really changed,</strong> and when. <a href="./">The step change analyser</a> does this for you.</li>
+<li><strong>Check whether the level really changed,</strong> and when. <a href="index.html">The step change analyser</a> does this for you.</li>
 <li><strong>Turn the difference into a count people understand:</strong> &ldquo;about 15 fewer late deliveries a month since March&rdquo;. Then say it out loud, and credit the people who did the improvement work.</li>
 </ol>
 <p>Prevention is invisible unless you measure it.</p>
