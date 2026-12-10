@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Why Boards Don't Act on Their SPC Charts — StepChangeAnalysis.com</title>
+<meta content="Boards now have SPC charts, but rarely act on what they show. Why staying quiet is natural, and how to design a board meeting that asks what changed." name="description"/>
+<link href="https://stepchangeanalysis.com/why-boards-dont-act-on-spc-charts.html" rel="canonical"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-NZLMMS3ZGG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-NZLMMS3ZGG");</script>
+<link href="assets/styles.css" rel="stylesheet"/>
+<style>
+main.improvement-page{max-width:760px;margin:0 auto;padding:40px 24px 56px;font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c2c2b}
+.improvement-page h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 20px;color:#002d5b}
+.improvement-page h2{font:700 25px/1.3 system-ui,sans-serif;color:#002d5b;margin:0 0 16px}
+.improvement-page p{margin:0 0 16px}.improvement-page section{margin-top:36px;padding-top:28px;border-top:1px solid #dededc}
+.improvement-page ul{padding-left:24px;margin:12px 0 16px}.improvement-page li{margin-bottom:8px}
+.improvement-page a{color:#185fa5;text-underline-offset:3px;overflow-wrap:anywhere}.improvement-page .more{display:inline-block;padding:10px 0;min-height:44px;box-sizing:border-box}
+.improvement-page .summary{padding:20px 24px;background:#eef4fa;border-left:4px solid #185fa5;margin:32px 0 0}
+.improvement-page .summary p{margin:0}.improvement-page a:focus-visible{outline:3px solid #185fa5;outline-offset:4px}
+@media(max-width:600px){main.improvement-page{padding:28px 20px 40px;font-size:16px}.improvement-page h2{font-size:23px}}
+</style><style>
+.improvement-page .part-of{font-size:15px;color:#3f4d5a;margin:0 0 20px}
+.improvement-page .message{padding:20px 24px;background:#eef4fa;border-left:4px solid #185fa5;margin:24px 0;font-size:19px;line-height:1.5}
+.improvement-page .message p{margin:0}
+.improvement-page h3{font:700 20px/1.35 system-ui,sans-serif;color:#002d5b;margin:24px 0 8px}
+.improvement-page .refs{font-size:14px;color:#3f4d5a}
+.improvement-page table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 20px}
+.improvement-page th,.improvement-page td{border-bottom:1px solid #dededc;padding:8px;text-align:left;vertical-align:top}
+.improvement-page th{color:#002d5b}
+.improvement-page figure.loop{margin:24px 0}
+.improvement-page ol.loop-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;counter-reset:step}
+.improvement-page ol.loop-steps li{counter-increment:step;margin:0;padding:14px 16px;border:1px solid #cbd5df;border-radius:8px;background:#f1f5f9;font-size:15px;line-height:1.45}
+.improvement-page ol.loop-steps li::before{content:counter(step);display:block;font-weight:700;color:#185fa5;margin-bottom:4px}
+.improvement-page ol.loop-steps strong{display:block;color:#002d5b;margin-bottom:2px}
+.improvement-page figure.loop figcaption{font-size:15px;color:#5f5e5a;margin-top:10px}
+.improvement-page .example-figure{margin:20px 0}.improvement-page .example-figure img{display:block;width:100%;height:auto;border:1px solid #dededc;border-radius:8px}
+.improvement-page .example-figure figcaption{font-size:15px;color:#5f5e5a;margin-top:8px}
+.improvement-page .report-entry{border:1px solid #cbd5df;border-radius:8px;background:#f8fafc;margin:16px 0 20px;padding:4px 0}
+.improvement-page .report-entry table{margin:0;font-size:15px}.improvement-page .report-entry th{width:42%;padding:8px 16px}.improvement-page .report-entry td{padding:8px 16px}
+.improvement-page .report-entry tr:last-child th,.improvement-page .report-entry tr:last-child td{border-bottom:none}
+.improvement-page .report-entry .q th{color:#185fa5}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why boards don't act on their SPC charts, and how to design a meeting that does", "description": "Boards now have SPC charts, but rarely act on what they show. Why staying quiet is natural, and how to design a board meeting that asks what changed.", "author": {"@type": "Person", "name": "Syd Stewart"}, "publisher": {"@type": "Organization", "name": "StepChangeAnalysis.com", "url": "https://stepchangeanalysis.com/"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "en-GB", "mainEntityOfPage": "https://stepchangeanalysis.com/why-boards-dont-act-on-spc-charts.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Doesn't Making Data Count already do this?", "acceptedAnswer": {"@type": "Answer", "text": "Making Data Count gives boards SPC charts, which is the hard part. It leaves where a step starts to the analyst's judgement. Step change analysis adds the likely date, size and confidence of each change, and this page adds a routine of questions so that someone finds out what changed."}}, {"@type": "Question", "name": "Won't reporting by exception hide problems?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the exception report is the only thing the board sees. Keep missed targets and safety concerns visible alongside it. The exception report replaces dozens of unchanged charts, not the board's other duties."}}, {"@type": "Question", "name": "Who should ask the questions?", "acceptedAnswer": {"@type": "Answer", "text": "The chair should make sure they are asked for every change on the report. Giving non-executive directors the same questions in advance makes challenge routine rather than personal."}}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="improvement-page" id="main-content">
+<p class="part-of">Part of <a href="why-improvements-fail.html#right-leadership">Why organisations fail to improve &rsaquo; Right leadership? &rsaquo; Design the board meeting</a> &middot; see also <a href="leadership-that-lasts.html">leadership that lasts</a></p>
+<h1>Why boards don&rsquo;t act on their SPC charts, and how to design a meeting that does</h1>
+<p class="page-lead">Many boards still judge performance with <a href="why-leaders-need-step-change-analysis.html#mislead">dashboards and red, amber and green ratings</a>. The NHS in England has gone further than most: through its Making Data Count programme, most NHS boards now see statistical process control (SPC) charts every month. Yet even there, the charts often don&rsquo;t lead to the question that matters: what changed, and what are we doing about it?</p>
+
+<div class="message"><p><strong>Telling people to challenge more rarely works. Design the meeting so the questions always get asked.</strong></p></div>
+
+<nav class="summary" aria-label="On this page"><p><strong>On this page:</strong> <a href="#charts-not-action">Charts, but little action</a> &middot; <a href="#why-quiet">Why staying quiet is natural</a> &middot; <a href="#design-the-check">Design the check</a> &middot; <a href="#oneill">One routine question</a> &middot; <a href="#meeting">What the meeting looks like</a> &middot; <a href="#mdc">Building on Making Data Count</a> &middot; <a href="#limits">What it will not do</a> &middot; <a href="#questions">Questions people ask</a></p></nav>
+
+<section id="charts-not-action"><h2>The charts are there. The action often isn&rsquo;t.</h2>
+<p>NHS England&rsquo;s Making Data Count programme has changed how boards see their data. After its board training, an evaluation of 61 trusts found that most board reports included SPC charts, and board members said they spent less time discussing changes that did not matter.<sup><a href="#ref1">1</a></sup> That is real progress: SPC separates real changes from ordinary ups and downs far better than red, amber and green ratings.</p>
+<p>But producing the charts is only half the job. A 2026 study observed board meetings in 13 NHS trusts and interviewed board members in five of them.<sup><a href="#ref2">2</a></sup> It found that:</p>
+<ul>
+<li><strong>The charts directly shaped a decision in only 4 of the 13 trusts observed,</strong> though no decision went against what a chart showed.</li>
+<li><strong>Executives sometimes described improvement that their own charts did not show,</strong> and non-executive directors never challenged those claims.</li>
+<li><strong>Some reports held more than 100 charts,</strong> far too many to digest. People asked for short reports focused on exceptions.</li>
+<li><strong>Not everyone could read the charts.</strong> Some managers lacked the skills, new staff were not always trained, and one training session was not enough.</li>
+</ul>
+<p>It was a small study, and its lead author was linked to the programme, so it suggests rather than proves. But it matches what many people see: a signal appears on a chart, the board notes it, and nobody is asked to find out what changed.</p>
+<p>The lesson applies to any board, in healthcare or not. Better charts are necessary but not enough. Without a routine that turns a signal into a question someone must answer, the charts get noted and nothing changes.</p>
+</section>
+
+<section id="why-quiet"><h2>Why staying quiet is the natural result</h2>
+<p>The study&rsquo;s authors suggest why non-executives stayed quiet: a lack of confidence or analytical skill, or the fact that the meetings were held in public. Add a report with dozens of charts, an agenda built to give assurance rather than find problems, and executives presenting their own performance, and silence is what you would expect.</p>
+<p>So telling non-executives to &ldquo;challenge more&rdquo; will not change much, just as telling plant operators to &ldquo;be more careful&rdquo; never made a chemical plant safe. In process safety, the lasting fixes came from changing the design so that safety did not depend on someone remembering. A board meeting is a design too.</p>
+</section>
+
+<section id="design-the-check"><h2>Design the check so it doesn&rsquo;t depend on someone remembering</h2>
+<p>Three changes turn a chart from something to note into a question someone has to answer:</p>
+<ul>
+<li><strong>Report by exception.</strong> The board sees only the measures where a dated step change has been found, not every chart every month.</li>
+<li><strong>Ask the same questions every time.</strong> For each step: what changed around then, who is finding out, and what are we doing about it?</li>
+<li><strong>Close the loop.</strong> Someone brings an answer to the next meeting, and the chart shows whether the action worked.</li>
+</ul>
+<figure class="loop" aria-labelledby="loop-caption">
+<ol class="loop-steps">
+<li><strong>Exception report</strong>Only measures with a dated step change</li>
+<li><strong>Three questions</strong>The same ones, for every change</li>
+<li><strong>Owner finds out</strong>Answer due at the next meeting</li>
+<li><strong>Check the chart</strong>Did the action work?</li>
+</ol>
+<figcaption id="loop-caption">&#8635; The result feeds the next exception report, so every change is followed until it is understood.</figcaption>
+</figure>
+<h3>What the board would see</h3>
+<p>Each entry in the exception report is a chart and a few lines. One entry might look like this:</p>
+<figure class="example-figure">
+<img src="assets/exception-report-example.svg" width="1200" height="640" alt="Example step change chart. Monthly on-time performance from April 2024 to November 2026 averages about 72% until mid-2025, then steps down to about 65%. A shaded band marks the likely date range of the change, July to October 2025." loading="lazy"/>
+<figcaption>An illustration, not real data. <a href="assets/exception-report-example.svg">Open full size</a>.</figcaption>
+</figure>
+<div class="report-entry">
+<table>
+<tbody>
+<tr><th scope="row">Measure</th><td>On-time performance (%)</td></tr>
+<tr><th scope="row">Change</th><td>Down from 72% to 65%</td></tr>
+<tr><th scope="row">When</th><td>Around September 2025 (likely between July and October)</td></tr>
+<tr><th scope="row">How sure</th><td>Very sure this is a real change</td></tr>
+<tr class="q"><th scope="row">What changed around then?</th><td>Not yet known</td></tr>
+<tr class="q"><th scope="row">Who is finding out?</th><td>Director of Operations</td></tr>
+<tr class="q"><th scope="row">What are we doing about it?</th><td>To report at the next meeting</td></tr>
+</tbody>
+</table>
+</div>
+<p>The date is what makes this work. A chart marked &ldquo;special cause&rdquo; is a verdict. &ldquo;Down from 72% to 65%, around September, very sure&rdquo; is a question someone can investigate: what happened that September? Step change analysis gives the likely date, the size of the change and how sure it is. See <a href="why-leaders-need-step-change-analysis.html#five-reasons">why leaders need step change analysis</a>.</p>
+</section>
+
+<section id="oneill"><h2>One routine question can change an organisation</h2>
+<p>When Paul O&rsquo;Neill became chief executive of Alcoa, he did not ask people to care more about safety. He made one routine non-negotiable: he was to be told of every injury within 24 hours, with what was being done to stop it happening again. To answer that question, information had to flow quickly from the shop floor to the top, and the same flow helped quality and productivity too.</p>
+<p>The three questions are meant to work the same way. Asked every time, they make the board&rsquo;s attention predictable, and people prepare for them. That is what good leadership does: it designs the system so the right questions are asked without anyone having to remember.</p>
+<p>It is also the test of <a href="leadership-that-lasts.html">leadership that lasts</a>: if the chair who introduced the routine left tomorrow, would it carry on? The agenda, the exception report and the log of open questions put the habit into structure, measures and memory, rather than into one person&rsquo;s enthusiasm.</p>
+</section>
+
+<section id="meeting"><h2>What the meeting looks like</h2>
+<h3>Before the meeting</h3>
+<ul>
+<li><strong>Run the analysis on the key measures</strong> and list only those with a lasting change, with its likely date, size and how sure it is.</li>
+<li><strong>Keep missed targets and safety concerns in view</strong> alongside the exception report. The study found that a focus on trends can make people miss a target that is failing.</li>
+<li><strong>Send the questions to non-executives in advance,</strong> with the charts, so they arrive ready to ask them.</li>
+</ul>
+<h3>In the meeting</h3>
+<ul>
+<li><strong>Put the changes first on the agenda,</strong> not after the routine assurance items when time has run out.</li>
+<li><strong>The chair makes sure the three questions are asked for every change,</strong> improvements included. A lasting improvement deserves to be understood too, so it can be kept and spread.</li>
+<li><strong>Ask, don&rsquo;t blame.</strong> The aim is to find out what happened. A meeting that punishes the answer will soon stop getting honest ones.</li>
+</ul>
+<h3>After the meeting</h3>
+<ul>
+<li><strong>Record each question with an owner and a date</strong> for the answer.</li>
+<li><strong>At the next meeting, show the chart again</strong> with any action marked on it, so the board can see whether the new level has held.</li>
+<li><strong>Close the item only when the change is understood,</strong> not when the next month looks better.</li>
+</ul>
+</section>
+
+<section id="mdc"><h2>How this builds on Making Data Count</h2>
+<p>Making Data Count uses standard SPC charts with fixed rules. A signal is flagged by, for example, a single point outside the process limits, or a run of six or seven points on one side of the mean, which it calls a <em>shift</em>.<sup><a href="#ref3">3</a></sup> A shift is its nearest equivalent to a step change.</p>
+<p>Once a shift is found, the mean and limits can be recalculated from that point, giving a stepped chart. Its guidance gives advice on when to do this,<sup><a href="#ref4">4</a></sup> but the Making Data Count team has said there is no formula: it is a judgement call.<sup><a href="#ref5">5</a></sup> The person drawing the chart decides where the step goes.</p>
+<p>Step change analysis answers the question that is left to judgement:</p>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Making Data Count</th><th scope="col">Step change analysis</th></tr></thead>
+<tbody>
+<tr><th scope="row">Finds a shift</th><td>Yes, when a run rule is triggered</td><td>Yes, by testing the whole series</td></tr>
+<tr><th scope="row">Dates when it started</th><td>Roughly, from where the run begins</td><td>A likely date range</td></tr>
+<tr><th scope="row">Says how sure it is</th><td>No: a rule is either triggered or not</td><td>Yes: very sure, sure or fairly sure</td></tr>
+<tr><th scope="row">Places the step</th><td>The analyst decides</td><td>The method estimates it</td></tr>
+</tbody>
+</table>
+<p>The two work together. Keep the Making Data Count charts the board already knows, and use step change analysis to confirm whether a level really changed, when, and how sure we can be.</p>
+</section>
+
+<section id="limits"><h2>What it will not do</h2>
+<ul>
+<li><strong>It will not untangle a complex problem.</strong> Dates show where and when things changed, not how the parts of a system affect each other. For that, see <a href="step-changes-and-causal-loops.html">combining step changes with causal loop diagrams</a>.</li>
+<li><strong>It will not find the cause.</strong> A date tells you where to start looking, not why. See <a href="interpret-results.html">interpreting your chart</a>.</li>
+<li><strong>It will not see a change straight away.</strong> With monthly data, a lasting change takes several months to show. Act on clear safety concerns without waiting for a statistical signal.</li>
+<li><strong>It will not work without someone to run it.</strong> Someone has to analyse the measures before each meeting and keep the list of open questions.</li>
+<li><strong>It will not make a defensive meeting curious.</strong> The routine helps, but only if leaders want the honest answer.</li>
+</ul>
+</section>
+
+<section id="questions"><h2>Questions people ask</h2>
+<h3>Doesn&rsquo;t Making Data Count already do this?</h3>
+<p>Making Data Count gives boards SPC charts, which is the hard part. It leaves where a step starts to the analyst&rsquo;s judgement. Step change analysis adds the likely date, size and confidence of each change, and this page adds a routine of questions so that someone finds out what changed. See <a href="#mdc">how this builds on Making Data Count</a>.</p>
+<h3>Won&rsquo;t reporting by exception hide problems?</h3>
+<p>Only if the exception report is the only thing the board sees. Keep missed targets and safety concerns visible alongside it. The exception report replaces dozens of unchanged charts, not the board&rsquo;s other duties.</p>
+<h3>Who should ask the questions?</h3>
+<p>The chair should make sure they are asked for every change on the report. Giving non-executive directors the same questions in advance makes challenge routine rather than personal.</p>
+</section>
+
+<section id="references"><h2>References</h2>
+<ol class="refs">
+<li id="ref1">Riley S, Burhouse A, Nicholas T. National Health Service (NHS) trust boards adopt statistical process control reporting: the impact of the Making Data Count Training Programme. <em>BMJ Leader</em> 2021;5:252&ndash;257. <a href="https://doi.org/10.1136/leader-2020-000357">doi:10.1136/leader-2020-000357</a></li>
+<li id="ref2">Kroll N, Potts HWW. Using Statistical Process Control through the Making Data Count approach to visualise data in NHS Trusts: a mixed-methods study. <em>BMJ Leader</em> 2026. <a href="https://doi.org/10.1136/leader-2025-001348">doi:10.1136/leader-2025-001348</a></li>
+<li id="ref3">NHS England and NHS Improvement. <em>Making data count: the essentials.</em> <a href="https://www.wsh.nhs.uk/asset-library/making-data-count-the-essentials.pdf">Copy hosted by West Suffolk NHS Foundation Trust</a></li>
+<li id="ref4">NHS England and NHS Improvement. <em>Making data count: strengthening your decisions.</em> 2019. <a href="https://www.england.nhs.uk/wp-content/uploads/2019/12/making-data-count-strengthening-your-decisions.pdf">england.nhs.uk</a></li>
+<li id="ref5">Bahuleyan S. Application of statistical process control charts rules: an art or science? In conversation with the NHS England Making Data Count team. Quality Improvement news, 19 September 2025. <a href="https://qualityimprovement.northlondonmentalhealth.nhs.uk/news/application-statistical-process-control-charts-rules-art-or-science-conversation-nhs-england">qualityimprovement.northlondonmentalhealth.nhs.uk</a></li>
+</ol>
+</section>
+
+<section id="read-more"><h2>Read more</h2>
+<p><a class="more" href="./">Open the StepChange Analyzer &rarr;</a><br/>
+<a class="more" href="leadership-that-lasts.html">Leadership that lasts: building it in &rarr;</a><br/>
+<a class="more" href="why-leaders-need-step-change-analysis.html">Why leaders need step change analysis &rarr;</a><br/>
+<a class="more" href="warning-signs.html">Major failures rarely come out of the blue &rarr;</a><br/>
+<a class="more" href="why-leaders-struggle.html">Why leaders struggle with improvement &rarr;</a><br/>
+<a class="more" href="step-changes-and-causal-loops.html">Complex problems: step changes and causal loops &rarr;</a></p>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/site-chrome.js"></script>
+</body>
+</html>
