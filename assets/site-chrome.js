@@ -65,3 +65,14 @@ function wireSiteNavigation() {
 
 inject('site-header', 'partials/header.html').then(wireSiteNavigation);
 inject('site-footer', 'partials/footer.html');
+
+// Statcounter (invisible counter), loaded on every page that uses site-chrome.js
+window.sc_project = 13381793;
+window.sc_invisible = 1;
+window.sc_security = "de80666b";
+(function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.statcounter.com/counter/counter.js';
+    document.head.appendChild(s);
+})();
