@@ -16,6 +16,14 @@
     </script>
 
     <link rel="stylesheet" href="assets/styles.css">
+<style>
+.more-detail{border:1px solid #dbe3ec;border-radius:8px;margin:12px 0;background:#fff}
+.more-detail>summary{cursor:pointer;padding:12px 16px;font-family:system-ui,sans-serif;font-weight:700;color:#002d5b;list-style-position:inside}
+.more-detail>summary:hover{background:#f0f4f8}
+.more-detail>.inner{padding:4px 18px 16px}
+.in-short{background:#f0f4f8;border-left:5px solid #0056b3;border-radius:8px;padding:16px 20px;margin:20px 0 28px;font-family:system-ui,sans-serif}
+.in-short p{margin:0 0 8px}.in-short ul{margin:6px 0 0 18px;padding:0}.in-short li{margin:4px 0}
+</style>
 </head>
 <body>
 
@@ -32,58 +40,51 @@
     <div style="margin-top:8px;margin-bottom:4px;font-family:system-ui,sans-serif;font-size:0.92em;color:#475569;"><strong style="color:#002d5b;">Method:</strong> Bootstrap CUSUM &nbsp;&middot;&nbsp; <a href="./" style="color:#0056b3;font-weight:600;">Open the StepChange Analyzer</a></div>
 
 
-    <!-- Summary box -->
-    <div style="background:#f0f4f8;border:2px solid var(--brand-mid);border-radius:10px;padding:24px 28px;margin:0 0 36px 0;font-family:system-ui,sans-serif;">
-        <div style="font-size:0.78em;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--brand-mid);margin-bottom:14px;">&#128203; Article Summary &nbsp;&middot;&nbsp; <a href="ulez-london-air-quality-summary.pdf" download style="color:var(--brand-mid);">&#8675; Download Executive Summary PDF</a> &nbsp;&middot;&nbsp; <a href="ulez-no2-monthly.csv" download style="color:var(--brand-mid);">&#8675; Download the data CSV</a></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px;">
-            <div style="background:white;border-radius:8px;padding:16px;border-left:4px solid var(--purple, #7c3aed);">
-                <div style="font-weight:700;color:var(--brand-blue);font-size:0.95em;margin-bottom:6px;">A change before the launch</div>
-                <div style="font-size:0.9em;color:var(--text);line-height:1.6;">Bootstrap CUSUM dates the first structural change to October 2018 &mdash; a 24.7% drop at 99.9% confidence, six months before the April 2019 launch. Drivers and fleets upgrading early is one explanation; the October 2017 T-charge and normal fleet renewal are others. Comparing only before and after April 2019 would miss this change.</div>
-            </div>
-            <div style="background:white;border-radius:8px;padding:16px;border-left:4px solid var(--red);">
-                <div style="font-weight:700;color:var(--brand-blue);font-size:0.95em;margin-bottom:6px;">COVID was the biggest change</div>
-                <div style="font-size:0.9em;color:var(--text);line-height:1.6;">The largest single structural improvement in a decade of Marylebone Road data was COVID: &minus;34.6% at 100% confidence from February 2020. The benefit was real. The cost &mdash; over 200,000 deaths in the UK and severe economic damage &mdash; is not in this data.</div>
-            </div>
-            <div style="background:white;border-radius:8px;padding:16px;border-left:4px solid var(--teal);">
-                <div style="font-weight:700;color:var(--brand-blue);font-size:0.95em;margin-bottom:6px;">A step down after the London-wide expansion</div>
-                <div style="font-size:0.9em;color:var(--text);line-height:1.6;">A structural change point is dated to March 2024, seven months after the August 2023 London-wide expansion. At very high confidence, NO2 fell from 43.00 to 31.78 &micro;g/m&sup3; &mdash; the first time Marylebone Road&rsquo;s stage mean has been below the 40 &micro;g/m&sup3; legal limit.</div>
-            </div>
-            <div style="background:white;border-radius:8px;padding:16px;border-left:4px solid var(--green);">
-                <div style="font-weight:700;color:var(--brand-blue);font-size:0.95em;margin-bottom:6px;">Legal limit met; health standard not</div>
-                <div style="font-size:0.9em;color:var(--text);line-height:1.6;">31.78 &micro;g/m&sup3; is below the UK legal limit of 40 &micro;g/m&sup3; &mdash; a milestone for a site in breach of legal standards for decades. But the WHO revised its guideline to 10 &micro;g/m&sup3; in 2021. The Stage 4 mean is still more than three times the health standard.</div>
-            </div>
-        </div>
-        <div style="font-size:0.85em;color:var(--muted);border-top:1px solid var(--border);padding-top:12px;">
-            <strong style="color:var(--text);">Method &mdash; Bootstrap CUSUM:</strong> Step-change detection applied directly to measured data, without modelling what would have happened otherwise. A structural change is detected when the cumulative sum of deviations from the mean crosses the bootstrap confidence threshold, giving when the process changed, by how much, and at what confidence. It cannot say what caused the change. &nbsp;&middot;&nbsp;
-            <strong style="color:var(--text);">Data:</strong> Defra AURN, Marylebone Road (MY1), monthly mean NO2 &nbsp;&middot;&nbsp; <strong style="color:var(--text);">N=134</strong> monthly observations &nbsp;&middot;&nbsp; <strong style="color:var(--text);">Conf=99.7%</strong> &nbsp;&middot;&nbsp; <strong style="color:var(--text);">Loops=1000</strong> &nbsp;&middot;&nbsp; <strong style="color:var(--text);">Data file:</strong> <a href="ulez-no2-monthly.csv" download style="color:var(--brand-mid);">ulez-no2-monthly.csv</a>
-        </div>
+    <div class="in-short" id="in-short">
+        <p><strong>In short: at one busy roadside monitor in central London, NO2 fell in three clear steps between 2015 and 2026. The timing raises good questions about ULEZ. It does not prove what caused each step.</strong></p>
+        <ul>
+            <li>October 2018, six months <em>before</em> ULEZ launched: down 25%.</li>
+            <li>February 2020, COVID: down 35%, the biggest step.</li>
+            <li>March 2024, seven months after the London-wide expansion: down 26%, below the legal limit for the first time.</li>
+        </ul>
     </div>
 
-    <!-- TABLE OF CONTENTS -->
-        <div style="background:#fff8f0;border:2px solid #e67e22;border-radius:10px;padding:18px 24px;margin:0 0 28px 0;font-family:system-ui,sans-serif;">
-        <div style="font-size:0.8em;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#e67e22;margin-bottom:8px;">&#128202; New to Bootstrap CUSUM?</div>
-        <p style="font-size:0.95em;color:#1e293b;margin-bottom:12px;line-height:1.6;"><strong><a href="three-charts-three-stories.html" style="color:#002d5b;">Same Data, Three Charts, Three Very Different Stories</a></strong> explains what the green CUSUM line means and why it detects structural change that other charts miss &mdash; including a step-by-step guide to reading the chart. Takes 5 minutes and makes every chart in this article easier to read.</p>
-        <a href="three-charts-three-stories.html" style="display:inline-block;background:#0056b3;color:white;padding:7px 16px;border-radius:6px;font-size:0.88em;font-weight:700;text-decoration:none;">Read above first</a> &nbsp; <a href="glossary.html" style="display:inline-block;background:#f0f4f8;color:#0056b3;border:1px solid #0056b3;padding:7px 14px;border-radius:6px;font-size:0.85em;font-weight:600;text-decoration:none;">&#128218; Glossary &mdash; CUSUM, Deming, Meadows, Joiner, PDSA and more</a>
-    </div>
+    <h2 id="what-we-looked-at">What we looked at</h2>
+    <p>Marylebone Road is one of the busiest roads in central London, inside the original ULEZ zone, and one of the longest-running air quality monitors in the UK. We took its monthly average nitrogen dioxide (NO2) readings from April 2015 to May 2026, 134 months in all, from the government&rsquo;s public data. Then we asked one question: <strong>when did the level really change, and do those dates fit the ULEZ timeline?</strong></p>
+    <figure class="chart-figure">
+        <img src="images/ulez-chart1-marylebone.png" alt="Bootstrap CUSUM — Marylebone Road NO2 2015-2026 — 4 structural stages">
+        <figcaption>Marylebone Road monthly mean NO2 (&micro;g/m&sup3;), April 2015&ndash;May 2026. Bootstrap CUSUM, 99.7% confidence, N=134 monthly observations, Loops=1000. Four structural stages. Stage 2 (Oct 2018): six months before ULEZ launched. Stage 3 (Feb 2020): COVID. Stage 4 (Mar 2024): after the London-wide expansion.</figcaption>
+    </figure>
 
-<details class="toc-details">
-        <summary>&#9776;&nbsp; Table of Contents &mdash; click to expand or collapse</summary>
-        <div class="toc-inner">
-            <ol>
-                <li><a href="#section-debate">The most contested policy in recent London history</a></li>
-                <li><a href="#section-data">The data: Marylebone Road, 2015&ndash;2026</a></li>
-                <li><a href="#section-four-stages">Four stages: what the CUSUM actually shows</a></li>
-                <li><a href="#section-findings">The three findings that matter</a></li>
-                <li><a href="#section-post-covid">Why did the improvement hold after COVID?</a></li>
-                <li><a href="#section-health">What does the NO2 reduction mean for health?</a></li>
-                <li><a href="#section-other-cities">What this means for other cities</a></li>
-                <li><a href="#section-three-charts">Three charts, three perspectives on the same data</a></li>
-                <li><a href="#section-try-it">Try it yourself: the data is public, the tool is free</a></li>
-            </ol>
-        </div>
-    </details>
+    <h2 id="what-changed">What changed, and when</h2>
+    <p><strong>October 2018: a step down before the launch.</strong> NO2 fell from about 87 to 66 &micro;g/m&sup3;. ULEZ did not start until April 2019. Drivers and fleets may have upgraded early, ahead of an announced policy. But the T-charge on the most polluting vehicles started a year earlier, and older diesels were being replaced anyway. Anyone comparing only before and after April 2019 would miss this change.</p>
+    <p><strong>February 2020: COVID.</strong> The biggest step, from about 66 to 43 &micro;g/m&sup3;, as traffic collapsed. It is a reminder that the largest improvement in a decade came at a terrible cost that does not show in this data. NO2 did not go back up as traffic returned, perhaps because of newer vehicles, cleaner buses and more working from home.</p>
+    <p><strong>March 2024: after the London-wide expansion.</strong> A further step, from about 43 to 32 &micro;g/m&sup3;, seven months after ULEZ was extended to all of London in August 2023. For the first time, the level was below the UK legal limit of 40.</p>
+    <p>Each step is detected at very high confidence (99.9% or more). They are not just month-to-month noise.</p>
 
-    <h2 id="section-debate">The most contested policy in recent London history</h2>
+    <h2 id="what-it-cannot-tell-us">What it cannot tell us</h2>
+    <ul>
+        <li><strong>Cause.</strong> The chart shows <em>that</em> and <em>when</em> the level changed, not <em>why</em>. Dates that fit a policy are a reason to look closer, not proof.</li>
+        <li><strong>The rest of London.</strong> This is one site. A University of Birmingham study of the whole city found no significant effect of the 2023 expansion, because most vehicles already complied. Busy through-routes like Marylebone Road might behave differently, but that needs testing at more sites.</li>
+        <li><strong>Health.</strong> The legal limit is now met here, but the World Health Organization&rsquo;s guideline is 10 &micro;g/m&sup3;. The latest level is still more than three times that.</li>
+    </ul>
+
+    <h2 id="for-other-cities">What other cities could learn</h2>
+    <ol>
+        <li><strong>Start measuring at the announcement, not the launch.</strong> Changes may come early.</li>
+        <li><strong>Allow time after the launch.</strong> Here the later step came seven months after the expansion.</li>
+        <li><strong>Look at several sites, including some outside the zone.</strong> One site can show what a city average hides, but it may not be typical.</li>
+    </ol>
+
+    <h2 id="try-it">Try it yourself</h2>
+    <p>The data is public and the analyser is free. <a href="https://stepchangeanalysis.com/ulez-no2-monthly.csv" download="ulez-no2-monthly.csv">Download the Marylebone Road data</a> (134 months) and open it in the <a href="./">StepChange Analyzer</a>, or try another monitoring site from the <a href="https://uk-air.defra.gov.uk/data/data_selector_service" target="_blank" rel="noopener">Defra UK AIR Data Selector</a>. New to these charts? <a href="three-charts-three-stories.html">Same data, three charts</a> explains how to read them in five minutes.</p>
+
+    <h2 id="more-detail">More detail</h2>
+    <p>For readers who want the method, the full figures and the arguments. Click a heading to open it.</p>
+
+    <details class="more-detail" id="section-debate">
+        <summary>The ULEZ debate, and key dates</summary>
+        <div class="inner">
 
     <p>Much of the public ULEZ debate has leaned on modelled estimates. Supporters cite modelled reductions in pollution. Critics cite modelled economic harm. Both rest on assumptions about what would have happened without the scheme. Researchers have also studied the measured data (see the Imperial College and Birmingham studies in the sources). This article asks one simple question of one roadside monitor: when did NO2 actually change, and are those dates consistent with the policy?</p>
 
@@ -122,10 +123,12 @@
             <span class="timeline-text"><strong>CUSUM Stage 4 change point.</strong> NO2 drops -26.1% at 100% confidence. Seven months after the London-wide expansion.</span>
         </div>
     </div>
+        </div>
+    </details>
 
-    <hr>
-
-    <h2 id="section-data">The data: Marylebone Road, 2015&ndash;2026</h2>
+    <details class="more-detail" id="section-data">
+        <summary>The data and how it was prepared</summary>
+        <div class="inner">
 
     <p>Marylebone Road is one of the most heavily monitored air quality sites in the UK. It sits in the heart of the original central London ULEZ zone, carries some of the highest traffic volumes in London, and has been continuously monitored by the Defra Automatic Urban and Rural Network since the 1990s. It is the site most directly affected by the April 2019 ULEZ launch &mdash; and the site where any ULEZ signal should be most clearly visible.</p>
 
@@ -134,15 +137,12 @@
     <p class="note">&#128202; <strong>Reproducing this analysis:</strong> Data downloaded from the Defra UK AIR Data Selector. Go to <a href="https://uk-air.defra.gov.uk/data/data_selector_service" target="_blank">uk-air.defra.gov.uk/data/data_selector_service</a>, select Search Hourly Networks, site: London Marylebone Road (MY1), pollutant: NO2, statistics: daily mean, 2015&ndash;2026. Aggregate to monthly means in Excel, removing blank days. Upload to StepChangeAnalysis.com with Y = NO2 column.</p>
 
     <p class="note">&#128202; <strong>A note on missing readings:</strong> Automatic monitoring stations occasionally go offline for maintenance, calibration, or technical failure, leaving days with no recorded value. Before calculating monthly means, the daily data was filtered in Excel to exclude all blank days &mdash; only days with valid NO2 readings were included in the pivot table that calculated each monthly average. This means each monthly mean reflects only verified measurements, with no zeros or blanks distorting the average. The CUSUM result is robust: the four stages and their confidence levels are consistent across the dataset.</p>
+        </div>
+    </details>
 
-    <figure class="chart-figure">
-        <img src="images/ulez-chart1-marylebone.png" alt="Bootstrap CUSUM — Marylebone Road NO2 2015-2026 — 4 structural stages">
-        <figcaption>Marylebone Road monthly mean NO2 (&micro;g/m&sup3;), April 2015&ndash;May 2026. Bootstrap CUSUM, 99.7% confidence, N=134 monthly observations, Loops=1000. Four structural stages. Stage 2 (Oct 2018): pre-ULEZ compliance. Stage 3 (Feb 2020): COVID. Stage 4 (Mar 2024): London-wide ULEZ effect.</figcaption>
-    </figure>
-
-    <hr>
-
-    <h2 id="section-four-stages">Four stages: what the CUSUM actually shows</h2>
+    <details class="more-detail" id="section-four-stages">
+        <summary>The four stages in figures</summary>
+        <div class="inner">
 
     <div class="numbers-box">
         <table>
@@ -190,10 +190,12 @@
         <img src="images/ulez-chart2-stagetable.png" alt="Stage summary table — Marylebone Road NO2 4 stages">
         <figcaption>Stage summary: four structural stages with precise dates, means, confidence levels and percentage changes. All three changes are falls in NO2. The first and third come shortly before and after ULEZ milestones; the second coincides with COVID.</figcaption>
     </figure>
+        </div>
+    </details>
 
-    <hr>
-
-    <h2 id="section-findings">The three findings that matter</h2>
+    <details class="more-detail" id="section-findings">
+        <summary>The three findings in full, and the Birmingham study</summary>
+        <div class="inner">
 
     <div class="alert-green">
         <strong>Finding 1: The first step down came six months before ULEZ launched.</strong>
@@ -235,10 +237,12 @@
         <p>The GLA and TfL use counterfactual modelling to estimate ULEZ&rsquo;s contribution &mdash; comparing measured NO2 with modelled estimates of what NO2 would have been without the scheme. These are carefully produced estimates, but they are estimates of a hypothetical.</p>
         <p style="margin-top:10px;">Bootstrap CUSUM does something different: it interrogates the measured data directly, with no model of what might have happened. It asks only: did the process structurally change, when, and how confident are we? The Marylebone analysis finds three structural changes, with high confidence, at dates consistent with the policy timeline. The two approaches are complementary &mdash; counterfactual modelling estimates the size of the ULEZ contribution, while Bootstrap CUSUM detects when structural changes occurred and dates them.</p>
     </div>
+        </div>
+    </details>
 
-    <hr>
-
-    <h2 id="section-post-covid">Why did the improvement hold after COVID?</h2>
+    <details class="more-detail" id="section-post-covid">
+        <summary>Why the improvement held after COVID</summary>
+        <div class="inner">
 
     <p>Stage 3 runs from February 2020 to March 2024 &mdash; a period of four years during which much of London&rsquo;s traffic returned. NO2 did not go back up. The stage mean of 43.00 &micro;g/m&sup3; is well below the Stage 2 mean of 65.71 &micro;g/m&sup3;. Several factors may have helped hold the improvement:</p>
 
@@ -248,10 +252,12 @@
         <li><strong>Bus fleet electrification continued.</strong> TfL&rsquo;s programme of replacing diesel buses with electric and hybrid vehicles continued through and after COVID. Each diesel bus replaced is a permanent, not temporary, reduction in roadside emissions.</li>
         <li><strong>ULEZ compliance pressure maintained standards.</strong> Even during the COVID period, the compliance incentive remained. By 2021&ndash;2022, the non-compliant vehicle rate in the ULEZ zone was already very low, meaning the vehicle fleet on central London roads was structurally cleaner than before 2019.</li>
     </ul>
+        </div>
+    </details>
 
-    <hr>
-
-    <h2 id="section-health">What does the NO2 reduction mean for health?</h2>
+    <details class="more-detail" id="section-health">
+        <summary>NO2 and health, and how the legal limit was set</summary>
+        <div class="inner">
 
     <p>NO2 is not merely a regulatory metric. It is a respiratory irritant that inflames the airways, reduces lung function, and increases susceptibility to respiratory infections. Long-term exposure is associated with increased risk of cardiovascular disease, asthma, and premature death. In Greater London in 2019, between 3,600 and 4,100 deaths per year were estimated to be associated with exposure to fine particulate matter and nitrogen dioxide combined.</p>
 
@@ -263,22 +269,12 @@
         <h3>&#127775; How was the legal limit set?</h3>
         <p>The UK legal annual mean limit of 40 &micro;g/m&sup3; derives from the EU Air Quality Directive (1999/30/EC), which was based on WHO guidelines as they stood in the late 1990s. The limit was adopted into UK law and has not been updated since, despite the WHO revising its guideline downward to 10 &micro;g/m&sup3; in 2021. This means the UK legal limit is now four times the current WHO guideline. Meeting the legal standard &mdash; as Marylebone Road&rsquo;s Stage 4 mean now does &mdash; is a genuine achievement. It is not the same as meeting the health standard.</p>
     </div>
+        </div>
+    </details>
 
-    <hr>
-
-    <h2 id="section-other-cities">What this means for other cities</h2>
-
-    <p>London is the most cited example of a large-scale urban ULEZ. Cities around the world &mdash; from Paris to Seoul to New York &mdash; are considering similar schemes. The Marylebone analysis, though it covers only one site, suggests some questions for how those cities evaluate their programmes.</p>
-
-    <p>First, <strong>changes may come before the launch.</strong> Here a 24.7% fall appeared six months before the scheme launched. If anticipatory compliance is part of the reason, a baseline set at the launch date will miss it. Monitoring from the announcement is safer.</p>
-
-    <p>Second, <strong>allow for a lag after launch</strong>. At Marylebone the change point came seven months after the August 2023 expansion. A lag like this may reflect the time for the vehicle fleet to turn over. Bootstrap CUSUM gives an objective way to measure it: rather than declaring a policy successful or failed at launch, you set a minimum observation period of 12 months and let the CUSUM tell you when &mdash; and if &mdash; a structural change has occurred.</p>
-
-    <p>Third, <strong>evaluate at the monitoring site level, not just at the city-wide average level</strong>. Bootstrap CUSUM applied to monitoring sites within the affected zone can pick up local changes that city-wide averages smooth away. Use several sites, including some outside the zone for comparison, because one site may not be typical.</p>
-
-    <hr>
-
-    <h2 id="section-three-charts">Three charts, three perspectives on the same data</h2>
+    <details class="more-detail" id="section-three-charts">
+        <summary>Three charts of the same data</summary>
+        <div class="inner">
 
     <p>The Bootstrap CUSUM step-change analysis is the primary tool in this article &mdash; but the same Marylebone Road dataset produces three different and complementary perspectives when viewed through different chart types. This mirrors the theme explored in the <a href="three-charts-three-stories.html">Three Charts article</a> elsewhere on this site.</p>
 
@@ -308,10 +304,12 @@
     </figure>
 
     <p>The three charts answer three different questions. The run chart asks: has the process shifted above or below its median? The X-mR chart asks: are individual observations within the expected range of a stable process? The Bootstrap CUSUM asks: when did the process structurally change, by how much, and with what confidence? For policy evaluation &mdash; where the question is whether a specific intervention at a specific date produced a genuine structural change &mdash; Bootstrap CUSUM is the right tool. The other two charts provide confirmation and context.</p>
+        </div>
+    </details>
 
-    <hr>
-
-    <h2 id="section-try-it">Try it yourself: the data is public, the tool is free</h2>
+    <details class="more-detail" id="section-try-it">
+        <summary>Data file and how to reproduce the analysis</summary>
+        <div class="inner">
 
     <p>The Defra UK AIR Data Selector contains daily NO2 data for every automatic monitoring site in England going back decades. Marylebone Road (site code MY1) is one of the most complete and longest-running series. Downloading the daily data, aggregating to monthly means, removing blank monitoring days, and uploading to StepChangeAnalysis.com reproduces this analysis exactly in approximately twenty minutes.</p>
 
@@ -332,6 +330,8 @@
     </div>
 
     <p class="note">&#128202; <strong>Data note:</strong> Marylebone Road (site MY1), Defra AURN Automatic London Network, daily mean NO2 aggregated to monthly means, April 2015&ndash;May 2026, N=134. Blank monitoring days removed before aggregation. Source: <a href="https://uk-air.defra.gov.uk/data/data_selector_service" target="_blank">uk-air.defra.gov.uk/data/data_selector_service</a>. WHO annual mean guideline: 10 &micro;g/m&sup3;. UK legal limit: 40 &micro;g/m&sup3;.</p>
+        </div>
+    </details>
 
     <div class="cta-box">
         <h2>Reproduce this analysis on your own data</h2>
@@ -372,5 +372,10 @@
 
 <div id="site-footer"></div>
 <script src="assets/site-chrome.js"></script>
+
+<script>
+(function(){function openTarget(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}el.scrollIntoView();}
+window.addEventListener('hashchange',openTarget);document.addEventListener('DOMContentLoaded',openTarget);})();
+</script>
 </body>
 </html>
