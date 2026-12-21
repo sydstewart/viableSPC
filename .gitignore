@@ -44,3 +44,5 @@ worker.js
 /uk-gdp-ons-index-stage-summary.pdf
 /uk-real-gdp-ons-1949-2025.csv
 /tools/
+/step-vs-gradual.svg
+/fix_site.py
