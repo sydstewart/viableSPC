@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Memory</title>
+<style>
+:root{--blue:#185fa5;--navy:#002d5b;--line:#dbe3ec;--muted:#64748b;--green:#1d9e75;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e293b;background:#f6f8fb}
+header{background:var(--navy);color:#fff;padding:16px 20px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#cbd5e1;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--navy)}
+nav button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+main{max-width:1000px;margin:0 auto;padding:20px}
+section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px;color:var(--navy)}
+input,select,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #cbd5df;border-radius:8px;background:#fff}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.btn{display:inline-block;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--blue);color:#fff;margin:6px 6px 0 0}
+.btn.alt{background:#fff;color:var(--blue);border:1px solid var(--blue)}.btn.warn{background:#fff;color:var(--red);border:1px solid var(--red)}
+.muted{color:var(--muted);font-size:14px}
+.chip{display:inline-block;background:#eef4fa;border:1px solid #cbd5df;border-radius:12px;padding:1px 9px;margin:2px;font-size:13px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--navy)}
+.kwic{font:14px/1.7 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto}
+.kwic .k{background:#fff3b0;font-weight:700}
+.kwic a{color:var(--blue);text-decoration:none}
+.note{background:#fff8ec;border-left:4px solid #b56b10;padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px}
+.ok{background:#e6f4ef;border-left:4px solid var(--green)}
+mark{background:#fff3b0}
+.bar{height:12px;background:var(--blue);border-radius:3px;display:inline-block;vertical-align:middle}
+details summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.who{background:#eef4fa;border-left:4px solid var(--blue)}
+.mem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.small{font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1 id="h-name">Incident Memory</h1>
+<p id="h-sub">Log events, search them by keyword, and spot what keeps happening. Runs in your browser; nothing is sent anywhere.</p>
+<p class="small" style="margin-top:6px"><a href="the-remembrancer.html" style="color:#fff">Why a remembrancer matters</a> &middot; <a href="https://stepchangeanalysis.com/" style="color:#fff">StepChangeAnalysis.com</a></p>
+</header>
+<nav id="tabs">
+<button data-t="log" class="on">Log an event</button>
+<button data-t="search">Search (KWIC)</button>
+<button data-t="index">Keyword index (KWOC)</button>
+<button data-t="recur">What keeps happening</button>
+<button data-t="data">Save, load and team</button>
+<button data-t="settings">Settings</button>
+</nav>
+<main>
+<div id="bk-banner" class="card note" style="display:none"></div>
+
+<section id="log" class="on">
+<div id="who-card" class="card who" style="display:none">
+<strong>Who is logging?</strong> Enter your name and initials once. Your initials go on the reference of every event you log (for example SS-0001), so a team's references never clash.
+<div class="row"><div><label for="w-name">Your name</label><input id="w-name"></div><div><label for="w-ini">Initials (2 to 4 letters)</label><input id="w-ini" maxlength="4"></div></div>
+<button class="btn" id="w-save" type="button">Save</button>
+</div>
+<div id="t-notice" class="card note" style="display:none"></div>
+<div class="card">
+<p id="editing" class="note" style="display:none;margin-top:0"></p>
+<div class="row">
+<div><label for="f-date">Date</label><input id="f-date" type="date"></div>
+<div><label for="f-type">Type</label><select id="f-type"></select></div>
+<div><label for="f-area" id="l-area">Area</label><input id="f-area"></div>
+<div><label for="f-equip" id="l-equip">Equipment</label><input id="f-equip"></div>
+</div>
+<label for="f-title">Short title</label><input id="f-title">
+<label for="f-desc">What happened</label><textarea id="f-desc" placeholder="Describe what happened, as you would tell it to a colleague."></textarea>
+<label for="f-cause">Why it happened (as far as known)</label><textarea id="f-cause" style="min-height:60px"></textarea>
+<label for="f-action">What was done, and what should stop it happening again</label><textarea id="f-action" style="min-height:60px"></textarea>
+<label for="f-kw">Keywords <span class="muted">(suggested from the text; edit freely, separate with commas)</span></label>
+<input id="f-kw">
+<button class="btn alt" id="suggest" type="button">Suggest keywords</button>
+<button class="btn" id="save" type="button">Save event</button>
+<button class="btn alt" id="cancel" type="button" style="display:none">Cancel editing</button>
+<span id="saved" class="muted"></span>
+</div>
+<div class="card"><h3 style="margin:0 0 8px;color:var(--navy)">Recent events</h3><div id="recent"></div></div>
+</section>
+
+<section id="search">
+<div class="card">
+<label for="q">Search for a word or phrase</label>
+<input id="q">
+<p class="muted">Results show each match as <strong>keyword in context</strong> (KWIC): the word lined up in the middle, with the words around it, so you can scan many events at once.</p>
+</div>
+<div class="card"><div id="kwic" class="kwic"></div></div>
+<div class="card" id="detail" style="display:none"></div>
+</section>
+
+<section id="index">
+<div class="card"><p class="muted" style="margin:0">Keyword out of context (KWOC): every keyword, with the events it appears in. Click a keyword to search for it.</p></div>
+<div class="card"><div id="kwoc"></div></div>
+</section>
+
+<section id="recur">
+<div class="card">
+<p class="muted" style="margin-top:0">Keywords and items that keep coming up. A recurring event is an improvement opportunity: the system is telling you the same thing again.</p>
+<div class="row">
+<div><label for="r-by">Group by</label><select id="r-by"></select></div>
+<div><label for="r-min">Show if it happened at least</label><select id="r-min"><option>2</option><option>3</option><option>5</option></select></div>
+</div>
+</div>
+<div class="card"><div id="recurring"></div></div>
+<div class="card">
+<h3 style="margin:0 0 6px;color:var(--navy)">Has it really changed?</h3>
+<p class="muted">Pick a keyword or tag, and download its monthly counts as a CSV file to open in the <a href="https://stepchangeanalysis.com/" target="_blank" rel="noopener">StepChange Analyzer</a>. It will show whether the rate has really stepped up or down, and when.</p>
+<div class="row"><div><label for="c-term">Keyword or tag</label><input id="c-term"></div></div>
+<button class="btn" id="csvcounts" type="button">Download monthly counts (CSV)</button>
+</div>
+</section>
+
+<section id="data">
+<div class="card note">Your events are kept in this browser on this computer only. They are not sent anywhere. Clearing the browser's data, or using another computer, will not show them, so <strong>back up</strong>.</div>
+<div class="card"><p id="usage" style="margin:0"></p></div>
+<div class="card">
+<h3 style="margin:0 0 6px;color:var(--navy)">Automatic backup</h3>
+<p id="bk-status" class="muted" style="margin:0 0 6px"></p>
+<button class="btn" id="bk-choose" type="button">Choose a backup file</button>
+<button class="btn alt" id="bk-stop" type="button" style="display:none">Stop automatic backup</button>
+<p class="muted" id="bk-help"></p>
+</div>
+<div class="card">
+<h3 style="margin:0 0 6px;color:var(--navy)">Working as a team</h3>
+<ol class="small" style="padding-left:20px;margin:6px 0">
+<li>Each person opens this page on their own computer and enters their initials. Their references start with them (SS-0001, JB-0001), so they never clash.</li>
+<li>Each person turns on automatic backup to their own file in a shared folder, for example <code id="team-eg">ward-memory-SS.json</code>.</li>
+<li>To see everyone's events, use <strong>Load saved copies</strong> below and pick the others' files (you can pick several at once). New events are added. If the same event was edited in two places, the most recent edit wins, and deletions are carried across too.</li>
+<li>Do this whenever you want the whole picture, for example before a weekly review.</li>
+</ol>
+<p class="muted small">Because each person writes only their own file, nobody overwrites anyone else's work. Your own file then holds the merged picture, which helps if someone's computer is lost.</p>
+</div>
+<div class="card">
+<button class="btn" id="exp" type="button">Save a copy (JSON file)</button>
+<button class="btn alt" id="expcsv" type="button">Export to spreadsheet (CSV)</button>
+<label for="imp">Load saved copies (yours or the team's)</label><input id="imp" type="file" accept=".json" multiple>
+<p id="imp-result" class="muted"></p>
+</div>
+<div class="card" id="csv-card">
+<h3 style="margin:0 0 6px;color:var(--navy)">Backfill from a spreadsheet or table</h3>
+<p class="muted small">Bring in past events in one go, from a CSV file exported from a spreadsheet or reporting system, or by copying a table (for example from a wiki page or Excel) and pasting it below. The first row must hold the column headings.</p>
+<label for="csv-file">CSV file</label><input id="csv-file" type="file" accept=".csv,.txt,.tsv">
+<label for="csv-paste">Or paste a table here</label><textarea id="csv-paste" style="min-height:80px" placeholder="Copy a table, including its heading row, and paste it here"></textarea>
+<button class="btn alt" id="csv-read" type="button">Read the table</button>
+<div id="csv-map" style="display:none">
+<p id="csv-info" class="small"></p>
+<div class="row" id="csv-fields"></div>
+<label for="csv-datefmt">Dates like 03/04/2025 mean</label><select id="csv-datefmt"><option value="dmy">3 April 2025 (day first, UK)</option><option value="mdy">4 March 2025 (month first, US)</option></select>
+<div id="csv-preview" class="small" style="overflow-x:auto;margin-top:10px"></div>
+<button class="btn" id="csv-go" type="button">Import these events</button>
+<p id="csv-result" class="muted"></p>
+</div>
+</div>
+<div class="card">
+<button class="btn alt" id="demo" type="button">Load example events</button>
+<button class="btn warn" id="clear" type="button">Delete all events in this memory</button>
+<p class="muted">The examples are invented, for trying the tool.</p>
+</div>
+</section>
+
+<section id="settings">
+<div class="card">
+<h3 style="margin:0 0 6px;color:var(--navy)">You</h3>
+<div class="row"><div><label for="s-uname">Your name</label><input id="s-uname"></div><div><label for="s-uini">Initials</label><input id="s-uini" maxlength="4"></div></div>
+<p class="muted small">Changing your initials affects only events you log from now on.</p>
+</div>
+<div class="card">
+<h3 style="margin:0 0 6px;color:var(--navy)">This memory</h3>
+<label for="s-name">Name</label><input id="s-name">
+<p class="muted small" id="s-tpl"></p>
+<div class="row"><div><label for="s-area">Label for "area"</label><input id="s-area"></div><div><label for="s-equip">Label for "equipment"</label><input id="s-equip"></div></div>
+<label for="s-types">Types of event (one per line)</label><textarea id="s-types" style="min-height:170px"></textarea>
+<label for="s-vocab">Your own keywords <span class="muted">(one per line: the word people write = the index term, for example <code>gland = seal</code>)</span></label><textarea id="s-vocab" placeholder="gland = seal"></textarea>
+<button class="btn" id="s-save" type="button">Save settings</button> <span id="s-saved" class="muted"></span>
+<p class="muted small">Settings travel inside the backup file, so a colleague who loads it gets the same name, labels and keywords.</p>
+</div>
+<div class="card">
+<h3 style="margin:0 0 6px;color:var(--navy)">Memories in this browser</h3>
+<div id="mem-list"></div>
+<h4 style="margin:14px 0 0;color:var(--navy)">Start a new memory</h4>
+<div class="row"><div><label for="n-tpl">For</label><select id="n-tpl"></select></div><div><label for="n-name">Name</label><input id="n-name"></div></div>
+<button class="btn" id="n-make" type="button">Start it</button>
+<p class="muted small">Each memory keeps its own events, settings and backup file. You might keep one for a plant and one for a software system.</p>
+</div>
+</section>
+</main>
+<footer class="muted small" style="max-width:1000px;margin:0 auto;padding:0 20px 30px">Incident Memory is a free demonstration from StepChangeAnalysis.com, offered as is, without support or warranty. It does not replace your organisation's reporting system.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const now=()=>new Date().toISOString();
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Could not save in this browser. Use "Save a copy" to keep your data.');return false}}};
+
+// ---------- templates ----------
+const PLANT_VOCAB={'seal':'seal','seals':'seal','gland':'seal','leak':'leak','leaks':'leak','leaked':'leak','leaking':'leak','weep':'leak','spill':'spill','spilt':'spill','spilled':'spill','overfill':'overfill','overfilled':'overfill','overflow':'overfill','nitrogen':'nitrogen','n2':'nitrogen','permit':'permit to work','ptw':'permit to work','slip-plate':'isolation','spade':'isolation','blind':'isolation','isolation':'isolation','isolated':'isolation','trip':'trip','tripped':'trip','alarm':'alarm','alarms':'alarm','hose':'hose','coupling':'coupling','gasket':'gasket','joint':'joint','flange':'flange','corrosion':'corrosion','corroded':'corrosion','bearing':'bearing','vibration':'vibration','pump':'pump','compressor':'compressor','valve':'valve','relief':'relief valve','fire':'fire','ignition':'ignition','static':'static','instrument':'instrument','level':'level','pressure':'pressure','temperature':'temperature','contractor':'contractor','procedure':'procedure','training':'training','maintenance':'maintenance','modification':'modification','handover':'handover','lagging':'lagging','steam':'steam','drain':'drain','sample':'sampling','sampling':'sampling','strainer':'strainer','filter':'strainer','blocked':'blockage','blockage':'blockage','suction':'suction','lubrication':'lubrication','lubricated':'lubrication','checklist':'procedure','overhaul':'maintenance'};
+const CLIN_VOCAB={'fall':'fall','fell':'fall','falls':'fall','found on floor':'fall','dose':'dose','doses':'dose','overdose':'dose','omitted':'omitted dose','missed':'omitted dose','omission':'omitted dose','insulin':'insulin','anticoagulant':'anticoagulant','warfarin':'anticoagulant','heparin':'anticoagulant','doac':'anticoagulant','opioid':'opioid','morphine':'opioid','oxycodone':'opioid','pump':'infusion pump','infusion':'infusion pump','syringe':'infusion pump','handover':'handover','wristband':'identification','identity':'identification','wrong patient':'wrong patient','allergy':'allergy','allergies':'allergy','ulcer':'pressure ulcer','sore':'pressure ulcer','prescription':'prescribing','prescribed':'prescribing','prescribing':'prescribing','transcription':'transcription','transcribed':'transcription','result':'test result','results':'test result','delayed':'delay','delay':'delay','escalation':'escalation','escalate':'escalation','escalated':'escalation','news2':'deterioration','deterioration':'deterioration','deteriorating':'deterioration','sepsis':'sepsis','discharge':'discharge','referral':'referral','staffing':'staffing','agency':'staffing','bed':'bed','bedrails':'bed','alarm':'alarm','monitor':'monitoring','monitoring':'monitoring','labelling':'labelling','label':'labelling','sample':'sample','specimen':'sample','consent':'consent','communication':'communication','lookalike':'look-alike sound-alike','sound-alike':'look-alike sound-alike','software':'clinical system','epr':'clinical system'};
+const SW_VOCAB={'outage':'outage','unavailable':'outage','timeout':'timeout','timed':'timeout','slow':'performance','performance':'performance','latency':'performance','memory':'memory','leak':'memory','crash':'crash','crashed':'crash','exception':'exception','error':'error','errors':'error','bug':'bug','defect':'bug','regression':'regression','release':'release','deploy':'release','deployment':'release','deployed':'release','rollback':'rollback','rolled':'rollback','migration':'migration','migrated':'migration','database':'database','db':'database','mysql':'database','sql':'database','index':'database','backup':'backup','restore':'backup','interface':'interface','hl7':'interface','api':'interface','integration':'interface','feed':'interface','config':'configuration','configuration':'configuration','setting':'configuration','default':'default value','certificate':'certificate','cert':'certificate','expired':'expiry','expiry':'expiry','password':'access','login':'access','permission':'access','permissions':'access','access':'access','security':'security','patch':'patch','duplicate':'duplicate data','duplicated':'duplicate data','missing':'missing data','corrupt':'data corruption','corrupted':'data corruption','test':'testing','tested':'testing','testing':'testing','monitoring':'monitoring','alert':'alert','alerts':'alert','manual':'manual step','workaround':'workaround','upgrade':'upgrade','dependency':'dependency','library':'dependency','network':'network','dns':'network','firewall':'network','timezone':'time zone','clock':'time zone','clocks':'time zone','daylight':'time zone','disk':'disk space',};
+const TEMPLATES={
+ plant:{label:'A plant or process',name:'Plant Memory',sub:'Log incidents on the plant, search them by keyword, and spot what keeps happening.',area:'Plant area or unit',areaPh:'e.g. Reactor section',equip:'Equipment tag',equipPh:'e.g. P-101A',titlePh:'e.g. Seal leak on feed pump',qPh:'e.g. seal, nitrogen, overfill, P-101',
+   types:['Leak','Equipment failure','Trip or alarm','Near miss','Injury','Fire','Spill','Other'],vocab:PLANT_VOCAB,tags:/\b[A-Z]{1,3}-?\d{2,4}[A-Z]?\b/g,slug:'plant-memory',notice:''},
+ clinical:{label:'A ward, department or clinical service',name:'Ward Memory',sub:'Log patient safety events for local learning, search them by keyword, and spot what keeps happening.',area:'Ward or department',areaPh:'e.g. Ward 23',equip:'Medicine, device or system',equipPh:'e.g. insulin, infusion pump',titlePh:'e.g. Insulin dose omitted at teatime',qPh:'e.g. handover, insulin, fall',
+   types:['Fall','Medication','Pressure ulcer','Delayed or missed diagnosis or treatment','Deterioration not escalated','Device or equipment','Communication or handover','Clinical system or IT','Near miss','Other'],vocab:CLIN_VOCAB,tags:null,slug:'ward-memory',
+   notice:'<strong>No patient-identifiable information.</strong> Do not enter names, NHS numbers, dates of birth, addresses or anything else that could identify a patient, relative or member of staff. This is for local learning and spotting what keeps happening. It does not replace reporting through your organisation\'s incident system (and from there to the national Learn from Patient Safety Events service).'},
+ software:{label:'A software or computer system',name:'System Memory',sub:'Log outages, bugs and data problems, search them by keyword, and spot what keeps happening.',area:'System or module',areaPh:'e.g. Results interface',equip:'Component and version',equipPh:'e.g. v4.2.1, ERR-504',titlePh:'e.g. Overnight results feed stopped',qPh:'e.g. timeout, migration, interface',
+   types:['Outage','Bug','Data error','Slow performance','Security alert','Failed release','Interface failure','Near miss','Other'],vocab:SW_VOCAB,tags:/\b(?:v\d+(?:\.\d+){1,3}|[A-Z]{2,5}-\d{2,5}|HTTP \d{3})\b/g,slug:'system-memory',
+   notice:'Do not paste passwords, keys, or personal data from logs. Note where the full log is kept instead.'}
+};
+const EXAMPLES={
+ plant:[
+   ['2025-01-14','Leak','Pump house','P-101A','Seal leak on feed pump','Feed pump P-101A seal leaking; drips onto baseplate. Pump changed over to P-101B.','Mechanical seal worn. Pump had been running with low suction pressure.','Seal replaced. Check suction strainer.'],
+   ['2025-03-02','Trip or alarm','Reactor section','TT-210','High temperature trip on reactor','Reactor tripped on high temperature during start-up.','Cooling water valve left partly closed after maintenance.','Valve line-up added to start-up checklist.'],
+   ['2025-04-20','Leak','Pump house','P-101B','Seal leak on standby feed pump','P-101B seal leaking shortly after changeover.','Seal fitted incorrectly at last overhaul.','Seal refitted. Fitter briefed.'],
+   ['2025-06-11','Near miss','Tank farm','T-301','Tank nearly overfilled','Level in T-301 reached 96% before operator noticed. High level alarm did not sound.','Level alarm had not been tested for over a year; it had a fault.','Alarm repaired; added to monthly test schedule.'],
+   ['2025-07-03','Leak','Pump house','P-101A','Seal leak on feed pump again','P-101A seal leaking again. Vibration higher than normal.','Bearing wear causing shaft movement and seal damage.','Bearing and seal replaced. Vibration monitoring requested.'],
+   ['2025-08-19','Spill','Loading bay','','Hose coupling came apart','Coupling on loading hose came apart; about 20 litres of product spilt into the bund.','Coupling bolt had been left out because the holes did not line up.','Coupling replaced. Operators reminded to report equipment they cannot use correctly.'],
+   ['2025-10-05','Leak','Pump house','P-101A','Seal leak on feed pump P-101A','Third seal leak this year on P-101A.','Low suction pressure again: strainer partly blocked.','Strainer cleaned. Proposal to fit differential pressure gauge across strainer.'],
+   ['2025-11-22','Near miss','Reactor section','V-205','Nitrogen used to drive air lamp in vessel','Air-driven lamp in V-205 was running on nitrogen. Found before vessel entry.','Nitrogen used because air supply not available.','Warning labels on nitrogen-driven equipment. Entry procedure updated.'],
+   ['2026-01-09','Equipment failure','Pump house','P-102','Cooling water pump bearing failure','P-102 bearing failed; pump seized.','Lubrication missed; lubrication route not updated after a change.','Lubrication schedule updated.'],
+   ['2026-02-17','Leak','Pump house','P-101B','Seal leak on feed pump P-101B','P-101B seal leak. Suction pressure low.','Strainer partly blocked.','Strainer cleaned. Gauge proposal not yet approved.'],
+   ['2026-04-03','Trip or alarm','Tank farm','LT-301','Spurious high level alarm','High level alarm on T-301 sounded with tank half full.','Fault on level transmitter.','Transmitter replaced.'],
+   ['2026-05-28','Leak','Pump house','P-101A','Seal leak on feed pump P-101A','Another seal leak on P-101A.','Strainer blocked again.','Differential pressure gauge fitted across strainer.']],
+ clinical:[
+   ['2025-02-03','Medication','Ward 23','insulin','Teatime insulin dose omitted','Patient did not receive teatime insulin. Noticed at the evening blood glucose check.','Patient was off the ward for a scan at the time the dose was due; nobody picked it up on return.','Dose given late after discussion with the doctor. Off-ward patients flagged at handover.'],
+   ['2025-03-17','Fall','Ward 23','','Patient found on floor beside bed','Patient found on the floor at night, trying to reach the toilet. No injury.','Call bell out of reach; bedrails assessment not repeated after a change in condition.','Falls assessment repeated. Call bell checks added to night rounds.'],
+   ['2025-05-09','Medication','Ward 23','insulin','Insulin dose omitted after transfer','Insulin dose missed on the morning after transfer from another ward.','Prescription not transcribed onto the new chart at transfer.','Transfer checklist to include insulin and other time-critical medicines.'],
+   ['2025-06-22','Deterioration not escalated','Ward 23','','Rising NEWS2 score not escalated','NEWS2 score rose over two sets of observations without escalation. Patient later treated for sepsis.','Busy shift with agency staff unfamiliar with local escalation route.','Escalation route displayed at the nurses\' station. Agency staff induction updated.'],
+   ['2025-08-14','Device or equipment','Ward 23','infusion pump','Infusion pump programmed at wrong rate','Infusion pump set at 10 times the prescribed rate. Found at the next check within 20 minutes.','Rate entered in the wrong units; pump drug library not used.','Pump drug library made mandatory. Second check for high-risk infusions.'],
+   ['2025-10-02','Medication','Ward 23','insulin','Insulin dose omitted, patient in theatre','Insulin missed while patient was in theatre recovery. Glucose high on return.','No plan for insulin while nil by mouth; not discussed at handover.','Diabetes team asked to review peri-operative insulin plan.'],
+   ['2026-01-20','Communication or handover','Ward 23','','Pending blood result not handed over','A potassium result came back high overnight but was not acted on until the morning.','Result was pending at handover and not mentioned.','Pending results added to the handover sheet.'],
+   ['2026-03-11','Medication','Ward 23','insulin','Teatime insulin delayed','Teatime insulin given two hours late.','Medicine round delayed by staffing shortfall; insulin not prioritised.','Time-critical medicines to be given first on the round.']],
+ software:[
+   ['2025-01-12','Interface failure','Results interface','v4.1.0','Overnight results feed stopped','Lab results stopped arriving overnight. Users noticed at 08:00.','Interface service stopped after a server patch; no alert on a stopped feed.','Service restarted. Alert added if no messages for 30 minutes.'],
+   ['2025-03-04','Failed release','Scheduling module','v4.2.0','Release rolled back after login failures','Users could not log in after the v4.2.0 release. Rolled back after an hour.','Configuration setting differed between test and live.','Configuration added to the release checklist and compared automatically.'],
+   ['2025-03-30','Data error','Scheduling module','v4.2.1','Appointments shown an hour out','Some appointments showed an hour late after the clocks changed.','Time zone handling assumed UTC for stored times.','Fix released. Test added for clock-change dates.'],
+   ['2025-06-18','Outage','Results interface','v4.2.1','Results feed stopped again','Results feed stopped at 02:00. Alert worked and on-call restarted it.','Disk space full on interface server; logs not rotated.','Log rotation set up. Disk space alert added.'],
+   ['2025-09-09','Slow performance','Reporting','v4.3.0','Reports very slow at month end','Month-end reports took over 20 minutes.','Missing database index after the migration.','Index added. Migration script checked for missing indexes.'],
+   ['2025-11-01','Security alert','Web portal','','Certificate expired on portal','Portal showed a security warning to users for half a day.','Certificate renewal was a manual step and the reminder went to a leaver\'s mailbox.','Certificate renewal automated. Reminders sent to a shared mailbox.'],
+   ['2026-02-02','Interface failure','Results interface','v4.3.2','Duplicate results after feed restart','Some results appeared twice after the interface restarted.','Messages replayed on restart without a duplicate check.','Duplicate check added. Restart procedure written.'],
+   ['2026-03-29','Data error','Scheduling module','v4.3.2','Clock change problem in recurring clinics','Recurring clinics created across the clock change moved by an hour.','Earlier time zone fix did not cover recurring appointments.','Fix released. Clock-change test extended to recurring appointments.']]
+};
+
+// ---------- memories, user, data ----------
+const K={list:'incidentMemory.memories',cur:'incidentMemory.current',user:'incidentMemory.user',data:id=>'incidentMemory.data.'+id,bk:id=>'incidentMemory.bk.'+id};
+let mems=LS.get(K.list,[]);
+// carry over data from the earlier Plant Memory version
+if(!mems.length){
+  const old=LS.get('plantMemory.v1',null);
+  const m=newMem('plant',old&&old.length?'Plant Memory':null);
+  if(old&&old.length){LS.set(K.data(m.id),old.map(r=>({...r,updated:r.updated||now()}))); LS.set(K.bk(m.id),LS.get('plantMemory.backup',{}))}
+}
+function newMem(tpl,name){
+  const T=TEMPLATES[tpl]; const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const m={id,tpl,name:name||T.name,area:T.area,equip:T.equip,types:T.types.slice(),vocab:'',created:now()};
+  mems.push(m); LS.set(K.list,mems); LS.set(K.cur,id); return m;
+}
+let mem, all, user=LS.get(K.user,{name:'',ini:''});
+function load(){
+  const cur=LS.get(K.cur,null); mem=mems.find(m=>m.id===cur)||mems[0]; LS.set(K.cur,mem.id);
+  all=LS.get(K.data(mem.id),[]);
+}
+const live=()=>all.filter(r=>!r.deleted);
+const T=()=>TEMPLATES[mem.tpl];
+let store=()=>LS.set(K.data(mem.id),all);
+function vocab(){
+  const v={...T().vocab};
+  (mem.vocab||'').split('\n').forEach(l=>{const [a,b]=l.split('=').map(s=>(s||'').trim().toLowerCase()); if(a&&b) v[a]=b});
+  return v;
+}
+function suggest(text){
+  const V=vocab(), low=text.toLowerCase(), out=new Set();
+  (low.match(/[a-z0-9][a-z0-9\-]*/g)||[]).forEach(w=>{if(V[w]) out.add(V[w])});
+  Object.keys(V).filter(k=>k.includes(' ')).forEach(k=>{if(low.includes(k)) out.add(V[k])});
+  if(T().tags){(text.match(T().tags)||[]).forEach(t=>out.add(t.toLowerCase()))}
+  return [...out];
+}
+
+// ---------- apply memory settings to the page ----------
+function applyMem(){
+  const t=T();
+  $('h-name').textContent=mem.name; document.title=mem.name;
+  $('h-sub').textContent=t.sub+' Runs in your browser; nothing is sent anywhere.';
+  $('l-area').textContent=mem.area; $('l-equip').textContent=mem.equip;
+  $('f-area').placeholder=t.areaPh; $('f-equip').placeholder=t.equipPh; $('f-title').placeholder=t.titlePh; $('q').placeholder=t.qPh; $('c-term').placeholder=t.qPh.split(',')[0].replace('e.g. ','e.g. ');
+  $('f-type').innerHTML=mem.types.map(x=>`<option>${esc(x)}</option>`).join('');
+  $('r-by').innerHTML=[['kw','Keyword'],['equip',mem.equip],['type','Type'],['area',mem.area],['by','Who logged it']].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+  $('t-notice').innerHTML=t.notice; $('t-notice').style.display=t.notice?'block':'none';
+  $('team-eg').textContent=slug(mem.name)+'-'+(user.ini||'SS')+'.json';
+  // settings tab
+  $('s-name').value=mem.name; $('s-area').value=mem.area; $('s-equip').value=mem.equip; $('s-types').value=mem.types.join('\n'); $('s-vocab').value=mem.vocab||'';
+  $('s-tpl').textContent='Set up for: '+t.label.toLowerCase()+'. The built-in keyword list for this kind of memory is always used; add your own words below.';
+  $('s-uname').value=user.name; $('s-uini').value=user.ini;
+  $('n-tpl').innerHTML=Object.entries(TEMPLATES).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join('');
+  $('n-name').placeholder=TEMPLATES[$('n-tpl').value].name;
+  $('mem-list').innerHTML=mems.map(m=>{const n=LS.get(K.data(m.id),[]).filter(r=>!r.deleted).length;
+    return `<div class="mem"><div><strong>${esc(m.name)}</strong> <span class="muted small">${esc(TEMPLATES[m.tpl].label)} &middot; ${n} event${n===1?'':'s'}</span></div><div>${m.id===mem.id?'<span class="muted small">Open now</span>':`<button class="btn alt" type="button" data-switch="${m.id}">Open</button>`}${mems.length>1?` <button class="btn warn" type="button" data-delmem="${m.id}">Delete</button>`:''}</div></div>`}).join('');
+  $('who-card').style.display=user.ini?'none':'block';
+}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'memory';
+
+// ---------- tabs ----------
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  render();
+});
+const show=tab=>document.querySelector(`#tabs button[data-t="${tab}"]`).click();
+
+// ---------- user ----------
+function setUser(name,ini){
+  ini=(ini||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+  if(ini.length<2){alert('Please enter initials of 2 to 4 letters.');return false}
+  user={name:(name||'').trim(),ini}; LS.set(K.user,user); applyMem(); return true;
+}
+$('w-save').onclick=()=>setUser($('w-name').value,$('w-ini').value);
+
+// ---------- log and edit ----------
+$('f-date').value=today();
+$('suggest').onclick=()=>{
+  const t=[$('f-title').value,$('f-desc').value,$('f-cause').value,$('f-action').value,$('f-equip').value].join(' ');
+  const have=$('f-kw').value.split(',').map(s=>s.trim()).filter(Boolean);
+  $('f-kw').value=[...new Set([...have,...suggest(t)])].join(', ');
+};
+let editing=null;
+function fields(){return {date:$('f-date').value||today(),type:$('f-type').value,area:$('f-area').value.trim(),equip:$('f-equip').value.trim(),
+    title:$('f-title').value.trim(),desc:$('f-desc').value.trim(),cause:$('f-cause').value.trim(),action:$('f-action').value.trim(),
+    kw:$('f-kw').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)}}
+function clearForm(){['f-title','f-desc','f-cause','f-action','f-kw','f-equip','f-area'].forEach(i=>$(i).value='');$('f-date').value=today();$('f-type').selectedIndex=0;
+  editing=null;$('editing').style.display='none';$('cancel').style.display='none';$('save').textContent='Save event'}
+function nextId(){const pre=user.ini+'-'; const n=all.filter(r=>r.id.startsWith(pre)).reduce((m,r)=>Math.max(m,+r.id.slice(pre.length)||0),0)+1; return pre+String(n).padStart(4,'0')}
+$('save').onclick=()=>{
+  if(!user.ini){$('who-card').style.display='block';$('who-card').scrollIntoView({behavior:'smooth'});alert('Please enter your name and initials first.');return}
+  if(!$('f-desc').value.trim()&&!$('f-title').value.trim()){alert('Please give at least a title or a description.');return}
+  if(!$('f-kw').value.trim()) $('suggest').click();
+  if(editing){
+    const r=all.find(x=>x.id===editing); Object.assign(r,fields(),{edited:today(),editedBy:user.ini,updated:now()});
+    store(); const id=editing; clearForm(); $('saved').textContent='Updated '+id+'.'; render(); return;
+  }
+  const r=Object.assign({id:nextId(),by:user.ini,created:now(),updated:now()},fields()); all.push(r);
+  store(); clearForm(); $('saved').textContent='Saved as '+r.id+'.'; render();
+};
+$('cancel').onclick=()=>{clearForm();$('saved').textContent='Editing cancelled.'};
+function editRec(id){
+  const r=all.find(x=>x.id===id); if(!r) return;
+  editing=id; show('log');
+  if(![...$('f-type').options].some(o=>o.value===r.type)) $('f-type').insertAdjacentHTML('beforeend',`<option>${esc(r.type)}</option>`);
+  $('f-date').value=r.date; $('f-type').value=r.type; $('f-area').value=r.area||''; $('f-equip').value=r.equip||'';
+  $('f-title').value=r.title||''; $('f-desc').value=r.desc||''; $('f-cause').value=r.cause||''; $('f-action').value=r.action||''; $('f-kw').value=(r.kw||[]).join(', ');
+  $('editing').textContent='Editing '+id+'. Change what you need, then press Update event.'; $('editing').style.display='block';
+  $('save').textContent='Update event'; $('cancel').style.display='inline-block'; $('saved').textContent='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ---------- search, index, recurring ----------
+const fullText=r=>[r.title,r.desc,r.cause,r.action,r.equip,r.area,r.type,(r.kw||[]).join(' ')].join(' ');
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function kwicLines(term){
+  term=term.trim(); if(!term) return [];
+  const re=new RegExp(reEsc(term),'gi'), W=38, lines=[];
+  live().sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{
+    const t=(r.title+' — '+r.desc+' '+r.cause+' '+r.action+' ['+r.equip+'] '+(r.kw||[]).join(', ')).replace(/\s+/g,' ');
+    let m; while((m=re.exec(t))&&lines.length<500){
+      lines.push({r,L:t.slice(Math.max(0,m.index-W),m.index).padStart(W),K:m[0],R:t.slice(m.index+m[0].length,m.index+m[0].length+W).padEnd(W)});
+    }
+  });
+  return lines;
+}
+function usage(){
+  let bytes=0; try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); bytes+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(e){}
+  const n=live().length, mine=(JSON.stringify(all).length*2)/Math.max(1,all.length), cap=5*1024*1024, room=Math.max(0,Math.floor((cap-bytes)/(all.length?mine:800))), kb=bytes/1024;
+  $('usage').innerHTML=`<strong>${n}</strong> event${n===1?'':'s'} in this memory. All memories in this browser use about <strong>${kb<1024?kb.toFixed(0)+' KB':(kb/1024).toFixed(1)+' MB'}</strong> of the roughly 5 MB a browser allows: room for about <strong>${room.toLocaleString('en-GB')}</strong> more events.`;
+}
+const chips=r=>(r.kw||[]).map(k=>`<span class="chip" data-kw="${esc(k)}">${esc(k)}</span>`).join('');
+function render(){
+  usage(); bkUI();
+  const L0=live();
+  const rec=L0.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+  $('recent').innerHTML=rec.length?'<table><tr><th>Ref</th><th>Date</th><th>Type</th><th>Title</th><th>Keywords</th></tr>'+rec.map(r=>`<tr><td><a href="#" data-open="${esc(r.id)}">${esc(r.id)}</a></td><td>${esc(r.date)}</td><td>${esc(r.type)}</td><td>${esc(r.title||r.desc.slice(0,60))}</td><td>${chips(r)}</td></tr>`).join('')+'</table>':'<p class="muted">Nothing logged yet. Log an event above, or load the examples under "Save, load and team".</p>';
+  const q=$('q').value, L=kwicLines(q);
+  $('kwic').innerHTML=q.trim()?(L.length?`<div class="muted" style="font-family:system-ui;margin-bottom:6px">${L.length} match${L.length>1?'es':''} in ${new Set(L.map(x=>x.r.id)).size} event(s)</div>`+L.map(x=>`<a href="#" data-open="${esc(x.r.id)}">${esc(x.r.id.padEnd(8))}</a> ${esc(x.r.date)}  ${esc(x.L)}<span class="k">${esc(x.K)}</span>${esc(x.R)}`).join('\n'):'<span style="font-family:system-ui">No matches.</span>'):'<span style="font-family:system-ui" class="muted">Type a word above.</span>';
+  const idx={}; L0.forEach(r=>(r.kw||[]).forEach(k=>(idx[k]=idx[k]||[]).push(r)));
+  const keys=Object.keys(idx).sort();
+  $('kwoc').innerHTML=keys.length?'<table><tr><th>Keyword</th><th>Count</th><th>Events</th></tr>'+keys.map(k=>`<tr><td><span class="chip" data-kw="${esc(k)}">${esc(k)}</span></td><td>${idx[k].length}</td><td>${idx[k].sort((a,b)=>a.date.localeCompare(b.date)).map(r=>`<a href="#" data-open="${esc(r.id)}" title="${esc(r.title)}">${esc(r.id)}</a> <span class="muted">${esc(r.date.slice(0,7))}</span>`).join(' &middot; ')}</td></tr>`).join('')+'</table>':'<p class="muted">No keywords yet.</p>';
+  const by=$('r-by').value||'kw', min=+$('r-min').value, g={};
+  L0.forEach(r=>{const vals=by==='kw'?(r.kw||[]):[r[by]].filter(Boolean); vals.forEach(v=>(g[v]=g[v]||[]).push(r))});
+  const rows=Object.entries(g).filter(([k,v])=>v.length>=min).sort((a,b)=>b[1].length-a[1].length), max=rows.length?rows[0][1].length:1;
+  const lab=$('r-by').selectedOptions[0]?$('r-by').selectedOptions[0].textContent:'Keyword';
+  $('recurring').innerHTML=rows.length?`<table><tr><th>${esc(lab)}</th><th>Times</th><th></th><th>First</th><th>Latest</th></tr>`+rows.map(([k,v])=>{const d=v.map(r=>r.date).sort();return `<tr><td><span class="chip" data-kw="${esc(k)}">${esc(k)}</span></td><td>${v.length}</td><td><span class="bar" style="width:${Math.round(160*v.length/max)}px"></span></td><td>${d[0]}</td><td>${d[d.length-1]}</td></tr>`}).join('')+'</table>':'<p class="muted">Nothing has happened that often yet.</p>';
+}
+document.addEventListener('click',e=>{
+  const kw=e.target.closest('[data-kw]'); if(kw){$('q').value=kw.dataset.kw; show('search'); return}
+  const op=e.target.closest('[data-open]'); if(op){e.preventDefault(); openRec(op.dataset.open); return}
+  const sw=e.target.closest('[data-switch]'); if(sw){switchMem(sw.dataset.switch); return}
+  const dm=e.target.closest('[data-delmem]'); if(dm){delMem(dm.dataset.delmem)}
+});
+function openRec(id){
+  const r=all.find(x=>x.id===id&&!x.deleted); if(!r) return;
+  show('search');
+  const q=$('q').value.trim(), hl=s=>{s=esc(s); return q?s.replace(new RegExp('('+reEsc(esc(q))+')','gi'),'<mark>$1</mark>'):s};
+  const who=[r.by?`Logged by ${esc(r.by)}${r.created?' on '+esc(r.created.slice(0,10)):''}`:'',r.edited?`last edited${r.editedBy?' by '+esc(r.editedBy):''} on ${esc(r.edited)}`:''].filter(Boolean).join('; ');
+  $('detail').style.display='block';
+  $('detail').innerHTML=`<h3 style="margin:0;color:var(--navy)">${esc(r.id)}: ${hl(r.title)}</h3><p class="muted">${esc(r.date)} &middot; ${esc(r.type)}${r.area?' &middot; '+esc(r.area):''}${r.equip?' &middot; '+esc(r.equip):''}</p>
+  <p><strong>What happened.</strong> ${hl(r.desc)}</p>${r.cause?`<p><strong>Why.</strong> ${hl(r.cause)}</p>`:''}${r.action?`<p><strong>Action.</strong> ${hl(r.action)}</p>`:''}
+  <p>${chips(r)}</p>${who?`<p class="muted">${who}.</p>`:''}
+  <button class="btn" type="button" id="edit">Edit this event</button> <button class="btn warn" type="button" id="del">Delete this event</button>`;
+  $('edit').onclick=()=>editRec(r.id);
+  $('del').onclick=()=>{if(confirm('Delete '+r.id+'?')){Object.assign(r,{deleted:true,updated:now(),editedBy:user.ini});store();$('detail').style.display='none';render()}};
+  $('detail').scrollIntoView({behavior:'smooth'});
+}
+$('q').oninput=render; $('r-by').onchange=render; $('r-min').onchange=render;
+
+// ---------- files ----------
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+const csvCell=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+const settingsOut=()=>({name:mem.name,template:mem.tpl,area:mem.area,equip:mem.equip,types:mem.types,vocab:mem.vocab||''});
+const backupText=()=>JSON.stringify({app:'Incident Memory',version:2,saved:now(),savedBy:user.ini,memory:settingsOut(),incidents:all},null,1);
+$('exp').onclick=()=>{download(slug(mem.name)+'-'+(user.ini||'copy')+'-'+today()+'.json',backupText(),'application/json'); bkMeta.last=now(); bkMeta.pending=0; saveMeta(); bkUI()};
+$('expcsv').onclick=()=>download(slug(mem.name)+'-'+today()+'.csv',[['Ref','Date','Type',mem.area,mem.equip,'Title','What happened','Why','Action','Keywords','Logged by','Last edited'].map(csvCell).join(',')].concat(live().map(r=>[r.id,r.date,r.type,r.area,r.equip,r.title,r.desc,r.cause,r.action,(r.kw||[]).join('; '),r.by,r.edited].map(csvCell).join(','))).join('\n'),'text/csv');
+const ckey=r=>r.date+'|'+r.title+'|'+r.desc;
+function merge(inc){
+  const res={added:0,updated:0,same:0};
+  inc.forEach(x=>{
+    if(!x||!x.id) return;
+    const have=all.find(r=>r.id===x.id);
+    if(!have){ all.push({...x}); res.added++; return }
+    if(ckey(have)===ckey(x)&&!!have.deleted===!!x.deleted&&(have.updated||'')===(x.updated||'')){res.same++; return}
+    if(!have.updated&&!x.updated&&ckey(have)!==ckey(x)){ // two older records that happen to share a number
+      if(all.some(r=>ckey(r)===ckey(x))){res.same++; return}
+      all.push({...x,id:x.id+'-'+(Math.random().toString(36).slice(2,5))}); res.added++; return }
+    if((x.updated||'')>(have.updated||'')){Object.keys(have).forEach(k=>delete have[k]); Object.assign(have,x); res.updated++} else res.same++;
+  });
+  return res;
+}
+$('imp').onchange=async e=>{
+  const files=[...e.target.files]; if(!files.length) return;
+  const tot={added:0,updated:0,same:0}, notes=[];
+  for(const f of files){
+    try{
+      const d=JSON.parse(await f.text()); const inc=d.incidents||d;
+      if(!Array.isArray(inc)) throw 0;
+      const s=d.memory;
+      if(s&&s.name&&s.name!==mem.name){
+        if(!live().length&&confirm(`"${f.name}" is from the memory "${s.name}". This memory is empty: take its name and settings too?`)){Object.assign(mem,{name:s.name,tpl:TEMPLATES[s.template]?s.template:mem.tpl,area:s.area||mem.area,equip:s.equip||mem.equip,types:s.types||mem.types,vocab:s.vocab||''}); LS.set(K.list,mems)}
+        else if(live().length&&!confirm(`"${f.name}" is from a different memory, "${s.name}". Add its events to "${mem.name}" anyway?`)){notes.push(f.name+' skipped'); continue}
+      }
+      const r=merge(inc.map(x=>x.updated?x:{...x})); Object.keys(tot).forEach(k=>tot[k]+=r[k]);
+    }catch(err){notes.push(f.name+' could not be read')}
+  }
+  e.target.value=''; store(); applyMem(); render();
+  $('imp-result').textContent=`From ${files.length} file${files.length===1?'':'s'}: ${tot.added} new, ${tot.updated} updated, ${tot.same} already here.`+(notes.length?' '+notes.join('; ')+'.':'');
+};
+$('csvcounts').onclick=()=>{
+  const term=$('c-term').value.trim().toLowerCase(); if(!term){alert('Type a keyword or tag first.');return}
+  const L0=live(); if(!L0.length){alert('Nothing logged yet.');return}
+  const hits=L0.filter(r=>fullText(r).toLowerCase().includes(term));
+  const dates=L0.map(r=>r.date).sort(); let [y,m]=dates[0].slice(0,7).split('-').map(Number); const [ey,em]=dates[dates.length-1].slice(0,7).split('-').map(Number);
+  const counts={}; hits.forEach(r=>{const k=r.date.slice(0,7); counts[k]=(counts[k]||0)+1});
+  const out=['Month,'+term.replace(/,/g,' ')+' events'];
+  while(y<ey||(y===ey&&m<=em)){const k=y+'-'+String(m).padStart(2,'0'); out.push(k+','+(counts[k]||0)); m++; if(m>12){m=1;y++}}
+  download('counts-'+term.replace(/[^a-z0-9]+/g,'-')+'.csv',out.join('\n'),'text/csv');
+};
+$('clear').onclick=()=>{if(confirm(`Delete ALL events in "${mem.name}" in this browser? Save a copy first if you need them.`)){all=[];store();render()}};
+$('demo').onclick=()=>{
+  const ex=EXAMPLES[mem.tpl]; let n=all.filter(r=>r.id.startsWith('EX-')).length;
+  ex.forEach(([date,type,area,equip,title,desc,cause,action])=>{n++; all.push({id:'EX-'+String(n).padStart(4,'0'),by:'EX',created:now(),updated:now(),date,type,area,equip,title,desc,cause,action,kw:suggest([title,desc,cause,action,equip].join(' '))})});
+  store(); render(); alert(ex.length+' invented example events loaded. Try the Keyword index, then "What keeps happening".');
+};
+
+// ---------- backfill from CSV or a pasted table ----------
+function parseTable(text){
+  text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const first=text.split('\n')[0]||'';
+  const cnt=c=>first.split(c).length-1;
+  const d=cnt('\t')>0?'\t':(cnt(';')>cnt(',')?';':',');
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false } else f+=c; continue }
+    if(c==='"'&&f===''){q=true}
+    else if(c===d){row.push(f);f=''}
+    else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+const CSVF=[['date','Date',/date|when|occurred|reported|created/],['title','Short title',/title|summary|subject|headline|name/],['desc','What happened',/what happened|description|descr|details|narrative|incident|event|problem/],
+  ['cause','Why it happened',/cause|why|reason|root/],['action','What was done',/action|resolution|fix|done|outcome|remed|lesson/],['type','Type',/type|category|class|kind/],
+  ['area','Area',/area|location|unit|ward|department|dept|system|module|site|service/],['equip','Equipment',/equip|tag|component|device|item|asset|version|medicine|drug/],['kw','Keywords',/keyword|label|tag/]];
+let csvRows=null;
+function readCSV(text){
+  const rows=parseTable(text);
+  if(rows.length<2){alert('That table needs a heading row and at least one row of events.');return}
+  csvRows=rows; const hd=rows[0].map(h=>h.trim()), used=new Set();
+  $('csv-fields').innerHTML=CSVF.map(([k,lab,re])=>{
+    let g=hd.findIndex((h,i)=>!used.has(i)&&re.test(h.toLowerCase()));
+    if(k==='kw'&&g>=0&&!/keyword|label/.test(hd[g].toLowerCase())) g=-1;
+    if(g>=0) used.add(g);
+    return `<div><label for="m-${k}">${esc(lab===mem.area?lab:k==='area'?mem.area:k==='equip'?mem.equip:lab)}</label><select id="m-${k}"><option value="-1">(none)</option>${hd.map((h,i)=>`<option value="${i}"${i===g?' selected':''}>${esc(h||'Column '+(i+1))}</option>`).join('')}</select></div>`}).join('');
+  $('csv-info').innerHTML=`Found <strong>${rows.length-1}</strong> row${rows.length===2?'':'s'} and ${hd.length} columns. Check which column holds each item, then import. Columns you leave as "(none)" are left blank.`;
+  $('csv-map').style.display='block'; $('csv-result').textContent=''; csvPreview();
+  CSVF.forEach(([k])=>$('m-'+k).onchange=csvPreview); $('csv-datefmt').onchange=csvPreview;
+}
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function toISO(s,fmt){
+  s=String(s||'').trim(); if(!s) return null; let m;
+  const ok=(y,mo,d)=>{y=+y; if(y<100) y+=y<50?2000:1900; mo=+mo; d=+d; if(mo<1||mo>12||d<1||d>31) return null; return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')};
+  if((m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) return ok(m[1],m[2],m[3]);
+  if((m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/))) return fmt==='mdy'?ok(m[3],m[1],m[2]):ok(m[3],m[2],m[1]);
+  if((m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?,?\s+(\d{2,4})/))&&MON[m[2].toLowerCase()]) return ok(m[3],MON[m[2].toLowerCase()],m[1]);
+  if((m=s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{2,4})/))&&MON[m[1].toLowerCase()]) return ok(m[3],MON[m[1].toLowerCase()],m[2]);
+  return null;
+}
+function csvRecords(){
+  const col=k=>+$('m-'+k).value, fmt=$('csv-datefmt').value, out=[], bad=[];
+  csvRows.slice(1).forEach((r,i)=>{
+    const g=k=>col(k)>=0?String(r[col(k)]??'').trim():'';
+    const date=toISO(g('date'),fmt);
+    const x={date,type:g('type')||'Other',area:g('area'),equip:g('equip'),title:g('title'),desc:g('desc'),cause:g('cause'),action:g('action')};
+    if(!x.title&&!x.desc){bad.push(i+2);return}
+    if(!date){bad.push(i+2);return}
+    const own=g('kw').split(/[;,]/).map(s=>s.trim().toLowerCase()).filter(Boolean);
+    x.kw=[...new Set([...own,...suggest([x.title,x.desc,x.cause,x.action,x.equip].join(' '))])];
+    out.push(x);
+  });
+  return {out,bad};
+}
+function csvPreview(){
+  if($('m-date').value==='-1'){$('csv-preview').innerHTML='<span style="color:var(--red)">Choose the column that holds the date.</span>';return}
+  if($('m-title').value==='-1'&&$('m-desc').value==='-1'){$('csv-preview').innerHTML='<span style="color:var(--red)">Choose a column for the title or for what happened.</span>';return}
+  const {out,bad}=csvRecords();
+  $('csv-preview').innerHTML=`<p style="margin:0 0 6px"><strong>${out.length}</strong> ready to import${bad.length?`; ${bad.length} row${bad.length===1?'':'s'} will be skipped (no readable date, or no title or description): row${bad.length===1?'':'s'} ${bad.slice(0,12).join(', ')}${bad.length>12?'&hellip;':''}`:''}. First few:</p>`+
+    '<table><tr><th>Date</th><th>Type</th><th>Title</th><th>Keywords</th></tr>'+out.slice(0,5).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.title||x.desc.slice(0,70))}</td><td>${esc(x.kw.join(', '))}</td></tr>`).join('')+'</table>';
+}
+$('csv-read').onclick=async()=>{
+  const f=$('csv-file').files[0], p=$('csv-paste').value;
+  if(f) readCSV(await f.text()); else if(p.trim()) readCSV(p); else alert('Choose a CSV file or paste a table first.');
+};
+$('csv-file').onchange=async()=>{const f=$('csv-file').files[0]; if(f) readCSV(await f.text())};
+$('csv-go').onclick=()=>{
+  if(!user.ini){show('log');$('who-card').style.display='block';alert('Please enter your name and initials first, on the Log tab.');return}
+  if($('m-date').value==='-1'||($('m-title').value==='-1'&&$('m-desc').value==='-1')){csvPreview();return}
+  const {out,bad}=csvRecords(), have=new Set(live().map(ckey)); let add=0, dup=0;
+  const newTypes=new Set();
+  out.forEach(x=>{ if(have.has(ckey(x))){dup++;return} have.add(ckey(x));
+    if(!mem.types.includes(x.type)) newTypes.add(x.type);
+    all.push(Object.assign({id:nextId(),by:user.ini,created:now(),updated:now(),imported:today()},x)); add++ });
+  if(newTypes.size){mem.types=mem.types.concat([...newTypes]); LS.set(K.list,mems); applyMem()}
+  store(); render();
+  $('csv-result').textContent=`Imported ${add} event${add===1?'':'s'}.`+(dup?` ${dup} already here, skipped.`:'')+(bad.length?` ${bad.length} row${bad.length===1?'':'s'} skipped.`:'')+(newTypes.size?` New types added to Settings: ${[...newTypes].join(', ')}.`:'')+' Keywords were suggested for each; check them in the Keyword index.';
+  $('csv-file').value=''; $('csv-paste').value='';
+};
+
+// ---------- settings and memories ----------
+$('s-save').onclick=()=>{
+  if(($('s-uini').value||'').trim()&&!setUser($('s-uname').value,$('s-uini').value)) return;
+  mem.name=$('s-name').value.trim()||mem.name; mem.area=$('s-area').value.trim()||T().area; mem.equip=$('s-equip').value.trim()||T().equip;
+  const ty=$('s-types').value.split('\n').map(s=>s.trim()).filter(Boolean); mem.types=ty.length?ty:T().types.slice();
+  mem.vocab=$('s-vocab').value; LS.set(K.list,mems); applyMem(); render(); noteChange();
+  $('s-saved').textContent='Saved.'; setTimeout(()=>$('s-saved').textContent='',2500);
+};
+$('n-tpl').onchange=()=>{$('n-name').placeholder=TEMPLATES[$('n-tpl').value].name};
+$('n-make').onclick=()=>{newMem($('n-tpl').value,$('n-name').value.trim()); $('n-name').value=''; startMem()};
+function switchMem(id){LS.set(K.cur,id); startMem()}
+function delMem(id){
+  const m=mems.find(x=>x.id===id); if(!m) return;
+  if(!confirm(`Delete the memory "${m.name}" and all its events from this browser? Save a copy first if you need them.`)) return;
+  mems=mems.filter(x=>x.id!==id); LS.set(K.list,mems); try{localStorage.removeItem(K.data(id));localStorage.removeItem(K.bk(id))}catch(e){}
+  idb('readwrite',s=>s.delete('bk:'+id)).catch(()=>{});
+  if(mem.id===id) LS.set(K.cur,mems[0].id); startMem();
+}
+
+// ---------- automatic backup ----------
+let bkHandle=null, bkOK=false, bkMeta={};
+const canFS='showSaveFilePicker' in window;
+const saveMeta=()=>{try{localStorage.setItem(K.bk(mem.id),JSON.stringify(bkMeta))}catch(e){}};
+function idb(mode,fn){return new Promise((res,rej)=>{const o=indexedDB.open('incidentMemory',1);o.onupgradeneeded=()=>o.result.createObjectStore('h');o.onsuccess=()=>{const tx=o.result.transaction('h',mode);const r=fn(tx.objectStore('h'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)};o.onerror=()=>rej(o.error)})}
+async function writeBackup(){
+  if(!bkHandle||!bkOK) return false;
+  try{const w=await bkHandle.createWritable(); await w.write(backupText()); await w.close(); bkMeta.last=now(); bkMeta.pending=0; saveMeta(); bkUI(); return true}
+  catch(e){bkOK=false; bkUI(); return false}
+}
+function noteChange(){bkMeta.pending=(bkMeta.pending||0)+1; saveMeta(); writeBackup().then(ok=>{if(!ok) bkUI()})}
+const _store=store; store=function(){_store(); noteChange()};
+const when=iso=>iso?new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'never';
+function bkUI(){
+  if(!mem) return;
+  const days=bkMeta.last?(Date.now()-new Date(bkMeta.last))/864e5:Infinity, pend=bkMeta.pending||0;
+  if(canFS){
+    $('bk-help').textContent='Choose a file once, for example in your Documents or a shared drive that is itself backed up. After that, every save, edit or deletion is copied to it straight away. Your browser may ask you to allow this again when you next open the page.';
+    $('bk-choose').textContent=bkHandle?'Change backup file':'Choose a backup file';
+    $('bk-stop').style.display=bkHandle?'inline-block':'none';
+    $('bk-status').innerHTML=bkHandle?(bkOK?`<strong style="color:var(--green)">On.</strong> Backing up "${esc(mem.name)}" to <strong>${esc(bkHandle.name)}</strong>. Last backup: ${when(bkMeta.last)}.`:`<strong style="color:var(--red)">Paused.</strong> Backup file <strong>${esc(bkHandle.name)}</strong> needs your permission again.`):'Off. Choose a backup file to turn it on.';
+  } else {
+    $('bk-choose').style.display='none';
+    $('bk-help').textContent='This browser cannot write to a file automatically (Chrome and Edge can). Instead, it will remind you to save a copy after 5 changes or 7 days.';
+    $('bk-status').innerHTML=`Last copy saved: ${when(bkMeta.last)}. Changes since then: ${pend}.`;
+  }
+  const b=$('bk-banner');
+  if(bkHandle&&!bkOK){b.style.display='block';b.innerHTML='Automatic backup is paused until you allow it again. <button class="btn" type="button" id="bk-resume">Resume backup</button>';$('bk-resume').onclick=resume}
+  else if((!bkHandle||!canFS)&&live().length&&(pend>=5||(pend>0&&days>7))){b.style.display='block';b.innerHTML=`You have ${pend} change${pend===1?'':'s'} not yet saved to a backup copy. <button class="btn" type="button" id="bk-now">Save a copy now</button>`;$('bk-now').onclick=()=>$('exp').click()}
+  else b.style.display='none';
+}
+async function resume(){try{if(await bkHandle.requestPermission({mode:'readwrite'})==='granted'){bkOK=true; await writeBackup()}}catch(e){} bkUI()}
+$('bk-choose').onclick=async()=>{
+  try{const h=await window.showSaveFilePicker({suggestedName:slug(mem.name)+'-'+(user.ini||'backup')+'.json',types:[{description:mem.name+' backup',accept:{'application/json':['.json']}}]});
+    bkHandle=h; bkOK=true; await idb('readwrite',s=>s.put(h,'bk:'+mem.id)); await writeBackup();}catch(e){} bkUI();
+};
+$('bk-stop').onclick=async()=>{bkHandle=null;bkOK=false;try{await idb('readwrite',s=>s.delete('bk:'+mem.id))}catch(e){} bkUI()};
+
+// ---------- start ----------
+async function startMem(){
+  load(); clearForm(); $('q').value=''; $('detail').style.display='none'; $('imp-result').textContent=''; $('saved').textContent=''; $('csv-map').style.display='none';
+  bkMeta=LS.get(K.bk(mem.id),{}); bkHandle=null; bkOK=false;
+  applyMem(); render();
+  if(canFS){try{const h=await idb('readonly',s=>s.get('bk:'+mem.id)); if(h){bkHandle=h; bkOK=(await h.queryPermission({mode:'readwrite'}))==='granted'}}catch(e){} bkUI()}
+}
+window.__im={get all(){return all},get mem(){return mem},merge,backupText};
+startMem();
+})();
+</script>
+</body>
+</html>

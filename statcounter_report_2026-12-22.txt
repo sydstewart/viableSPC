@@ -1,0 +1,61 @@
+Statcounter report from tools\visits.txt, made 22 Dec 2026 18:25
+
+Visits in file: 43   flagged as possibly automated: 10   remaining: 33
+Distinct addresses (remaining): 27
+Period: 15 Dec 2026 18:06:05  to  22 Dec 2026 15:34:23
+
+Where they came from
+    14  none
+     6  campaign: icheme / league-tables
+     2  campaign: icheme / corridor-variation
+     2  google (ai-uk)
+     2  site: connect.icheme.org
+     2  search: www.google.com
+     2  internal (next page in a visit)
+     1  site: www.pslhub.org
+     1  campaign: linkedin / corridor-variation
+     1  site: community.q.thenhsalliance.org
+
+Pages they landed on
+    10  /nhs-league-tables.html
+     9  /bright-spot-watford.html
+     4  /
+     4  /why-some-trusts-have-no-corridor-care.html
+     3  /why-boards-dont-act-on-spc-charts.html
+     1  /going-to-the-gemba.html
+     1  /about.html
+     1  /why-leaders-struggle.html
+
+Device
+    17  desktop
+    16  phone/tablet
+
+Country
+    30  United Kingdom
+     2  Australia
+     1  Cyprus
+
+Visits with more than one page: 3 of 33
+  Manchester, United Kingdom: / -> /  (3 mins 7 secs)
+  Cranleigh, United Kingdom: /why-boards-dont-act-on-spc-charts.html -> /step-changes-and-causal-loops.html  (1 min 25 secs)
+  Watford, United Kingdom: /bright-spot-watford.html -> /psirf-analytical-framework.html  (1 min 14 secs)
+
+Same address seen more than once (likely one person):
+  3x  92.40.173.89  Neasden, United Kingdom
+  3x  9.246.113.123  City of London, United Kingdom
+  2x  89.243.59.233  Wirral, United Kingdom
+  2x  158.43.76.162  Kettering, United Kingdom
+
+Flagged (automated or your own testing; check before ignoring):
+    La Paz, Bolivia  Entel Bolivia  /  [overseas, home page only, no referrer, default screen]
+  22 Dec 2026 09:54:54  Tokyo, Japan  Ntt America  /  [data-centre network; overseas, home page only, no referrer, default screen]
+  22 Dec 2026 06:50:33  Imperatriz, Maranhao, Brazil  Netfacil Isp Telecom  /  [overseas, home page only, no referrer, default screen]
+  21 Dec 2026 14:46:04  Casablanca, Casablanca-Settat, Morocco  Orange Morocco  /  [overseas, home page only, no referrer, default screen]
+  21 Dec 2026 10:10:49  Singapore, Singapore  Pccw Global  /  [data-centre network; overseas, home page only, no referrer, default screen]
+  21 Dec 2026 02:39:23  Tokyo, Japan  Ntt America  /  [data-centre network; overseas, home page only, no referrer, default screen]
+  19 Dec 2026 20:02:08  Tokyo, Japan  Ntt America  /  [data-centre network; overseas, home page only, no referrer, default screen]
+  19 Dec 2026 07:04:46  San Juan, National Capital Region, Philippines  Globe Telecom  /  [overseas, home page only, no referrer, default screen]
+  17 Dec 2026 22:38:04  Benito Juarez, Mexico  Totalplay  /  [overseas, home page only, no referrer, default screen]
+  17 Dec 2026 02:11:22  Hong Kong  Ntt America  /  [data-centre network; overseas, home page only, no referrer, default screen]
+
+All visits written to tools\visits.csv
