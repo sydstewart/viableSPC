@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1250" width="1200" height="1250" role="img" aria-label="The compliance trap at a glance: a vicious circle. Pressure to pass audits and inspections leads to more effort proving compliance, which leaves less time for real prevention, so problems get weak fixes such as retraining, reminders and revised procedures, so the same failures keep recurring, which brings more rules, checks and audits, and more pressure. The way out: redesign one real workflow, so it has fewer failures and less admin, the evidence falls out of the work, and time is freed for the next one.">
+<rect width="1200" height="1250" fill="#fff"/>
+<text x="600" y="82.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="46" font-weight="700" fill="#002d5b" text-anchor="middle">The compliance trap at a glance</text>
+<rect x="409.0" y="186.0" width="382" height="168" rx="18" fill="#fff" stroke="#c0392b" stroke-width="8"/>
+<text x="600" y="243.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">Pressure to pass</text>
+<text x="600" y="283.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">audits and</text>
+<text x="600" y="323.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">inspections</text>
+<rect x="804.0" y="451.0" width="382" height="168" rx="18" fill="#fff" stroke="#c0392b" stroke-width="8"/>
+<text x="995" y="508.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">More effort</text>
+<text x="995" y="548.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">proving</text>
+<text x="995" y="588.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">compliance</text>
+<rect x="644.0" y="806.0" width="382" height="168" rx="18" fill="#fff" stroke="#c0392b" stroke-width="8"/>
+<text x="835" y="883.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">Less time for</text>
+<text x="835" y="923.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">real prevention</text>
+<rect x="174.0" y="806.0" width="382" height="168" rx="18" fill="#fff" stroke="#c0392b" stroke-width="8"/>
+<text x="365" y="863.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">Weak fixes: retrain,</text>
+<text x="365" y="903.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">remind, revise</text>
+<text x="365" y="943.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">the procedure</text>
+<rect x="14.0" y="451.0" width="382" height="168" rx="18" fill="#fff" stroke="#c0392b" stroke-width="8"/>
+<text x="205" y="508.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">The same</text>
+<text x="205" y="548.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">failures keep</text>
+<text x="205" y="588.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="600" fill="#1e293b" text-anchor="middle">recurring</text>
+<line x1="800" y1="300" x2="898.5" y2="419.9" stroke="#3f4a57" stroke-width="6"/><polygon points="915,440 887.7,428.8 909.3,411.0" fill="#3f4a57"/>
+<line x1="990" y1="628" x2="907.9" y2="772.4" stroke="#3f4a57" stroke-width="6"/><polygon points="895,795 895.7,765.5 920.0,779.3" fill="#3f4a57"/>
+<line x1="635" y1="890" x2="591.0" y2="890.0" stroke="#3f4a57" stroke-width="6"/><polygon points="565,890 591.0,876.0 591.0,904.0" fill="#3f4a57"/>
+<line x1="305" y1="795" x2="227.3" y2="650.9" stroke="#3f4a57" stroke-width="6"/><polygon points="215,628 239.7,644.2 215.0,657.5" fill="#3f4a57"/>
+<line x1="270" y1="440" x2="382.3" y2="319.1" stroke="#3f4a57" stroke-width="6"/><polygon points="400,300 392.6,328.6 372.0,309.5" fill="#3f4a57"/>
+<text x="262" y="320.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#334155" text-anchor="end">more rules,</text>
+<text x="262" y="353.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#334155" text-anchor="end">checks and</text>
+<text x="262" y="386.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#334155" text-anchor="end">audits</text>
+<text x="600" y="560.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="90" font-weight="700" fill="#c0392b" text-anchor="middle">↻</text>
+<text x="600" y="640.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="32" font-weight="700" fill="#c0392b" text-anchor="middle">a vicious circle</text>
+<line x1="600" y1="1020" x2="600.0" y2="940.0" stroke="#1d9e75" stroke-width="7"/><polygon points="600,912 616.0,940.0 584.0,940.0" fill="#1d9e75"/>
+<rect x="84" y="1024" width="1032" height="170" rx="18" fill="#fff" stroke="#1d9e75" stroke-width="8"/>
+<text x="600" y="1074.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="34" font-weight="800" fill="#0f6e56" text-anchor="middle">The way out: redesign one real workflow.</text>
+<text x="600" y="1120.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">Fewer failures and less admin; the evidence falls</text>
+<text x="600" y="1158.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="30" font-weight="400" fill="#1e293b" text-anchor="middle">out of the work, and time is freed for the next one.</text>
+</svg>

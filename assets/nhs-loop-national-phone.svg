@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1894" width="480" height="1894" role="img" aria-label="Why the NHS stays the way it is: national conditions such as targets, league tables, one-word inspection ratings, repeated reorganisations and top-down performance management shape beliefs such as the number is the job and bad news upward is dangerous. These drive fire-fighting and working within organisational boundaries, which produce long waits and corridor care. Poor results bring tighter targets and another reorganisation, and seem to prove that it is out of our hands. A hypothesis drawn from the Francis, Hewitt and Darzi reviews.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1894" width="480" height="1894" role="img" aria-label="Why the NHS stays the way it is: national conditions such as judging trusts on rank through league tables and one-word ratings, targets without balancing measures with pay tied to them, red, amber and green reports, annual plans and repeated reorganisations, separate budgets, and no protected time or training to improve shape beliefs such as the number is the job and bad news upward is dangerous. These drive fire-fighting, managing the number rather than the cause, and working within organisational boundaries, which produce long waits and corridor care. Poor results bring tighter targets and another reorganisation, and seem to prove that it is out of our hands. A hypothesis drawn from the Francis, Hewitt and Darzi reviews.">
 <rect width="480" height="1894" fill="#fff"/>
 <text x="240.0" y="36.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#002d5b" text-anchor="middle">The NHS nationally: why things stay</text>
 <text x="240.0" y="64.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#002d5b" text-anchor="middle">the way they are</text>
@@ -9,13 +9,13 @@
 <text x="30" y="189.8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="600" fill="#0f6e56" text-anchor="start">conditions: measure to learn, not to rank</text>
 <rect x="18.5" y="226.5" width="443" height="196" rx="10" fill="#fff" stroke="#5b4fc4" stroke-width="5"/>
 <text x="36" y="256.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="19" font-weight="700" fill="#5b4fc4" text-anchor="start">Conditions</text>
-<text x="36" y="282.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Targets, league tables and one-word inspection</text>
-<text x="36" y="302.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">  ratings, with consequences</text>
-<text x="36" y="322.9" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Annual plans; a short political cycle</text>
-<text x="36" y="343.4" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Repeated reorganisations</text>
-<text x="36" y="363.8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Separate budgets for hospital, community and</text>
-<text x="36" y="384.3" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">  social care</text>
-<text x="36" y="404.8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Top-down performance management</text>
+<text x="36" y="282.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Judged on rank: league tables, one-word ratings</text>
+<text x="36" y="302.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Targets without balancing measures; pay tied to</text>
+<text x="36" y="322.9" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">  them</text>
+<text x="36" y="343.4" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Red, amber and green reports</text>
+<text x="36" y="363.8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Annual plans; repeated reorganisations</text>
+<text x="36" y="384.3" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Separate budgets: hospital, community, care</text>
+<text x="36" y="404.8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• No protected time or training to improve</text>
 <line x1="52" y1="429" x2="52.0" y2="551.0" stroke="#3f4a57" stroke-width="2"/>
 <polygon points="52,562 46.0,551.0 58.0,551.0" fill="#3f4a57"/>
 <text x="76" y="449.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#334155" text-anchor="start">shape silently</text>
@@ -40,7 +40,7 @@
 <rect x="18.5" y="850.5" width="443" height="154" rx="10" fill="#fff" stroke="#a3439f" stroke-width="5"/>
 <text x="36" y="880.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="19" font-weight="700" fill="#a3439f" text-anchor="start">Behaviours</text>
 <text x="36" y="906.0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Fire-fighting and escalating</text>
-<text x="36" y="926.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• No protected time to improve</text>
+<text x="36" y="926.5" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Managing the number, not the cause</text>
 <text x="36" y="946.9" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Work stops at our own boundary</text>
 <text x="36" y="967.4" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">• Counting differently: a “zero” that is not a real</text>
 <text x="36" y="987.8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="15.5" font-weight="400" fill="#1e293b" text-anchor="start">  zero</text>
